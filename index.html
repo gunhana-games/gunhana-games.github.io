@@ -67,7 +67,7 @@
     #ui header { left: 20px; right: 20px; top: 16px; height: 40px; }
     .logo { font-size: 20px; }
     .about { font-size: 14px; }
-    .tabs { top: 52px; gap: 22px; font-size: 15px; }
+    .tabs { top: 52px; gap: 14px; font-size: 13px; }
     .scroll { font-size: 11px; bottom: 4px; }
     .play { font-size: 15px; bottom: 28px; padding: 10px 22px; }
     .arrow { bottom: 24px; width: 48px; height: 48px; }
@@ -95,6 +95,7 @@
   .game { padding: 56px 20px; }
   .pink { background: #FFAE6B; }
   .lavender { background: #FF8F3A; }
+  .coral { background: #F2683C; }
   .inner { display: flex; align-items: center; justify-content: center; gap: 64px; max-width: 880px; margin: 0 auto; }
   .lavender .inner { flex-direction: row-reverse; }
   .shot { width: 230px; height: auto; flex: none; border: 8px solid #23242b; border-radius: 34px; box-shadow: 0 22px 40px rgba(45,33,71,.28); transform: rotate(-4deg); }
@@ -200,6 +201,17 @@
     </div>
   </article>
 
+  <article class="game coral">
+    <div class="inner">
+      <img class="shot" src="img/shower-screen.jpg" alt="40.0℃にして浴びろのゲーム画面" width="405" height="720" loading="lazy">
+      <div class="text">
+        <h3><img src="img/shower.png" alt="" width="52" height="52">40.0℃にして浴びろ</h3>
+        <p>赤と青の蛇口を回して、シャワーをちょうど40.0℃にして浴びるゲーム。お湯は遅れて変わるので、回しすぎると熱湯か氷水。確かめるほど点が減る。</p>
+        <a class="go" href="https://gunhana.com/shower/">▶ 遊ぶ（無料・登録なし）</a>
+      </div>
+    </div>
+  </article>
+
   <section class="about-site">
     <h2 class="head">このサイトについて</h2>
     <svg class="ghost mini" viewBox="-25 -2 180 180" aria-hidden="true"><use href="#dragon-art"/></svg>
@@ -210,6 +222,7 @@
   </section>
 
   <nav class="links">
+    <a href="howto.html">ゲームの遊び方</a>
     <a href="about.html">運営について</a>
     <a href="privacy.html">プライバシーポリシー</a>
     <a href="contact.html">お問い合わせ</a>
@@ -240,6 +253,17 @@ const GAMES = [
       ["bubble", "ゴホン", 945, 600, 36, 7],
       ["icon", "img/inemuri.png", -20, 620, 220, 10, true],
       ["glyph", "Zz", 1230, 90, 130, -10, true],
+    ] },
+  { name: "40.0℃にして浴びろ", word: "湯気", color: "#F2683C", url: "https://gunhana.com/shower/",
+    screen: "img/shower-screen.jpg", tagline: "ちょうどいい湯加減、当てられる？",
+    pieces: [
+      ["bubble", "つめたっ！", 330, 190, 34, -8],
+      ["glyph", "40.0℃", 900, 180, 80, 10],
+      ["bubble mine", "極楽〜", 250, 480, 36, 6],
+      ["glyph", "♨", 1180, 430, 130, -10],
+      ["bubble", "あちち！", 945, 600, 38, 8],
+      ["icon", "img/shower.png", -20, 620, 220, -12, true],
+      ["glyph", "ざー", 1230, 90, 110, 12, true],
     ] },
 ];
 const SHADOWS = [[345,650,170,24], [720,680,340,32], [1318,638,160,22], [1045,760,150,22]];
