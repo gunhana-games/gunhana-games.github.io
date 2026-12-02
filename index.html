@@ -406,12 +406,12 @@ function go(to, dir) {
   const step = now => {
     const t = (now - start) / DURATION;
     const c = cover(clamp(t));
-    // 文字や画像の動きは、開くタイミングに関係なく、最初から最後まで一続きに動かす（急に走り出さない）
-    const k = clamp((t - .15) / .8);
-    const e = 1 - Math.pow(1 - k, 3);
+    // 新しい画面の文字や画像は、画面が切り替わるあたりから滑り込み、ゆっくり止まる。古い画面は切り替えに合わせて少しだけ流れる
+    const k = clamp((t - .42) / .55);
+    const e = k * (2 - k);
     a.slide.style.clipPath = dir > 0 ? `inset(0 ${c * 100}% 0 0)` : `inset(0 0 0 ${c * 100}%)`;
     LAYERS.forEach(key => {
-      a.layers[key].style.transform = shift(key, -dir * e * .14 * 1440);
+      a.layers[key].style.transform = shift(key, -dir * c * .14 * 1440);
       b.layers[key].style.transform = shift(key, dir * (1 - e) * FACTOR[key] * 1440);
     });
     if (t < 1) requestAnimationFrame(step);
