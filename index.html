@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ぐんはなゲームズ｜ブラウザで遊べる無料の小さなゲーム</title>
+<title>軍花竜ゲームズ｜ブラウザで遊べる無料の小さなゲーム</title>
 <meta name="description" content="「あるある」で笑える、ブラウザですぐ遊べる無料の小さなゲームを作っています。インストール不要、登録不要。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ぐんはなゲームズ">
+<meta property="og:title" content="軍花竜ゲームズ">
 <meta property="og:description" content="ブラウザですぐ遊べる無料の小さなゲーム集。">
 <meta property="og:url" content="https://gunhana.com/">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#F2AFC0">
+<meta name="theme-color" content="#FFAE6B">
 <link rel="icon" href="img/kidoku.png">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -30,10 +30,10 @@
   .frame { position: absolute; width: 1440px; height: 900px; transform-origin: 0 0; }
   .layer { position: absolute; inset: 0; }
   .word { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 900; line-height: 1; white-space: nowrap; }
-  .shadow { position: absolute; border-radius: 50%; filter: blur(4px); background: radial-gradient(closest-side, rgba(60,40,80,.28), transparent); }
-  .phone { position: absolute; left: 561px; top: 118px; width: 318px; padding: 9px; background: #23242b; border-radius: 42px; box-shadow: 0 24px 50px rgba(60,40,80,.28); }
+  .shadow { position: absolute; border-radius: 50%; filter: blur(4px); background: radial-gradient(closest-side, rgba(90,45,10,.28), transparent); }
+  .phone { position: absolute; left: 561px; top: 118px; width: 318px; padding: 9px; background: #23242b; border-radius: 42px; box-shadow: 0 24px 50px rgba(90,45,10,.28); }
   .phone img { display: block; width: 300px; height: 533px; border-radius: 34px; object-fit: cover; }
-  .tagline { position: absolute; left: 0; width: 100%; top: 712px; text-align: center; font-size: 30px; font-weight: 800; text-shadow: 0 1px 8px rgba(60,40,80,.35); }
+  .tagline { position: absolute; left: 0; width: 100%; top: 712px; text-align: center; font-size: 30px; font-weight: 800; text-shadow: 0 1px 8px rgba(90,45,10,.35); }
 
   .piece { position: absolute; }
   .bob { animation: bob var(--dur) ease-in-out var(--delay) infinite alternate; }
@@ -42,12 +42,12 @@
     to   { transform: translateY(7px)  rotate(calc(var(--rot) + 3deg)); }
   }
   .corner .piece { filter: blur(9px); }
-  .bubble { background: #fff; color: #23242b; border-radius: 999px; padding: .45em .9em; font-weight: 800; white-space: nowrap; box-shadow: 0 10px 22px rgba(60,40,80,.18); }
+  .bubble { background: #fff; color: #23242b; border-radius: 999px; padding: .45em .9em; font-weight: 800; white-space: nowrap; box-shadow: 0 10px 22px rgba(90,45,10,.18); }
   .bubble.mine { background: #8de08a; }
-  .glyph { font-weight: 900; line-height: 1; text-shadow: 0 8px 18px rgba(60,40,80,.25); white-space: nowrap; }
-  .icon { display: block; border-radius: 24%; box-shadow: 0 10px 22px rgba(60,40,80,.22); }
+  .glyph { font-weight: 900; line-height: 1; text-shadow: 0 8px 18px rgba(90,45,10,.25); white-space: nowrap; }
+  .icon { display: block; border-radius: 24%; box-shadow: 0 10px 22px rgba(90,45,10,.22); }
 
-  #ui { position: absolute; inset: 0; z-index: 10; pointer-events: none; text-shadow: 0 1px 6px rgba(60,40,80,.35); }
+  #ui { position: absolute; inset: 0; z-index: 10; pointer-events: none; text-shadow: 0 1px 6px rgba(90,45,10,.35); }
   #ui a, #ui button { pointer-events: auto; }
   #ui header { position: absolute; left: calc(var(--n) * 50); right: calc(var(--n) * 50); top: calc(var(--n) * 26); height: calc(var(--n) * 50); display: flex; align-items: center; }
   .logo { font-size: calc(var(--n) * 34); font-weight: 900; }
@@ -81,10 +81,10 @@
     .underline { transition: none; }
   }
   /* ここから下の画面（一覧・このサイトについて） */
-  body { background: #f6f2ff; color: #2d2147; }
+  body { background: #FFF3E6; color: #4a2410; }
   #more { font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; font-weight: 500; line-height: 1.9; }
   #more h1, #more h2, #more h3, #more p { margin: 0; }
-  #more a:focus-visible { outline: 3px solid #2d2147; outline-offset: 3px; }
+  #more a:focus-visible { outline: 3px solid #4a2410; outline-offset: 3px; }
   #more .mini { display: block; width: 84px; margin: 0 auto 26px; }
   .intro { text-align: center; padding: 72px 20px 24px; }
   .ghost { width: 132px; animation: float 3s ease-in-out infinite alternate; }
@@ -93,8 +93,8 @@
   .intro p { margin-top: 8px; }
   #more .head { font-size: clamp(22px, 5vw, 30px); font-weight: 900; text-align: center; border: 0; padding: 40px 20px 28px; }
   .game { padding: 56px 20px; }
-  .pink { background: #F2AFC0; }
-  .lavender { background: #B9B2E4; }
+  .pink { background: #FFAE6B; }
+  .lavender { background: #FF8F3A; }
   .inner { display: flex; align-items: center; justify-content: center; gap: 64px; max-width: 880px; margin: 0 auto; }
   .lavender .inner { flex-direction: row-reverse; }
   .shot { width: 230px; height: auto; flex: none; border: 8px solid #23242b; border-radius: 34px; box-shadow: 0 22px 40px rgba(45,33,71,.28); transform: rotate(-4deg); }
@@ -102,13 +102,13 @@
   .text { max-width: 440px; }
   #more .text h3 { display: flex; align-items: center; gap: 14px; font-size: clamp(24px, 6vw, 36px); font-weight: 900; line-height: 1.3; margin-bottom: 16px; }
   .text h3 img { border-radius: 24%; flex: none; }
-  #more .go { display: inline-block; margin-top: 24px; padding: 12px 26px; border-radius: 999px; background: #2d2147; color: #fff; font-weight: 800; text-decoration: none; }
+  #more .go { display: inline-block; margin-top: 24px; padding: 12px 26px; border-radius: 999px; background: #4a2410; color: #fff; font-weight: 800; text-decoration: none; }
   #more .go:active { transform: translateY(2px); }
   .about-site { max-width: 680px; margin: 0 auto; padding: 24px 20px 0; }
   .say { position: relative; background: #fff; border-radius: 32px; padding: 28px; }
   .say::before { content: ""; position: absolute; top: -18px; left: 50%; margin-left: -16px; border: 16px solid transparent; border-top: 0; border-bottom: 19px solid #fff; }
   #more .say .small { margin-top: 14px; font-size: 14px; }
-  #more .say a, #more .links a { color: #4a3478; }
+  #more .say a, #more .links a { color: #8a3d0a; }
   .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; padding: 56px 20px 48px; font-size: 14px; }
   @media (max-width: 700px) {
     .inner, .lavender .inner { flex-direction: column; gap: 32px; }
@@ -125,7 +125,7 @@
 
 <div id="ui">
   <header>
-    <a class="logo" href="#">ぐんはなゲームズ</a>
+    <a class="logo" href="#">軍花竜ゲームズ</a>
     <nav class="tabs"><span class="underline"></span></nav>
     <a class="about" href="about.html">運営について</a>
   </header>
@@ -139,13 +139,13 @@
 <main id="more">
   <section class="intro">
     <svg class="ghost" viewBox="70 60 260 280" aria-hidden="true"><g id="ghost-art">
-      <path d="M90 330V210Q90 110 200 110T310 210V330L274 300 238 330 200 300 162 330 126 300Z" fill="#fff" stroke="#4a3478" stroke-width="7" stroke-linejoin="round"/>
-      <circle cx="155" cy="215" r="14" fill="#2d2147"/><circle cx="245" cy="215" r="14" fill="#2d2147"/>
-      <circle cx="135" cy="250" r="12" fill="#F2AFC0"/><circle cx="265" cy="250" r="12" fill="#F2AFC0"/>
-      <ellipse cx="200" cy="248" rx="9" ry="7" fill="#2d2147"/>
-      <g transform="translate(260 105)" fill="#f48fb1"><circle cy="-22" r="18"/><circle cy="22" r="18"/><circle cx="-22" r="18"/><circle cx="22" r="18"/><circle r="13" fill="#ffca28"/></g></g>
+      <path d="M90 330V210Q90 110 200 110T310 210V330L274 300 238 330 200 300 162 330 126 300Z" fill="#fff" stroke="#8a3d0a" stroke-width="7" stroke-linejoin="round"/>
+      <circle cx="155" cy="215" r="14" fill="#4a2410"/><circle cx="245" cy="215" r="14" fill="#4a2410"/>
+      <circle cx="135" cy="250" r="12" fill="#FFAE6B"/><circle cx="265" cy="250" r="12" fill="#FFAE6B"/>
+      <ellipse cx="200" cy="248" rx="9" ry="7" fill="#4a2410"/>
+      <g transform="translate(260 105)" fill="#ff6b35"><circle cy="-22" r="18"/><circle cy="22" r="18"/><circle cx="-22" r="18"/><circle cx="22" r="18"/><circle r="13" fill="#ffca28"/></g></g>
     </svg>
-    <h1>ぐんはなゲームズ</h1>
+    <h1>軍花竜ゲームズ</h1>
     <p>ブラウザですぐ遊べる、無料の小さなゲーム集</p>
   </section>
 
@@ -192,7 +192,7 @@
 <script>
 // 小物: [種類, 中身, x, y, 大きさ, 傾き, ぼかし(角に置くもの)]
 const GAMES = [
-  { name: "既読から何分？", word: "既読", color: "#F2AFC0", url: "https://gunhana.com/kidoku/",
+  { name: "既読から何分？", word: "既読", color: "#FFAE6B", url: "https://gunhana.com/kidoku/",
     screen: "img/kidoku-screen.jpg", tagline: "返信のちょうどいいタイミング、わかる？",
     pieces: [
       ["bubble", "今ひま？", 340, 180, 34, -8],
@@ -203,7 +203,7 @@ const GAMES = [
       ["icon", "img/kidoku.png", -20, 620, 220, -12, true],
       ["bubble mine", "既読", 1260, 110, 60, 14, true],
     ] },
-  { name: "うとうと学園", word: "睡魔", color: "#B9B2E4", url: "https://gunhana.com/inemuri/",
+  { name: "うとうと学園", word: "睡魔", color: "#FF8F3A", url: "https://gunhana.com/inemuri/",
     screen: "img/inemuri-screen.jpg", tagline: "先生にバレずに、居眠りしろ。",
     pieces: [
       ["glyph", "Z", 420, 150, 100, -14],
