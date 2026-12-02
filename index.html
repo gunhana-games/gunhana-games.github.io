@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>軍花竜ゲームズ｜ブラウザで遊べる無料の小さなゲーム</title>
+<title>ぐんはなゲームズ｜ブラウザで遊べる無料の小さなゲーム</title>
 <meta name="description" content="「あるある」で笑える、ブラウザですぐ遊べる無料の小さなゲームを作っています。インストール不要、登録不要。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="軍花竜ゲームズ">
+<meta property="og:title" content="ぐんはなゲームズ">
 <meta property="og:description" content="ブラウザですぐ遊べる無料の小さなゲーム集。">
 <meta property="og:url" content="https://gunhana.com/">
 <meta name="twitter:card" content="summary">
@@ -87,7 +87,7 @@
   #more a:focus-visible { outline: 3px solid #4a2410; outline-offset: 3px; }
   #more .mini { display: block; width: 84px; margin: 0 auto 26px; }
   .intro { text-align: center; padding: 72px 20px 24px; }
-  .ghost { width: 132px; animation: float 3s ease-in-out infinite alternate; }
+  .ghost { width: 150px; animation: float 3s ease-in-out infinite alternate; }
   @keyframes float { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
   #more .intro h1 { font-size: clamp(30px, 8vw, 60px); font-weight: 900; line-height: 1.3; margin-top: 12px; }
   .intro p { margin-top: 8px; }
@@ -125,7 +125,7 @@
 
 <div id="ui">
   <header>
-    <a class="logo" href="#">軍花竜ゲームズ</a>
+    <a class="logo" href="#">ぐんはなゲームズ</a>
     <nav class="tabs"><span class="underline"></span></nav>
     <a class="about" href="about.html">運営について</a>
   </header>
@@ -138,14 +138,39 @@
 
 <main id="more">
   <section class="intro">
-    <svg class="ghost" viewBox="70 60 260 280" aria-hidden="true"><g id="ghost-art">
-      <path d="M90 330V210Q90 110 200 110T310 210V330L274 300 238 330 200 300 162 330 126 300Z" fill="#fff" stroke="#8a3d0a" stroke-width="7" stroke-linejoin="round"/>
-      <circle cx="155" cy="215" r="14" fill="#4a2410"/><circle cx="245" cy="215" r="14" fill="#4a2410"/>
-      <circle cx="135" cy="250" r="12" fill="#FFAE6B"/><circle cx="265" cy="250" r="12" fill="#FFAE6B"/>
-      <ellipse cx="200" cy="248" rx="9" ry="7" fill="#4a2410"/>
-      <g transform="translate(260 105)" fill="#ff6b35"><circle cy="-22" r="18"/><circle cy="22" r="18"/><circle cx="-22" r="18"/><circle cx="22" r="18"/><circle r="13" fill="#ffca28"/></g></g>
-    </svg>
-    <h1>軍花竜ゲームズ</h1>
+    <svg class="ghost" viewBox="-25 -2 180 180" aria-hidden="true"><g id="dragon-art">
+<defs>
+<clipPath id="bodyclip"><ellipse cx="65" cy="88" rx="50" ry="46"/></clipPath>
+<path id="wing" d="M32 88L-4 46Q-2 68 -18 80Q-4 82 -8 104Q8 92 26 108Z"/>
+<path id="wingbones" d="M30 92L-4 46M28 98L-18 80M26 104L-8 104"/>
+</defs>
+<g stroke="#8a3d0a" stroke-linejoin="round" stroke-linecap="round">
+  <!-- 羽（体の中心 x=65 を軸に左右対称） -->
+  <g transform="translate(9.75 14.4) scale(.85)" stroke-width="3.2">
+    <use href="#wing" fill="#FFD76B"/><use href="#wingbones" fill="none" stroke-width="2"/>
+    <g transform="translate(130 0) scale(-1 1)"><use href="#wing" fill="#FFD76B"/><use href="#wingbones" fill="none" stroke-width="2"/></g>
+  </g>
+  <!-- しっぽ（右側だけ。先の花が目印） -->
+  <path d="M98 126Q134 142 130 120" fill="none" stroke-width="12"/>
+  <path d="M98 126Q134 142 130 120" fill="none" stroke="#FF9A3D" stroke-width="6"/>
+  <!-- 角（体より先に描いて、根元を体でかくす） -->
+  <path d="M37 64Q28 30 49 30Q59 40 58 64Z M93 64Q102 30 81 30Q71 40 72 64Z" fill="#FFE08A" stroke-width="3"/>
+  <!-- 足・体 -->
+  <ellipse cx="46" cy="132" rx="14" ry="7" fill="#FF9A3D" stroke-width="3.5"/><ellipse cx="84" cy="132" rx="14" ry="7" fill="#FF9A3D" stroke-width="3.5"/>
+  <ellipse cx="65" cy="88" rx="50" ry="46" fill="#FF9A3D" stroke-width="3.5"/>
+  <!-- お腹（体の中だけ） -->
+  <g clip-path="url(#bodyclip)"><ellipse cx="65" cy="134" rx="25" ry="23" fill="#FFF3E6" stroke="none"/><path d="M46 118Q65 124 84 118 M42 128Q65 134 88 128" fill="none" stroke="#e9a56a" stroke-width="2.4"/></g>
+  <ellipse cx="65" cy="88" rx="50" ry="46" fill="none" stroke-width="3.5"/>
+  <!-- 顔 -->
+  <ellipse cx="45" cy="82" rx="7.5" ry="10" fill="#4a2410" stroke="none"/><ellipse cx="85" cy="82" rx="7.5" ry="10" fill="#4a2410" stroke="none"/>
+  <circle cx="42.5" cy="77.5" r="3.4" fill="#fff" stroke="none"/><circle cx="82.5" cy="77.5" r="3.4" fill="#fff" stroke="none"/><circle cx="48" cy="86" r="1.7" fill="#fff" stroke="none"/><circle cx="88" cy="86" r="1.7" fill="#fff" stroke="none"/>
+  <ellipse cx="27" cy="97" rx="8.5" ry="5.5" fill="#ff8aa0" stroke="none" opacity=".85"/><ellipse cx="103" cy="97" rx="8.5" ry="5.5" fill="#ff8aa0" stroke="none" opacity=".85"/>
+  <path d="M59 95Q65 101 71 95" fill="none" stroke="#4a2410" stroke-width="3"/>
+  <!-- 花（しっぽの先） -->
+  <g transform="translate(130 116)" fill="#ff6b35" stroke-width="1.8"><circle cy="-6" r="6"/><circle cy="6" r="6"/><circle cx="-6" r="6"/><circle cx="6" r="6"/><circle r="4" fill="#ffca28"/></g>
+</g>
+</g></svg>
+    <h1>ぐんはなゲームズ</h1>
     <p>ブラウザですぐ遊べる、無料の小さなゲーム集</p>
   </section>
 
@@ -175,7 +200,7 @@
 
   <section class="about-site">
     <h2 class="head">このサイトについて</h2>
-    <svg class="ghost mini" viewBox="70 60 260 280" aria-hidden="true"><use href="#ghost-art"/></svg>
+    <svg class="ghost mini" viewBox="-25 -2 180 180" aria-hidden="true"><use href="#dragon-art"/></svg>
     <div class="say">
       <p>誰でも「あるある」と笑えるような、短く遊べるゲームを作っています。スマホでもパソコンでも、ブラウザを開くだけで遊べます。新しいゲームができたら、ここに並べていきます。</p>
       <p class="small">更新情報は X でお知らせしています（<a href="contact.html">お問い合わせ・リンク</a>）。</p>
