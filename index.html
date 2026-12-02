@@ -28,7 +28,7 @@
   #stage { position: absolute; touch-action: pan-y; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
   .slide { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
   .frame { position: absolute; width: 1440px; height: 900px; transform-origin: 0 0; }
-  .layer { position: absolute; inset: 0; }
+  .layer { position: absolute; inset: 0; will-change: transform; }
   .word { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 900; line-height: 1; white-space: nowrap; }
   .shadow { position: absolute; border-radius: 50%; filter: blur(4px); background: radial-gradient(closest-side, rgba(90,45,10,.28), transparent); }
   .phone { position: absolute; left: 561px; top: 118px; width: 318px; padding: 9px; background: #23242b; border-radius: 42px; box-shadow: 0 24px 50px rgba(90,45,10,.28); }
@@ -441,6 +441,12 @@ addEventListener("resize", layout);
 
 settle(0);
 layout();
+
+// 切り替えのカクつき対策：ほかの画面の画像を先に読み込み、一度うしろで描いておく
+Promise.all([...stage.querySelectorAll("img")].map(i => i.decode().catch(() => {}))).then(() => {
+  slides.forEach((s, j) => { if (j !== current) { s.slide.style.visibility = "visible"; s.slide.style.zIndex = 0; } });
+  setTimeout(() => slides.forEach((s, j) => { if (j !== current && !busy) s.slide.style.visibility = "hidden"; }), 400);
+});
 
 // 最初の登場アニメーション
 document.fonts.ready.then(() => {
