@@ -369,6 +369,8 @@ function layout() {
   markTab(current);
 }
 
+// 大きい文字の入れ物は CSS で translateX(-50%) を持つので、動かすときもそれを含める
+const shift = (key, x) => key === "word" ? `translateX(calc(-50% + ${x}px))` : `translateX(${x}px)`;
 const clamp = v => Math.min(1, Math.max(0, v));
 function cover(t) {
   for (let i = 1; i < COVER.length; i++) {
@@ -404,14 +406,15 @@ function go(to, dir) {
   const step = now => {
     const t = (now - start) / DURATION;
     const c = cover(clamp(t));
-    const k = clamp((t - .5) / .42);
-    const eased = k * (2 - k);
+    // 文字や画像の動きは、開くタイミングに関係なく、最初から最後まで一続きに動かす（急に走り出さない）
+    const k = clamp((t - .15) / .8);
+    const e = 1 - Math.pow(1 - k, 3);
     a.slide.style.clipPath = dir > 0 ? `inset(0 ${c * 100}% 0 0)` : `inset(0 0 0 ${c * 100}%)`;
     LAYERS.forEach(key => {
-      a.layers[key].style.transform = `translateX(${-dir * c * .14 * 1440}px)`;
-      b.layers[key].style.transform = `translateX(${dir * (1 - eased) * FACTOR[key] * 1440}px)`;
+      a.layers[key].style.transform = shift(key, -dir * e * .14 * 1440);
+      b.layers[key].style.transform = shift(key, dir * (1 - e) * FACTOR[key] * 1440);
     });
-    if (t < 1 || k < 1) requestAnimationFrame(step);
+    if (t < 1) requestAnimationFrame(step);
     else settle(to);
   };
   step(start);
@@ -454,7 +457,7 @@ document.fonts.ready.then(() => {
   if (reduced) return;
   const timing = { duration: 900, easing: "cubic-bezier(.22,.8,.3,1)", fill: "backwards" };
   LAYERS.forEach(key => slides[current].layers[key].animate(
-    [{ transform: `translateX(${FACTOR[key] * 1440}px)` }, { transform: "none" }], timing));
+    [{ transform: shift(key, FACTOR[key] * 1440) }, { transform: shift(key, 0) }], timing));
   [".logo", ".tabs", ".about", "#prev", "#play", "#next"].forEach((selector, i) => {
     document.querySelector(selector).animate(
       [{ opacity: 0, translate: "0 14px" }, { opacity: 1, translate: "0 0" }],
