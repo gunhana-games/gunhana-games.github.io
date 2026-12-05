@@ -101,6 +101,16 @@
   .coral { background: #F2683C; }
   .inner { display: flex; align-items: center; justify-content: center; gap: 64px; max-width: 880px; margin: 0 auto; }
   .lavender .inner { flex-direction: row-reverse; }
+  /* 紹介動画（横30秒の PV）。見えている間だけ音なしで流す */
+  .game .inner:has(.pv) { max-width: 980px; gap: 52px; }
+  .pv { position: relative; flex: 0 0 460px; border: 7px solid #23242b; border-radius: 22px; overflow: hidden; background: #23242b; box-shadow: 0 22px 40px rgba(45,33,71,.28); transform: rotate(-2deg); }
+  .lavender .pv { transform: rotate(2deg); }
+  .pv video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 15px; }
+  .pv .snd { position: absolute; right: 10px; bottom: 10px; padding: 4px 12px; border: 0; border-radius: 999px; background: rgba(35,36,43,.72); color: #fff; font: 800 13px/1.6 "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; cursor: pointer; }
+  .pv .snd[aria-pressed="true"] { background: #ff6b35; }
+  .pv .snd:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .pv .start { position: absolute; inset: 0; display: grid; place-items: center; border: 0; background: none; cursor: pointer; }
+  .pv .start span { padding: 10px 24px; border-radius: 999px; background: rgba(35,36,43,.78); color: #fff; font: 800 16px/1.6 "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; }
   .shot { width: 230px; height: auto; flex: none; border: 8px solid #23242b; border-radius: 34px; box-shadow: 0 22px 40px rgba(45,33,71,.28); transform: rotate(-4deg); }
   .lavender .shot { transform: rotate(4deg); }
   .text { max-width: 440px; }
@@ -122,6 +132,8 @@
   @media (max-width: 700px) {
     .inner, .lavender .inner { flex-direction: column; gap: 32px; }
     .shot { width: 190px; }
+    .pv { flex: none; width: 100%; max-width: 520px; transform: rotate(-1.5deg); }
+    .lavender .pv { transform: rotate(1.5deg); }
     .text { text-align: center; }
     #more .text h3 { justify-content: center; }
   }
@@ -189,7 +201,10 @@
 
   <article class="game pink">
     <div class="inner">
-      <img class="shot" src="img/kidoku-screen.jpg" alt="既読から何分？のゲーム画面" width="405" height="720" loading="lazy">
+      <div class="pv">
+        <video src="video/kidoku-pv.mp4" poster="video/kidoku-pv.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="既読から何分？の紹介動画（30秒）"></video>
+        <button class="snd" type="button" aria-pressed="false">♪ 音を出す</button>
+      </div>
       <div class="text">
         <h3><img src="img/kidoku.png" alt="" width="52" height="52">既読から何分？</h3>
         <p>好きな人、上司、元恋人、母…。メッセージを既読にしてから、何分後に返すのが正解？ 返信のちょうどいいタイミングを当てるゲーム。</p>
@@ -200,7 +215,10 @@
 
   <article class="game lavender">
     <div class="inner">
-      <img class="shot" src="img/inemuri-screen.jpg" alt="うとうと学園のゲーム画面" width="405" height="720" loading="lazy">
+      <div class="pv">
+        <video src="video/inemuri-pv.mp4" poster="video/inemuri-pv.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="うとうと学園の紹介動画（30秒）"></video>
+        <button class="snd" type="button" aria-pressed="false">♪ 音を出す</button>
+      </div>
       <div class="text">
         <h3><img src="img/inemuri.png" alt="" width="52" height="52">うとうと学園</h3>
         <p>授業中、先生にバレずに居眠りしろ。長押しで目を閉じると眠気が下がる。でも先生に見られたらアウト。当てられたら、すぐに答えろ。</p>
@@ -211,7 +229,10 @@
 
   <article class="game coral">
     <div class="inner">
-      <img class="shot" src="img/shower-screen.jpg" alt="40.0℃にして浴びろのゲーム画面" width="405" height="720" loading="lazy">
+      <div class="pv">
+        <video src="video/shower-pv.mp4" poster="video/shower-pv.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="40.0℃にして浴びろの紹介動画（30秒）"></video>
+        <button class="snd" type="button" aria-pressed="false">♪ 音を出す</button>
+      </div>
       <div class="text">
         <h3><img src="img/shower.png" alt="" width="52" height="52">40.0℃にして浴びろ</h3>
         <p>赤と青の蛇口を回して、シャワーをちょうど40.0℃にして浴びるゲーム。お湯は遅れて変わるので、回しすぎると熱湯か氷水。確かめるほど点が減る。</p>
@@ -483,6 +504,44 @@ document.fonts.ready.then(() => {
   // 表示が止まっていても、3秒後には必ず全部見えるようにする
   setTimeout(() => document.getAnimations().forEach(a => { if (!(a instanceof CSSAnimation)) a.finish(); }), 3000);
 });
+</script>
+<script>
+// 紹介動画：画面に半分以上見えている間だけ音なしで流す（読み込みも見えてから）。
+// 動きを減らす設定・データセーバーのときは自動で流さず、押したら流す。
+(() => {
+  const boxes = [...document.querySelectorAll(".pv")];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+  const vids = boxes.map(b => b.querySelector("video"));
+  const setSound = (v, on) => {
+    v.muted = !on;
+    const b = v.parentNode.querySelector(".snd");
+    b.setAttribute("aria-pressed", on);
+    b.textContent = on ? "♪ 音を消す" : "♪ 音を出す";
+  };
+  const play = v => { const p = v.play(); if (p) p.catch(() => {}); };
+  boxes.forEach((box, i) => {
+    const v = vids[i];
+    box.querySelector(".snd").addEventListener("click", () => {
+      const on = v.muted;
+      vids.forEach(o => { if (o !== v) setSound(o, false); });  // 鳴らすのは1本だけ
+      setSound(v, on);
+      if (on) play(v);
+    });
+    if (calm) {
+      const btn = document.createElement("button");
+      btn.className = "start"; btn.type = "button";
+      btn.innerHTML = "<span>▶ 動画を見る</span>";
+      btn.addEventListener("click", () => { btn.remove(); box.querySelector(".snd").hidden = true; v.setAttribute("controls", ""); v.muted = false; play(v); });
+      box.appendChild(btn);
+    }
+  });
+  if (calm || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target.querySelector("video");
+    if (e.isIntersecting) play(v); else v.pause();
+  }), { threshold: 0.5 });
+  boxes.forEach(b => io.observe(b));
+})();
 </script>
 </body>
 </html>
