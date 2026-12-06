@@ -101,7 +101,7 @@
   .coral { background: #F2683C; }
   .inner { display: flex; align-items: center; justify-content: center; gap: 64px; max-width: 880px; margin: 0 auto; }
   .lavender .inner { flex-direction: row-reverse; }
-  /* 紹介動画（横30秒の PV）。一番よく見えている1本だけ音なしで流す。止める・戻すは再生バーで */
+  /* 紹介動画（横30秒の PV）。画面の真ん中に一番近い1本だけ音なしで流す。止める・戻すは再生バーで */
   .game .inner:has(.pv) { max-width: 980px; gap: 52px; }
   .pv { position: relative; flex: 0 0 460px; border: 7px solid #23242b; border-radius: 22px; overflow: hidden; background: #23242b; box-shadow: 0 22px 40px rgba(45,33,71,.28); transform: rotate(-2deg); }
   .lavender .pv { transform: rotate(2deg); }
@@ -499,13 +499,12 @@ document.fonts.ready.then(() => {
 });
 </script>
 <script>
-// 紹介動画：一番よく見えている1本だけを音なしで流す（読み込みも見えてから。同時に流れるのは1本）。
+// 紹介動画：画面の真ん中に一番近い1本だけを音なしで流す（読み込みも見えてから。同時に流れるのは1本）。
 // 止める・戻す・音は再生バーで。自分で止めた動画は勝手に流し直さない。
 // 動きを減らす設定・データセーバーのときは自動で流さない（再生バーで流せる）。
 (() => {
   const vids = [...document.querySelectorAll(".pv video")];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
-  const ratio = new Map(vids.map(v => [v, 0]));
   const held = new Set();     // 自分で止めた動画
   const auto = new Set();     // こちらから止めた動画（pause の知らせは少し遅れて届くので、印を付けておく）
   const stop = v => { if (!v.paused) { auto.add(v); v.pause(); } };
@@ -514,23 +513,33 @@ document.fonts.ready.then(() => {
     v.addEventListener("play", () => { held.delete(v); vids.forEach(o => { if (o !== v) stop(o); }); });
     v.addEventListener("pause", () => { if (auto.has(v)) auto.delete(v); else if (!v.ended) held.add(v); });
   });
-  if (calm || !("IntersectionObserver" in window)) return;
+  if (calm) return;
+  // 半分以上見えている動画のうち、画面の真ん中に一番近い1本を流す。
+  // 入れ替わりでチラつかないよう、今の1本より 60px 以上真ん中に近いときだけ替える。
+  const look = v => {
+    const r = v.getBoundingClientRect(), vh = innerHeight;
+    const seen = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) / r.height;
+    return { seen, gap: Math.abs((r.top + r.bottom) / 2 - vh / 2) };
+  };
   const pick = () => {
+    const info = new Map(vids.map(v => [v, look(v)]));
+    vids.forEach(v => { if (info.get(v).seen === 0) held.delete(v); });  // 画面から出たら、次に来たときはまた流す
     const now = vids.find(v => !v.paused);
-    if (now && ratio.get(now) >= 0.5) return;          // 流れている1本がまだ見えていればそのまま
-    if (now) stop(now);
     let best = null;
-    vids.forEach(v => { if (ratio.get(v) >= 0.5 && !held.has(v) && (!best || ratio.get(v) > ratio.get(best))) best = v; });
+    vids.forEach(v => {
+      const i = info.get(v);
+      if (i.seen >= 0.5 && (!best || i.gap < info.get(best).gap)) best = v;
+    });
+    if (best && held.has(best)) best = null;  // 真ん中の動画を自分で止めたら、ほかも流さない
+    if (now && info.get(now).seen >= 0.5 && (!best || best === now || info.get(best).gap > info.get(now).gap - 60)) return;
+    if (now) stop(now);
     if (best) play(best);
   };
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => {
-      ratio.set(e.target, e.intersectionRatio);
-      if (e.intersectionRatio === 0) held.delete(e.target);  // 画面から出たら、次に来たときはまた流す
-    });
-    pick();
-  }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
-  vids.forEach(v => io.observe(v));
+  let queued = false;
+  const later = () => { if (!queued) { queued = true; setTimeout(() => { queued = false; pick(); }, 100); } };  // スクロール中は0.1秒に1回だけ見る
+  addEventListener("scroll", later, { passive: true });
+  addEventListener("resize", later);
+  pick();
 })();
 </script>
 </body>
