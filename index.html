@@ -54,7 +54,7 @@
   #ui a, #ui button { pointer-events: auto; }
   #ui header { position: absolute; left: calc(var(--n) * 50); right: calc(var(--n) * 50); top: calc(var(--n) * 26); height: calc(var(--n) * 50); display: flex; align-items: center; }
   .logo { font-size: calc(var(--n) * 34); font-weight: 900; }
-  .tabs { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: calc(var(--n) * 70); font-size: calc(var(--n) * 22); font-weight: 800; white-space: nowrap; }
+  .tabs { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: calc(var(--n) * 48); font-size: calc(var(--n) * 22); font-weight: 800; white-space: nowrap; }
   .tabs button { padding: calc(var(--n) * 6) 0; text-shadow: inherit; }
   .underline { position: absolute; left: 0; bottom: -2px; height: 2px; border-radius: 2px; background: #fff; transition: transform .6s cubic-bezier(.65,0,.35,1), width .6s cubic-bezier(.65,0,.35,1); }
   .about { margin-left: auto; font-size: calc(var(--n) * 20); font-weight: 800; }
@@ -70,7 +70,7 @@
     #ui header { left: 20px; right: 20px; top: 16px; height: 40px; }
     .logo { font-size: 20px; }
     .about { font-size: 14px; }
-    .tabs { top: 52px; gap: 14px; font-size: 13px; }
+    .tabs { top: 52px; gap: 11px; font-size: 12px; }
     .scroll { font-size: 11px; bottom: 4px; }
     .play { font-size: 15px; bottom: 28px; padding: 10px 22px; }
     .arrow { bottom: 24px; width: 48px; height: 48px; }
@@ -99,12 +99,13 @@
   .pink { background: #FFAE6B; }
   .lavender { background: #FF8F3A; }
   .coral { background: #F2683C; }
+  .brick { background: #D9482F; }
   .inner { display: flex; align-items: center; justify-content: center; gap: 64px; max-width: 880px; margin: 0 auto; }
-  .lavender .inner { flex-direction: row-reverse; }
+  .lavender .inner, .brick .inner { flex-direction: row-reverse; }
   /* 紹介動画（横30秒の PV）。画面の真ん中に一番近い1本だけ音なしで流す。止める・戻すは再生バーで */
   .game .inner:has(.pv) { max-width: 980px; gap: 52px; }
   .pv { position: relative; flex: 0 0 460px; border: 7px solid #23242b; border-radius: 22px; overflow: hidden; background: #23242b; box-shadow: 0 22px 40px rgba(45,33,71,.28); transform: rotate(-2deg); }
-  .lavender .pv { transform: rotate(2deg); }
+  .lavender .pv, .brick .pv { transform: rotate(2deg); }
   .pv video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 15px; }
   .shot { width: 230px; height: auto; flex: none; border: 8px solid #23242b; border-radius: 34px; box-shadow: 0 22px 40px rgba(45,33,71,.28); transform: rotate(-4deg); }
   .lavender .shot { transform: rotate(4deg); }
@@ -125,10 +126,10 @@
   #more .cheer .small { margin-top: 16px; font-size: 13px; }
   .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; padding: 56px 20px 48px; font-size: 14px; }
   @media (max-width: 700px) {
-    .inner, .lavender .inner { flex-direction: column; gap: 32px; }
+    .inner, .lavender .inner, .brick .inner { flex-direction: column; gap: 32px; }
     .shot { width: 190px; }
     .pv { flex: none; width: 100%; max-width: 520px; transform: rotate(-1.5deg); }
-    .lavender .pv { transform: rotate(1.5deg); }
+    .lavender .pv, .brick .pv { transform: rotate(1.5deg); }
     .text { text-align: center; }
     #more .text h3 { justify-content: center; }
   }
@@ -233,6 +234,19 @@
     </div>
   </article>
 
+  <article class="game brick">
+    <div class="inner">
+      <div class="pv">
+        <video src="video/daruma-pv.mp4" poster="video/daruma-pv.jpg" width="960" height="540" muted loop playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="だるまさんがころんだ 5時までの紹介動画（30秒）"></video>
+      </div>
+      <div class="text">
+        <h3><img src="img/daruma.png" alt="" width="52" height="52"><span>だるまさんがころんだ <span style="white-space:nowrap">5時まで</span></span></h3>
+        <p>長押しで走って、はなすと止まる。でも走るほど急には止まれない。鬼はフェイントをかけてくる。5時のチャイムまでに、何人タッチできる？</p>
+        <a class="go" href="https://gunhana.com/daruma/">▶ 遊ぶ（無料・登録なし）</a>
+      </div>
+    </div>
+  </article>
+
   <section class="about-site">
     <h2 class="head">このサイトについて</h2>
     <svg class="ghost mini" viewBox="-25 -2 180 180" aria-hidden="true"><use href="#dragon-art"/></svg>
@@ -296,6 +310,17 @@ const GAMES = [
       ["icon", "img/shower.png", -20, 620, 220, -12, true],
       ["glyph", "ざー", 1230, 90, 110, 12, true],
     ] },
+  { name: "だるまさんがころんだ 5時まで", tab: "だるまさん", word: "5時", color: "#D9482F", url: "https://gunhana.com/daruma/",
+    screen: "img/daruma-screen.jpg", tagline: "走るほど、急には止まれない。",
+    pieces: [
+      ["bubble", "だるまさんが…", 270, 190, 34, -8],
+      ["glyph", "じーっ", 930, 180, 80, 10],
+      ["bubble mine", "タッチ！", 260, 480, 36, 6],
+      ["glyph", "！", 1180, 420, 150, 12],
+      ["bubble", "うごいた！", 945, 600, 38, 8],
+      ["icon", "img/daruma.png", -20, 620, 220, -12, true],
+      ["glyph", "17:00", 1190, 90, 100, 12, true],
+    ] },
 ];
 const SHADOWS = [[345,650,170,24], [720,680,340,32], [1318,638,160,22], [1045,760,150,22]];
 // 画面が切り替わるときの「時間 → 覆った割合」(元のプロンプトの実測表)
@@ -356,7 +381,7 @@ const slides = GAMES.map((game, i) => {
   });
 
   const tab = el("button", "", tabs);
-  tab.textContent = game.name;
+  tab.textContent = game.tab || game.name;
   tab.onclick = () => { touch(); go(i, i > current ? 1 : -1); };
   return { slide, frame, layers, word, tab };
 });
