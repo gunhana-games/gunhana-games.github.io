@@ -30,6 +30,13 @@
 
   #stage { position: absolute; touch-action: pan-y; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
   .slide { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+  /* 切り替え画面も、ゲームごとに背景の模様を変える（下の一覧と同じ柄） */
+  .slide::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  .slide.p0::before { background: radial-gradient(circle, rgba(255,255,255,.28) 9px, transparent 10px) 0 0 / 84px 84px, radial-gradient(circle, rgba(255,255,255,.28) 9px, transparent 10px) 42px 42px / 84px 84px; }
+  .slide.p1::before { background: repeating-linear-gradient(transparent 0 61px, rgba(255,255,255,.24) 61px 64px); }
+  .slide.p2::before { background: repeating-linear-gradient(100deg, transparent 0 46px, rgba(255,255,255,.15) 46px 51px, transparent 51px 82px, rgba(255,255,255,.09) 82px 85px); }
+  .slide.p3 { background-image: linear-gradient(#E4602F, #B93A33) !important; }
+  .slide.p3::before { background: radial-gradient(circle at 50% 108%, rgba(255,215,107,.55) 0 34vmin, rgba(255,215,107,.2) calc(34vmin + 1px) 50vmin, transparent calc(50vmin + 1px)); }
   .frame { position: absolute; width: 1440px; height: 900px; transform-origin: 0 0; }
   .layer { position: absolute; inset: 0; will-change: transform; }
   .word { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 900; line-height: 1; white-space: nowrap; }
@@ -100,12 +107,40 @@
   .lavender { background: #FF8F3A; }
   .coral { background: #F2683C; }
   .brick { background: #D9482F; }
+  /* ゲームごとに、背景の模様・上の区切りの形・小物を変える（色はオレンジ系のまま） */
+  .game { position: relative; overflow: hidden; padding-top: 84px; }
+  .game .inner { position: relative; z-index: 1; }
+  .game::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  .game::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; pointer-events: none; }
+  /* 既読：水玉＋ふきだしのような丸い区切り */
+  .pink::before { background: radial-gradient(circle, rgba(255,255,255,.3) 5px, transparent 6px) 0 0 / 44px 44px, radial-gradient(circle, rgba(255,255,255,.3) 5px, transparent 6px) 22px 22px / 44px 44px; }
+  .pink::after { height: 26px; background: radial-gradient(circle at 50% 0, #FFF3E6 25px, transparent 26px) 0 0 / 56px 26px repeat-x; }
+  /* うとうと学園：ノートの罫線＋ぎざぎざ */
+  .lavender::before { background: repeating-linear-gradient(transparent 0 37px, rgba(255,255,255,.26) 37px 39px); }
+  .lavender::after { height: 22px; background: linear-gradient(135deg, #FFAE6B 50%, transparent 51%) 0 0 / 44px 22px repeat-x, linear-gradient(225deg, #FFAE6B 50%, transparent 51%) 0 0 / 44px 22px repeat-x; }
+  /* シャワー：ななめの水の線＋しずく */
+  .coral::before { background: repeating-linear-gradient(100deg, transparent 0 30px, rgba(255,255,255,.16) 30px 33px, transparent 33px 52px, rgba(255,255,255,.1) 52px 54px); }
+  .coral::after { height: 46px; background: radial-gradient(ellipse 13px 45px at 50% 0, #FF8F3A 98%, transparent 100%) 0 0 / 92px 46px repeat-x, radial-gradient(ellipse 11px 26px at 50% 0, #FF8F3A 98%, transparent 100%) 46px 0 / 92px 46px repeat-x; }
+  /* だるまさん：夕焼けの空としずむ太陽＋丘 */
+  .brick { background: linear-gradient(#E0562F, #B93A33); }
+  .brick::before { background: radial-gradient(circle at 93% 100%, rgba(255,215,107,.6) 0 130px, rgba(255,215,107,.22) 131px 190px, transparent 191px); }
+  .brick::after { height: 40px; background: radial-gradient(ellipse 60% 38px at 50% 0, #F2683C 98%, transparent 100%); }
+  #more .brick .text { color: #FFF3E6; }
+  #more .brick .go { background: #FFF3E6; color: #4a2410; }
+  .deco { position: absolute; z-index: 0; pointer-events: none; rotate: var(--r, 0deg); white-space: nowrap; }
+  .deco.bubble { font-size: 20px; }
+  .deco.glyph { color: rgba(255,255,255,.55); text-shadow: none; }
+  @media (max-width: 700px) { .deco.wide { display: none; } .deco { scale: .7; } }
   .inner { display: flex; align-items: center; justify-content: center; gap: 64px; max-width: 880px; margin: 0 auto; }
   .lavender .inner, .brick .inner { flex-direction: row-reverse; }
   /* 紹介動画（横30秒の PV）。画面の真ん中に一番近い1本だけ音なしで流す。止める・戻すは再生バーで */
   .game .inner:has(.pv) { max-width: 980px; gap: 52px; }
   .pv { position: relative; flex: 0 0 460px; border: 7px solid #23242b; border-radius: 22px; overflow: hidden; background: #23242b; box-shadow: 0 22px 40px rgba(45,33,71,.28); transform: rotate(-2deg); }
   .lavender .pv, .brick .pv { transform: rotate(2deg); }
+  .coral .pv { border-radius: 40px; }
+  .coral .pv video { border-radius: 33px; }
+  .lavender .pv { border-color: #fff; background: #fff; }
+  .brick .pv { border-color: #4a2410; background: #4a2410; }
   .pv video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 15px; }
   .shot { width: 230px; height: auto; flex: none; border: 8px solid #23242b; border-radius: 34px; box-shadow: 0 22px 40px rgba(45,33,71,.28); transform: rotate(-4deg); }
   .lavender .shot { transform: rotate(4deg); }
@@ -196,6 +231,7 @@
   <h2 class="head">ゲーム一覧</h2>
 
   <article class="game pink">
+    <div aria-hidden="true"><span class="deco bubble" style="left:2%;top:104px;--r:-8deg">今ひま？</span><span class="deco bubble mine wide" style="right:5%;bottom:40px;--r:6deg">既読</span><span class="deco glyph wide" style="right:9%;top:90px;font-size:90px;--r:12deg">？</span></div>
     <div class="inner">
       <div class="pv">
         <video src="video/kidoku-pv.mp4" poster="video/kidoku-pv.jpg" width="960" height="540" muted loop playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="既読から何分？の紹介動画（30秒）"></video>
@@ -209,6 +245,7 @@
   </article>
 
   <article class="game lavender">
+    <div aria-hidden="true"><span class="deco glyph" style="right:5%;top:84px;font-size:96px;--r:12deg">Z</span><span class="deco glyph" style="right:13%;top:160px;font-size:56px;--r:-8deg">z</span><span class="deco glyph wide" style="left:1.5%;bottom:24px;font-size:84px;--r:-14deg">Zz</span></div>
     <div class="inner">
       <div class="pv">
         <video src="video/inemuri-pv.mp4" poster="video/inemuri-pv.jpg" width="960" height="540" muted loop playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="うとうと学園の紹介動画（30秒）"></video>
@@ -222,6 +259,7 @@
   </article>
 
   <article class="game coral">
+    <div aria-hidden="true"><span class="deco glyph" style="left:2%;top:84px;font-size:90px;--r:-10deg">♨</span><span class="deco glyph wide" style="right:4%;bottom:30px;font-size:64px;--r:8deg">40.0℃</span></div>
     <div class="inner">
       <div class="pv">
         <video src="video/shower-pv.mp4" poster="video/shower-pv.jpg" width="960" height="540" muted loop playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="40.0℃にして浴びろの紹介動画（30秒）"></video>
@@ -235,6 +273,7 @@
   </article>
 
   <article class="game brick">
+    <div aria-hidden="true"><span class="deco glyph wide" style="left:2%;bottom:26px;font-size:44px;--r:-8deg">17:00</span></div>
     <div class="inner">
       <div class="pv">
         <video src="video/daruma-pv.mp4" poster="video/daruma-pv.jpg" width="960" height="540" muted loop playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="だるまさんがころんだ 5時までの紹介動画（30秒）"></video>
@@ -345,7 +384,7 @@ const underline = document.querySelector(".underline");
 const play = document.getElementById("play");
 
 const slides = GAMES.map((game, i) => {
-  const slide = el("section", "slide", stage);
+  const slide = el("section", "slide p" + i, stage);
   slide.style.background = game.color;
   const frame = el("div", "frame", slide);
   const layers = {};
