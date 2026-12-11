@@ -15,12 +15,11 @@
 <link rel="canonical" href="https://gunhana.com/">
 <meta name="theme-color" content="#FFAE6B">
 <link rel="icon" href="img/kidoku.png">
-<link rel="stylesheet" href="style.css">
 <style>
   /* 丸い書体（M PLUS Rounded 1c / ライセンスは fonts/OFL.txt）。このページで使う文字だけを入れてある */
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=20261211) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=20261211) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=20261211) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=20261211b) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=20261211b) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=20261211b) format("woff2"); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root { --u: 1; --n: clamp(0.5px, min(0.06944vw, 0.11111vh), 1.3px); }
   #hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; color: #fff; line-height: normal; font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -32,14 +31,14 @@
   .slide { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
   /* 切り替え画面も、ゲームごとに背景の模様を変える（下の一覧と同じ柄） */
   .slide::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
-  .slide.p0::before { background: radial-gradient(circle, rgba(255,255,255,.28) 9px, transparent 10px) 0 0 / 84px 84px, radial-gradient(circle, rgba(255,255,255,.28) 9px, transparent 10px) 42px 42px / 84px 84px; }
-  .slide.p1::before { background: repeating-linear-gradient(transparent 0 61px, rgba(255,255,255,.24) 61px 64px); }
-  .slide.p2::before { background: repeating-linear-gradient(100deg, transparent 0 46px, rgba(255,255,255,.15) 46px 51px, transparent 51px 82px, rgba(255,255,255,.09) 82px 85px); }
-  .slide.p3 { background-image: linear-gradient(#E4602F, #B93A33) !important; }
-  .slide.p3::before { background: radial-gradient(circle at 50% 108%, rgba(255,215,107,.55) 0 34vmin, rgba(255,215,107,.2) calc(34vmin + 1px) 50vmin, transparent calc(50vmin + 1px)); }
-  .slide.p4::before { background: radial-gradient(circle, rgba(255,255,255,.75) 0 4px, transparent 5px) 10px 20px / 200px 230px, radial-gradient(circle, rgba(255,255,255,.5) 0 7px, transparent 8px) 70px 90px / 290px 260px, radial-gradient(circle, rgba(255,255,255,.6) 0 3px, transparent 4px) 40px 60px / 140px 170px; }
-  .slide.p5::before { background: linear-gradient(rgba(255,255,255,.16) 2px, transparent 2px) 0 0 / 72px 72px, linear-gradient(90deg, rgba(255,255,255,.16) 2px, transparent 2px) 0 0 / 72px 72px; }
-  .slide.p6::before { background: repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 80px, transparent 80px calc(80px * 2)); }
+  .slide.s-kidoku::before { background: radial-gradient(circle, rgba(255,255,255,.28) 9px, transparent 10px) 0 0 / 84px 84px, radial-gradient(circle, rgba(255,255,255,.28) 9px, transparent 10px) 42px 42px / 84px 84px; }
+  .slide.s-inemuri::before { background: repeating-linear-gradient(transparent 0 61px, rgba(255,255,255,.24) 61px 64px); }
+  .slide.s-shower::before { background: repeating-linear-gradient(100deg, transparent 0 46px, rgba(255,255,255,.15) 46px 51px, transparent 51px 82px, rgba(255,255,255,.09) 82px 85px); }
+  .slide.s-daruma { background-image: linear-gradient(#E4602F, #B93A33) !important; }
+  .slide.s-daruma::before { background: radial-gradient(circle at 50% 108%, rgba(255,215,107,.55) 0 34vmin, rgba(255,215,107,.2) calc(34vmin + 1px) 50vmin, transparent calc(50vmin + 1px)); }
+  .slide.s-yukidama::before { background: radial-gradient(circle, rgba(255,255,255,.75) 0 4px, transparent 5px) 10px 20px / 200px 230px, radial-gradient(circle, rgba(255,255,255,.5) 0 7px, transparent 8px) 70px 90px / 290px 260px, radial-gradient(circle, rgba(255,255,255,.6) 0 3px, transparent 4px) 40px 60px / 140px 170px; }
+  .slide.s-shacho::before { background: linear-gradient(rgba(255,255,255,.16) 2px, transparent 2px) 0 0 / 72px 72px, linear-gradient(90deg, rgba(255,255,255,.16) 2px, transparent 2px) 0 0 / 72px 72px; }
+  .slide.s-mayoi::before { background: repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 80px, transparent 80px calc(80px * 2)); }
   .frame { position: absolute; width: 1440px; height: 900px; transform-origin: 0 0; }
   .layer { position: absolute; inset: 0; will-change: transform; }
   .word { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 900; line-height: 1; white-space: nowrap; }
@@ -93,111 +92,260 @@
     .bob { animation: none; transform: rotate(var(--rot)); }
     .underline { transition: none; }
   }
-  /* ここから下の画面（一覧・このサイトについて） */
+  /* ===== ここから下の画面 ===== */
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   body { background: #FFF3E6; color: #4a2410; }
-  #more { font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; font-weight: 500; line-height: 1.9; }
-  #more h1, #more h2, #more h3, #more p { margin: 0; }
-  #more a:focus-visible { outline: 3px solid #4a2410; outline-offset: 3px; }
-  #more .mini { display: block; width: 84px; margin: 0 auto 26px; }
-  .intro { text-align: center; padding: 72px 20px 24px; }
-  .ghost { width: 150px; animation: float 3s ease-in-out infinite alternate; }
-  @keyframes float { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
-  #more .intro h1 { font-size: clamp(30px, 8vw, 60px); font-weight: 900; line-height: 1.3; margin-top: 12px; }
-  .intro p { margin-top: 8px; }
-  #more .head { font-size: clamp(22px, 5vw, 30px); font-weight: 900; text-align: center; border: 0; padding: 40px 20px 28px; }
-  .game { padding: 56px 20px; }
-  .pink { background: #FFAE6B; }
-  .lavender { background: #FF8F3A; }
-  .coral { background: #F2683C; }
-  .brick { background: #D9482F; }
-  /* ゲームごとに、背景の模様・上の区切りの形・小物を変える（色はオレンジ系のまま） */
-  .game { position: relative; overflow: hidden; padding-top: 84px; }
-  .game .inner { position: relative; z-index: 1; }
-  .game::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
-  .game::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; pointer-events: none; }
-  /* 既読：水玉＋ふきだしのような丸い区切り */
-  .pink::before { background: radial-gradient(circle, rgba(255,255,255,.3) 5px, transparent 6px) 0 0 / 44px 44px, radial-gradient(circle, rgba(255,255,255,.3) 5px, transparent 6px) 22px 22px / 44px 44px; }
-  .pink::after { height: 26px; background: radial-gradient(circle at 50% 0, #FFF3E6 25px, transparent 26px) 0 0 / 56px 26px repeat-x; }
-  /* うとうと学園：ノートの罫線＋ぎざぎざ */
-  .lavender::before { background: repeating-linear-gradient(transparent 0 37px, rgba(255,255,255,.26) 37px 39px); }
-  .lavender::after { height: 22px; background: linear-gradient(135deg, #FFAE6B 50%, transparent 51%) 0 0 / 44px 22px repeat-x, linear-gradient(225deg, #FFAE6B 50%, transparent 51%) 0 0 / 44px 22px repeat-x; }
-  /* シャワー：ななめの水の線＋しずく */
-  .coral::before { background: repeating-linear-gradient(100deg, transparent 0 30px, rgba(255,255,255,.16) 30px 33px, transparent 33px 52px, rgba(255,255,255,.1) 52px 54px); }
-  .coral::after { height: 46px; background: radial-gradient(ellipse 13px 45px at 50% 0, #FF8F3A 98%, transparent 100%) 0 0 / 92px 46px repeat-x, radial-gradient(ellipse 11px 26px at 50% 0, #FF8F3A 98%, transparent 100%) 46px 0 / 92px 46px repeat-x; }
-  /* だるまさん：夕焼けの空としずむ太陽＋丘 */
-  .brick { background: linear-gradient(#E0562F, #B93A33); }
-  .brick::before { background: radial-gradient(circle at 93% 100%, rgba(255,215,107,.6) 0 130px, rgba(255,215,107,.22) 131px 190px, transparent 191px); }
-  .brick::after { height: 40px; background: radial-gradient(ellipse 60% 38px at 50% 0, #F2683C 98%, transparent 100%); }
-  #more .brick .text { color: #FFF3E6; }
-  #more .brick .go { background: #FFF3E6; color: #4a2410; }
-  /* 雪玉：降る雪＋雪の山 */
-  .amber { background: #F59A1F; }
-  .amber::before { background: radial-gradient(circle, rgba(255,255,255,.75) 0 4px, transparent 5px) 10px 20px / 130px 150px, radial-gradient(circle, rgba(255,255,255,.5) 0 7px, transparent 8px) 70px 90px / 190px 170px, radial-gradient(circle, rgba(255,255,255,.6) 0 3px, transparent 4px) 40px 60px / 90px 110px; }
-  .amber::after { height: 34px; background: radial-gradient(ellipse 90px 33px at 50% 0, #B93A33 98%, transparent 100%) 0 0 / 150px 34px repeat-x; }
-  .amber .pv { border-color: #fff; background: #fff; border-radius: 30px; transform: rotate(-2.5deg); }
-  .amber .pv video { border-radius: 23px; }
-  /* 社長：グラフ用紙＋くしの歯 */
-  .rust { background: #C9651F; }
-  .rust::before { background: linear-gradient(rgba(255,255,255,.16) 2px, transparent 2px) 0 0 / 46px 46px, linear-gradient(90deg, rgba(255,255,255,.16) 2px, transparent 2px) 0 0 / 46px 46px; }
-  .rust::after { height: 20px; background: repeating-linear-gradient(90deg, #F59A1F 0 34px, transparent 34px 46px); }
-  .rust .pv { border-color: #FFD76B; background: #FFD76B; border-radius: 10px; transform: rotate(1.5deg); }
-  .rust .pv video { border-radius: 4px; }
-  #more .rust .text { color: #FFF3E6; }
-  #more .rust .go { background: #FFD76B; color: #4a2410; }
-  .rust .inner { flex-direction: row-reverse; }
-  /* 本性診断：ななめの太いしま＋進み具合の点線 */
-  .salmon { background: #F0764E; }
-  .salmon::before { background: repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 46px, transparent 46px calc(46px * 2)); }
-  .salmon::after { top: 26px; height: 7px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.8) 0 44px, transparent 44px 58px); }
-  .salmon .pv { border-color: #2b2f55; background: #2b2f55; transform: rotate(-1.5deg); }
-  @media (max-width: 700px) { .rust .inner { flex-direction: column; } }
-  .deco { position: absolute; z-index: 0; pointer-events: none; rotate: var(--r, 0deg); white-space: nowrap; }
-  .deco.bubble { font-size: 20px; }
-  .deco.glyph { color: rgba(255,255,255,.55); text-shadow: none; }
-  @media (max-width: 700px) { .deco.wide { display: none; } .deco { scale: .7; } }
-  .inner { display: flex; align-items: center; justify-content: center; gap: 64px; max-width: 880px; margin: 0 auto; }
-  .lavender .inner, .brick .inner { flex-direction: row-reverse; }
-  /* 紹介動画（横30秒の PV）。画面の真ん中に一番近い1本だけ音なしで流す。止める・戻すは再生バーで */
-  .game .inner:has(.pv) { max-width: 980px; gap: 52px; }
-  .pv { position: relative; flex: 0 0 460px; border: 7px solid #23242b; border-radius: 22px; overflow: hidden; background: #23242b; box-shadow: 0 22px 40px rgba(45,33,71,.28); transform: rotate(-2deg); }
-  .lavender .pv, .brick .pv { transform: rotate(2deg); }
-  .coral .pv { border-radius: 40px; }
-  .coral .pv video { border-radius: 33px; }
-  .lavender .pv { border-color: #fff; background: #fff; }
-  .brick .pv { border-color: #4a2410; background: #4a2410; }
-  .pv video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 15px; }
-  .shot { width: 230px; height: auto; flex: none; border: 8px solid #23242b; border-radius: 34px; box-shadow: 0 22px 40px rgba(45,33,71,.28); transform: rotate(-4deg); }
-  .lavender .shot { transform: rotate(4deg); }
-  .text { max-width: 440px; }
-  #more .text h3 { display: flex; align-items: center; gap: 14px; font-size: clamp(24px, 6vw, 36px); font-weight: 900; line-height: 1.3; margin-bottom: 16px; }
-  .text h3 img { border-radius: 24%; flex: none; }
-  #more .go { display: inline-block; margin-top: 24px; padding: 12px 26px; border-radius: 999px; background: #4a2410; color: #fff; font-weight: 800; text-decoration: none; }
-  #more .go:active { transform: translateY(2px); }
-  .about-site { max-width: 680px; margin: 0 auto; padding: 24px 20px 0; }
-  .say { position: relative; background: #fff; border-radius: 32px; padding: 28px; }
-  .say::before { content: ""; position: absolute; top: -18px; left: 50%; margin-left: -16px; border: 16px solid transparent; border-top: 0; border-bottom: 19px solid #fff; }
-  #more .say .small { margin-top: 14px; font-size: 14px; }
-  #more .say a, #more .links a { color: #8a3d0a; }
-  .support { max-width: 680px; margin: 0 auto; padding: 24px 20px 0; }
-  .cheer { background: #FFE0C2; border: 3px dashed #FF8F3A; border-radius: 32px; padding: 28px; text-align: center; }
-  #more .cheer-btn { background: #ff6b35; font-size: 18px; padding: 14px 32px; box-shadow: 0 6px 0 #c94a1e; }
-  #more .cheer-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c94a1e; }
-  #more .cheer .small { margin-top: 16px; font-size: 13px; }
-  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; padding: 56px 20px 48px; font-size: 14px; }
-  @media (max-width: 700px) {
-    .inner, .lavender .inner, .brick .inner { flex-direction: column; gap: 32px; }
-    .shot { width: 190px; }
-    .pv { flex: none; width: 100%; max-width: 520px; transform: rotate(-1.5deg); }
-    .lavender .pv, .brick .pv { transform: rotate(1.5deg); }
-    .text { text-align: center; }
-    #more .text h3 { justify-content: center; }
+  #more, .bar, .detail { font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; font-weight: 500; line-height: 1.85; -webkit-font-smoothing: antialiased; }
+  #more h1, #more h2, #more h3, #more p, #more ul { margin: 0; padding: 0; }
+  #more a, .detail a, .bar a { color: inherit; text-decoration: none; }
+  :is(#more, .bar, .detail) :is(a, button):focus-visible { outline: 3px solid #4a2410; outline-offset: 3px; }
+  .sp { display: none; }
+  @media (max-width: 600px) { .sp { display: inline; } }
+
+  /* 最初の画面：紹介動画へのボタン */
+  .watch { position: absolute; right: calc(var(--n) * 50); top: calc(var(--n) * 96); display: flex; align-items: center; gap: calc(var(--n) * 10);
+           font-size: calc(var(--n) * 18); font-weight: 900; white-space: nowrap;
+           padding: calc(var(--n) * 9) calc(var(--n) * 20) calc(var(--n) * 9) calc(var(--n) * 10); border-radius: 999px;
+           background: rgba(74,36,16,.28); border: 1.5px solid rgba(255,255,255,.7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .2s; }
+  .watch:hover { background: rgba(74,36,16,.42); }
+  .watch i { display: grid; place-items: center; width: calc(var(--n) * 30); height: calc(var(--n) * 30); border-radius: 50%; background: #fff; }
+  .watch i::before { content: ""; margin-left: 3px; border-left: calc(var(--n) * 10) solid #ff6b35; border-top: calc(var(--n) * 6.5) solid transparent; border-bottom: calc(var(--n) * 6.5) solid transparent; }
+  .watch small { font-size: .78em; font-weight: 800; opacity: .9; }
+  @media (max-width: 820px), (orientation: portrait) {
+    .watch { right: auto; left: 50%; transform: translateX(-50%); top: auto; bottom: 96px; font-size: 14px; padding: 7px 16px 7px 8px; }
+    .watch i { width: 24px; height: 24px; }
   }
-  @media (prefers-reduced-motion: reduce) { #more .ghost { animation: none; } }
+
+  /* 上の細い帯：最初の画面を過ぎたら下りてくる */
+  .bar { position: fixed; z-index: 50; left: 0; right: 0; top: 0; height: 60px; display: flex; align-items: center; gap: 28px; padding: 0 max(20px, calc(50% - 560px));
+         background: rgba(255,243,230,.86); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+         box-shadow: 0 1px 0 rgba(138,61,10,.12), 0 10px 30px -18px rgba(138,61,10,.35); color: #4a2410;
+         transform: translateY(-110%); transition: transform .45s cubic-bezier(.22,.8,.3,1); }
+  .bar.on { transform: none; }
+  .bar-logo { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 19px; white-space: nowrap; }
+  .bar-logo svg { width: 36px; height: 36px; }
+  .bar-nav { display: flex; gap: 22px; white-space: nowrap; font-weight: 800; font-size: 15px; }
+  .bar-nav a { position: relative; padding: 4px 0; }
+  .bar-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: #ff6b35; transform: scaleX(0); transition: transform .25s; }
+  .bar-nav a:hover::after, .bar-nav a.here::after { transform: none; }
+  .bar-x { margin-left: auto; display: flex; align-items: center; gap: 7px; padding: 7px 16px; border-radius: 999px; background: #16161c; color: #fff !important; font-weight: 800; font-size: 14px; white-space: nowrap; }
+  .bar-x svg { width: 15px; height: 15px; fill: #fff; }
+  @media (max-width: 720px) { .bar { gap: 14px; height: 54px; } .bar-logo { font-size: 16px; } .bar-logo svg { width: 30px; height: 30px; } .bar-nav a:not(:first-child) { display: none; } .bar-nav { font-size: 14px; } }
+  @media (max-width: 380px) { .bar-logo { font-size: 0; } }
+
+  /* ボタンの共通の形 */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 28px; border-radius: 999px; font-weight: 900; font-size: 17px; line-height: 1.3; cursor: pointer; border: 0; font-family: inherit;
+         transition: transform .15s, box-shadow .15s, background .2s; }
+  .btn:active { transform: translateY(3px); }
+  .btn small { display: block; font-size: 12.5px; font-weight: 500; opacity: .82; }
+  .btn-x { background: #16161c; color: #fff !important; box-shadow: 0 5px 0 #000; text-align: left; }
+  .btn-x:active { box-shadow: 0 2px 0 #000; }
+  .btn-x svg { width: 22px; height: 22px; fill: #fff; flex: none; }
+  .btn-line { background: transparent; color: #4a2410; box-shadow: inset 0 0 0 2px #4a2410; }
+  .btn-line:hover { background: rgba(74,36,16,.06); }
+
+  /* 1. 紹介動画 */
+  .brand { text-align: center; padding: 72px 20px 80px; background: radial-gradient(120% 70% at 50% 0%, #FFE2C4 0%, #FFF3E6 62%); }
+  .ghost { width: 92px; animation: float 3s ease-in-out infinite alternate; }
+  @keyframes float { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+  #more .brand h1 { font-size: clamp(32px, 7vw, 56px); font-weight: 900; line-height: 1.25; margin-top: 2px; letter-spacing: .02em; }
+  #more .lead { font-size: clamp(16px, 3.4vw, 22px); font-weight: 800; color: #8a3d0a; margin-top: 6px; }
+  .pv { position: relative; overflow: hidden; background: #23242b; }
+  .pv video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .brandpv { max-width: 960px; margin: 34px auto 0; border-radius: 26px;
+             box-shadow: 0 30px 60px -22px rgba(120,45,10,.5), 0 8px 18px rgba(120,45,10,.16); }
+  .unmute { position: absolute; left: 18px; top: 18px; display: flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; border: 0;
+            background: rgba(255,255,255,.94); color: #4a2410; font: 800 15px "M PLUS Rounded 1c", sans-serif; box-shadow: 0 6px 16px rgba(0,0,0,.18); cursor: pointer; }
+  .unmute svg { width: 20px; height: 20px; fill: none; stroke: #4a2410; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .facts { list-style: none; display: flex; justify-content: center; gap: 12px; max-width: 760px; margin: 30px auto 0 !important; }
+  .facts li { flex: 1; background: #fff; border-radius: 20px; padding: 14px 10px 12px; font-size: 13px; line-height: 1.5; color: #8a3d0a; box-shadow: 0 6px 18px -10px rgba(138,61,10,.35); }
+  .facts b { display: block; font-size: 22px; font-weight: 900; color: #ff6b35; }
+  .cta { display: flex; justify-content: center; align-items: stretch; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+  @media (max-width: 600px) {
+    .brand { padding: 56px 16px 64px; }
+    .brandpv { border-radius: 18px; margin-top: 26px; }
+    .unmute { left: 10px; top: 10px; font-size: 13px; padding: 6px 12px 6px 9px; }
+    .facts { gap: 8px; } .facts li { font-size: 11px; padding: 12px 4px 10px; border-radius: 16px; } .facts b { font-size: 17px; }
+    .cta .btn { width: 100%; max-width: 360px; }
+  }
+
+  /* 見出し */
+  #more .head { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: clamp(24px, 5vw, 34px); font-weight: 900; text-align: center; padding: 0 20px 28px; }
+  .kicker { font-size: 13px; letter-spacing: .14em; background: #ff6b35; color: #fff; border-radius: 999px; padding: 2px 12px; }
+
+  /* ゲームごとの色と模様（色はオレンジ系のまま、模様で見分ける） */
+  .pat { position: relative; isolation: isolate; background: var(--c); }
+  .pat::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+  .pat-kidoku::before { background: radial-gradient(circle, rgba(255,255,255,.3) 5px, transparent 6px) 0 0 / 44px 44px, radial-gradient(circle, rgba(255,255,255,.3) 5px, transparent 6px) 22px 22px / 44px 44px; }
+  .pat-inemuri::before { background: repeating-linear-gradient(transparent 0 37px, rgba(255,255,255,.26) 37px 39px); }
+  .pat-shower::before { background: repeating-linear-gradient(100deg, transparent 0 30px, rgba(255,255,255,.16) 30px 33px, transparent 33px 52px, rgba(255,255,255,.1) 52px 54px); }
+  .pat-daruma { background: linear-gradient(#E0562F, #B93A33); }
+  .pat-daruma::before { background: radial-gradient(circle at 93% 100%, rgba(255,215,107,.6) 0 110px, rgba(255,215,107,.22) 111px 160px, transparent 161px); }
+  .pat-yukidama::before { background: radial-gradient(circle, rgba(255,255,255,.75) 0 4px, transparent 5px) 10px 20px / 130px 150px, radial-gradient(circle, rgba(255,255,255,.5) 0 7px, transparent 8px) 70px 90px / 190px 170px, radial-gradient(circle, rgba(255,255,255,.6) 0 3px, transparent 4px) 40px 60px / 90px 110px; }
+  .pat-shacho::before { background: linear-gradient(rgba(255,255,255,.16) 2px, transparent 2px) 0 0 / 46px 46px, linear-gradient(90deg, rgba(255,255,255,.16) 2px, transparent 2px) 0 0 / 46px 46px; }
+  .pat-mayoi::before { background: repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 46px, transparent 46px calc(46px * 2)); }
+  /* 動画の枠の色（ゲームごと） */
+  .pat { --frame: #23242b; }
+  .pat-inemuri, .pat-yukidama { --frame: #fff; }
+  .pat-daruma { --frame: #4a2410; }
+  .pat-shacho { --frame: #FFD76B; }
+  .pat-mayoi { --frame: #2b2f55; }
+
+  /* 2. 新作：大きな札 */
+  .fresh { padding: 8px 20px 84px; }
+  #fresh { display: grid; gap: 28px; max-width: 1120px; margin: 0 auto; }
+  .spot { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 44px; padding: 40px 48px; border-radius: 36px; color: #fff; text-shadow: 0 1px 6px rgba(90,45,10,.3);
+          box-shadow: 0 30px 50px -30px rgba(120,45,10,.6); }
+  .spot:nth-child(even) { grid-template-columns: 1fr 1.25fr; }
+  .spot:nth-child(even) .pv { order: 2; }
+  .spot .pv { border: 7px solid var(--frame); background: var(--frame); border-radius: 22px; transform: rotate(-1.5deg); box-shadow: 0 22px 40px rgba(45,33,71,.3); }
+  .spot:nth-child(even) .pv { transform: rotate(1.5deg); }
+  .spot .pv video { border-radius: 15px; }
+  .spot h3 { display: flex; align-items: center; gap: 14px; font-size: clamp(24px, 3.2vw, 34px); font-weight: 900; line-height: 1.3; }
+  .spot h3 img { width: 56px; height: 56px; border-radius: 24%; flex: none; box-shadow: 0 6px 14px rgba(90,45,10,.25); }
+  .spot .tagline2 { font-size: 19px; font-weight: 900; margin-top: 12px !important; }
+  .spot .desc { margin-top: 8px !important; font-size: 15px; }
+  .spot .btn { margin-top: 22px; }
+  .btn-play { background: #fff; color: #4a2410 !important; text-shadow: none; box-shadow: 0 5px 0 rgba(74,36,16,.35); flex-direction: column; gap: 0; padding: 10px 34px; }
+  .btn-play:active { box-shadow: 0 2px 0 rgba(74,36,16,.35); }
+  .pat-daruma .btn-play, .pat-shacho .btn-play { background: #FFF3E6; }
+  .text-more { display: inline-block; margin: 16px 0 0 18px; font-size: 14px; font-weight: 800; text-decoration: underline !important; text-underline-offset: 4px; cursor: pointer; background: none; border: 0; color: inherit; font-family: inherit; text-shadow: inherit; }
+  @media (max-width: 800px) {
+    .fresh { padding: 0 14px 64px; }
+    .spot, .spot:nth-child(even) { grid-template-columns: 1fr; gap: 26px; padding: 26px 20px 30px; border-radius: 28px; text-align: center; }
+    .spot:nth-child(even) .pv { order: 0; }
+    .spot h3 { justify-content: center; }
+    .spot .btn { width: 100%; }
+    .text-more { margin-left: 0; }
+  }
+
+  /* 3. 一覧：札で絞りこみ ＋ カード */
+  .all { padding: 8px 20px 88px; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 900px; margin: 0 auto 30px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 0; background: #fff; color: #8a3d0a; font: 800 14.5px "M PLUS Rounded 1c", sans-serif; cursor: pointer;
+          box-shadow: inset 0 0 0 1.5px #f0cba6; transition: background .2s, color .2s, box-shadow .2s; }
+  .chip i { font-style: normal; font-size: 12px; opacity: .6; }
+  .chip:hover { box-shadow: inset 0 0 0 1.5px #ff8f3a; }
+  .chip[aria-pressed="true"] { background: #4a2410; color: #fff; box-shadow: none; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; max-width: 1120px; margin: 0 auto; }
+  .card { border-radius: 28px; padding: 12px 12px 16px; color: #fff; text-shadow: 0 1px 5px rgba(90,45,10,.3); cursor: pointer; display: flex; flex-direction: column;
+          box-shadow: 0 18px 34px -22px rgba(120,45,10,.65); transition: transform .3s cubic-bezier(.22,.8,.3,1), box-shadow .3s; }
+  .card.show { animation: pop .45s cubic-bezier(.22,.8,.3,1) both; animation-delay: calc(var(--i) * 45ms); }
+  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+  .card .thumb { position: relative; display: block; width: 100%; padding: 0; border: 4px solid var(--frame); background: var(--frame); border-radius: 18px; overflow: hidden; cursor: pointer; }
+  .card .thumb img, .card .thumb video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; }
+  .card .thumb video { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+  .card .thumb video.playing { opacity: 1; }
+  .card .thumb .peek { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; border-radius: 999px; background: rgba(22,22,28,.72); color: #fff; font-size: 12px; font-weight: 800; text-shadow: none; transition: opacity .2s; }
+  .card .thumb .peek::before { content: ""; border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 3px; }
+  .badges { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; }
+  .badge { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 900; letter-spacing: .06em; text-shadow: none; background: #fff; color: #ff5a1f; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+  .badge.hot { background: #ff5a1f; color: #fff; }
+  .card .name { display: flex; align-items: center; gap: 10px; margin: 14px 4px 0; font-size: 19px; font-weight: 900; line-height: 1.35; }
+  .card .name img { width: 40px; height: 40px; border-radius: 24%; flex: none; box-shadow: 0 4px 10px rgba(90,45,10,.25); }
+  .card .tl { margin: 6px 6px 0; font-size: 14px; font-weight: 800; line-height: 1.6; opacity: .95; flex: 1; }
+  .card .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 4px 0; }
+  .card .tags { font-size: 12px; font-weight: 800; opacity: .85; }
+  .card .go { flex: none; padding: 6px 16px; border-radius: 999px; background: #fff; color: #4a2410 !important; font-size: 14px; font-weight: 900; text-shadow: none; box-shadow: 0 3px 0 rgba(74,36,16,.3); }
+  .pat-daruma .go, .pat-shacho .go { background: #FFF3E6; }
+  .card .go:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(74,36,16,.3); }
+  @media (hover: hover) {
+    .card:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 28px 44px -24px rgba(120,45,10,.75); }
+    .card:nth-child(even):hover { transform: translateY(-6px) rotate(.4deg); }
+    .card:hover .peek { opacity: 0; }
+  }
+  .more { display: flex; margin: 34px auto 0; }
+  .more[hidden] { display: none; }
+  .empty { grid-column: 1 / -1; text-align: center; color: #8a3d0a; padding: 30px 0; }
+  @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
+  @media (max-width: 600px) {
+    .all { padding: 0 12px 64px; }
+    .chips { gap: 6px; margin-bottom: 22px; } .chip { min-height: 36px; padding: 4px 13px; font-size: 13px; }
+    .grid { gap: 12px; }
+    .card { border-radius: 20px; padding: 7px 7px 10px; }
+    .card .thumb { border-width: 3px; border-radius: 13px; } .card .thumb img { border-radius: 10px; }
+    .card .thumb .peek { display: none; }
+    .badges { left: 6px; top: 6px; } .badge { font-size: 10px; padding: 1px 7px; }
+    .card .name { font-size: 14px; gap: 7px; margin: 9px 2px 0; } .card .name img { width: 28px; height: 28px; }
+    .card .tl { font-size: 11.5px; margin: 4px 3px 0; }
+    .card .row { margin: 8px 2px 0; } .card .tags { display: none; }
+    .card .go { width: 100%; text-align: center; padding: 6px 0; font-size: 13px; }
+  }
+
+  /* 4. このサイトについて ＋ 応援 */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .about-card, .cheer { border-radius: 30px; padding: 32px; text-align: center; }
+  .about-card { background: #fff; }
+  .cheer { background: #FFE0C2; box-shadow: inset 0 0 0 3px #FFB57A; }
+  #more .duo h2 { font-size: 22px; font-weight: 900; margin-bottom: 10px; }
+  .duo p { font-size: 15px; text-align: left; }
+  .mini { width: 64px; display: block; margin: -4px auto 4px; }
+  .text-link { display: inline-block; margin-top: 16px; font-weight: 800; color: #c2570c !important; }
+  .btn-cheer { background: #ff6b35; color: #fff !important; margin-top: 20px; box-shadow: 0 5px 0 #c94a1e; }
+  .btn-cheer:active { box-shadow: 0 2px 0 #c94a1e; }
+  .cheer .small { margin-top: 14px !important; font-size: 12.5px; text-align: center; opacity: .85; }
+  @media (max-width: 760px) { .duo { grid-template-columns: 1fr; padding: 0 14px; } .about-card, .cheer { padding: 26px 20px; } }
+
+  .foot { margin-top: 80px; padding: 40px 20px 36px; text-align: center; background: #4a2410; color: #FFE0C2; }
+  .foot-logo { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 900; color: #fff !important; }
+  .foot-logo svg { width: 46px; height: 46px; }
+  .foot-x { display: block; margin-top: 6px; font-weight: 800; color: #FFD7A8 !important; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 22px; font-size: 14px; }
+  .links a:hover, .foot-x:hover { text-decoration: underline !important; }
+  .copy { margin-top: 18px !important; font-size: 12px; opacity: .6; }
+
+  /* くわしい画面 */
+  .detail { margin: auto; width: min(1040px, calc(100% - 40px)); max-width: none; max-height: calc(100% - 40px); padding: 0; border: 0; border-radius: 34px; background: transparent; overflow: visible; color: #fff; }
+  .detail::backdrop { background: rgba(48,22,8,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .detail[open] { animation: rise .4s cubic-bezier(.22,.8,.3,1); }
+  .detail[open]::backdrop { animation: fade .3s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px) scale(.97); } }
+  @keyframes fade { from { opacity: 0; } }
+  .d-box { display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: center; padding: 44px 44px 30px; border-radius: 34px; max-height: calc(100vh - 40px); overflow: auto; text-shadow: 0 1px 6px rgba(90,45,10,.3); }
+  .d-pv { border: 7px solid var(--frame); background: var(--frame); border-radius: 22px; overflow: hidden; transform: rotate(-1.2deg); box-shadow: 0 22px 40px rgba(45,33,71,.3); }
+  .d-pv video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 15px; background: #23242b; }
+  .detail h2 { display: flex; align-items: center; gap: 14px; font-size: clamp(24px, 3vw, 32px); font-weight: 900; line-height: 1.3; margin: 6px 0 0; }
+  .detail h2 img { border-radius: 24%; flex: none; box-shadow: 0 6px 14px rgba(90,45,10,.25); }
+  .d-badges { display: flex; gap: 6px; margin: 0; min-height: 4px; }
+  .d-badges .badge { position: static; }
+  .d-tagline { font-size: 19px; font-weight: 900; margin: 12px 0 0; }
+  .d-desc { font-size: 15px; margin: 8px 0 0; line-height: 1.85; }
+  .d-tags { font-size: 13px; font-weight: 800; opacity: .85; margin: 10px 0 0; }
+  .d-text .btn { margin-top: 22px; min-width: 240px; }
+  .d-close { position: absolute; right: 16px; top: 16px; z-index: 2; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+  .d-close svg { width: 22px; height: 22px; stroke: #4a2410; stroke-width: 2.6; stroke-linecap: round; }
+  .d-nav { grid-column: 1 / -1; display: flex; justify-content: space-between; border-top: 1.5px solid rgba(255,255,255,.35); padding-top: 14px; margin-top: -8px; }
+  .d-nav button { display: flex; align-items: center; gap: 10px; background: none; border: 0; color: #fff; font: 800 14px "M PLUS Rounded 1c", sans-serif; cursor: pointer; padding: 6px 4px; text-shadow: inherit; }
+  .d-nav svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 800px) {
+    .detail { width: 100%; max-height: 100%; height: 100%; margin: 0; border-radius: 0; }
+    .detail[open] { animation-name: up; }
+    @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+    .d-box { grid-template-columns: 1fr; gap: 20px; padding: 64px 18px 20px; min-height: 100%; max-height: 100%; border-radius: 0; align-content: start; text-align: center; }
+    .d-pv { transform: none; border-width: 5px; border-radius: 16px; }
+    .d-pv video { border-radius: 11px; }
+    .detail h2 { justify-content: center; } .d-badges { justify-content: center; }
+    .d-text .btn { width: 100%; }
+    .d-close { right: 12px; top: 10px; width: 42px; height: 42px; position: fixed; }
+    .d-nav { margin-top: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ghost, .card.show, .detail[open], .detail[open]::backdrop { animation: none; }
+    .card, .bar { transition: none; }
+    html { scroll-behavior: auto; }
+  }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7964532732455422"
      crossorigin="anonymous"></script>
 </head>
 <body>
+<!-- 下へ進むと上に出る細い帯（サイト名・行き先・Xでフォロー） -->
+<header class="bar" id="bar" aria-label="サイトのメニュー">
+  <a class="bar-logo" href="#top"><svg viewBox="-25 -2 180 180" aria-hidden="true"><use href="#dragon-art"/></svg>ぐんはなゲームズ</a>
+  <nav class="bar-nav"><a href="#list">ゲーム一覧</a><a href="#brand">紹介動画</a><a href="#support">応援</a></nav>
+  <a class="bar-x" href="https://x.com/gunhana_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>フォロー</a>
+</header>
+<span id="top"></span>
 <div id="hero">
 <div id="stage"></div>
 
@@ -211,11 +359,14 @@
   <button class="arrow" id="prev" aria-label="前のゲーム"><svg viewBox="0 0 28 28"><path d="M24 14H4M12 6l-8 8 8 8"/></svg></button>
   <button class="arrow" id="next" aria-label="次のゲーム"><svg viewBox="0 0 28 28"><path d="M4 14h20M16 6l8 8-8 8"/></svg></button>
   <a class="scroll" href="#more">▼ くわしく見る</a>
+  <a class="watch" href="#brand"><i></i>25秒でわかる <small>ぐんはなゲームズ</small></a>
 </div>
 </div>
 
 <main id="more">
-  <section class="intro">
+
+  <!-- 1. はじめての人へ：紹介動画 -->
+  <section class="brand" id="brand">
     <svg class="ghost" viewBox="-25 -2 180 180" aria-hidden="true"><g id="dragon-art">
 <defs>
 <clipPath id="bodyclip"><ellipse cx="65" cy="88" rx="50" ry="46"/></clipPath>
@@ -249,140 +400,90 @@
 </g>
 </g></svg>
     <h1>ぐんはなゲームズ</h1>
-    <p>ブラウザですぐ遊べる、無料の小さなゲーム集</p>
+    <p class="lead">日常の「あるある」を、<br class="sp">1分で遊べるゲームに。</p>
+    <div class="pv brandpv">
+      <video src="video/brand-pv.mp4" poster="video/brand-pv.jpg" width="1280" height="720" muted loop playsinline preload="metadata" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="ぐんはなゲームズの紹介動画（25秒）"></video>
+      <button class="unmute" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>音ありで見る</button>
+    </div>
+    <ul class="facts">
+      <li><b>無料</b>お金はかかりません</li>
+      <li><b>登録なし</b>開いたらすぐ遊べる</li>
+      <li><b id="count">7本</b>新作、どんどん増えてます</li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-x" href="https://x.com/gunhana_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span>Xでフォローする<small>新作ができたら、いちばんにお知らせ</small></span></a>
+      <a class="btn btn-line" href="#list">ゲーム一覧へ ▼</a>
+    </div>
   </section>
 
-  <h2 class="head">ゲーム一覧</h2>
+  <!-- 2. 新作（いちばん新しい日に出たゲーム。最大2本） -->
+  <section class="fresh" aria-labelledby="fresh-h">
+    <h2 class="head" id="fresh-h"><span class="kicker">NEW</span>新作</h2>
+    <div id="fresh"></div>
+  </section>
 
-  <article class="game pink">
-    <div aria-hidden="true"><span class="deco bubble" style="left:2%;top:104px;--r:-8deg">今ひま？</span><span class="deco bubble mine wide" style="right:5%;bottom:40px;--r:6deg">既読</span><span class="deco glyph wide" style="right:9%;top:90px;font-size:90px;--r:12deg">？</span></div>
-    <div class="inner">
-      <div class="pv">
-        <video src="video/kidoku-pv.mp4" poster="video/kidoku-pv.jpg" width="960" height="540" muted loop playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="既読から何分？の紹介動画（30秒）"></video>
-      </div>
-      <div class="text">
-        <h3><img src="img/kidoku.png" alt="" width="52" height="52">既読から何分？</h3>
-        <p>好きな人、上司、元恋人、母…。メッセージを既読にしてから、何分後に返すのが正解？ 返信のちょうどいいタイミングを当てるゲーム。</p>
-        <a class="go" href="https://gunhana.com/kidoku/">▶ 遊ぶ（無料・登録なし）</a>
-      </div>
-    </div>
-  </article>
+  <!-- 3. ぜんぶのゲーム（カード。札で絞りこめる） -->
+  <section class="all" id="list" aria-labelledby="list-h">
+    <h2 class="head" id="list-h">ゲーム一覧</h2>
+    <div class="chips" id="chips" role="group" aria-label="種類で絞りこむ"></div>
+    <div class="grid" id="grid"></div>
+    <button class="btn btn-line more" id="more-btn" type="button" hidden></button>
+  </section>
 
-  <article class="game lavender">
-    <div aria-hidden="true"><span class="deco glyph" style="right:5%;top:84px;font-size:96px;--r:12deg">Z</span><span class="deco glyph" style="right:13%;top:160px;font-size:56px;--r:-8deg">z</span><span class="deco glyph wide" style="left:1.5%;bottom:24px;font-size:84px;--r:-14deg">Zz</span></div>
-    <div class="inner">
-      <div class="pv">
-        <video src="video/inemuri-pv.mp4" poster="video/inemuri-pv.jpg" width="960" height="540" muted loop playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="うとうと学園の紹介動画（30秒）"></video>
-      </div>
-      <div class="text">
-        <h3><img src="img/inemuri.png" alt="" width="52" height="52">うとうと学園</h3>
-        <p>授業中、先生にバレずに居眠りしろ。長押しで目を閉じると眠気が下がる。でも先生に見られたらアウト。当てられたら、すぐに答えろ。</p>
-        <a class="go" href="https://gunhana.com/inemuri/">▶ 遊ぶ（無料・登録なし）</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="game coral">
-    <div aria-hidden="true"><span class="deco glyph" style="left:2%;top:84px;font-size:90px;--r:-10deg">♨</span><span class="deco glyph wide" style="right:4%;bottom:30px;font-size:64px;--r:8deg">40.0℃</span></div>
-    <div class="inner">
-      <div class="pv">
-        <video src="video/shower-pv.mp4" poster="video/shower-pv.jpg" width="960" height="540" muted loop playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="40.0℃にして浴びろの紹介動画（30秒）"></video>
-      </div>
-      <div class="text">
-        <h3><img src="img/shower.png" alt="" width="52" height="52">40.0℃にして浴びろ</h3>
-        <p>赤と青の蛇口を回して、シャワーをちょうど40.0℃にして浴びるゲーム。お湯は遅れて変わるので、回しすぎると熱湯か氷水。確かめるほど点が減る。</p>
-        <a class="go" href="https://gunhana.com/shower/">▶ 遊ぶ（無料・登録なし）</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="game brick">
-    <div aria-hidden="true"><span class="deco glyph wide" style="left:2%;bottom:26px;font-size:44px;--r:-8deg">17:00</span></div>
-    <div class="inner">
-      <div class="pv">
-        <video src="video/daruma-pv.mp4" poster="video/daruma-pv.jpg" width="960" height="540" muted loop playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="だるまさんがころんだ 5時までの紹介動画（30秒）"></video>
-      </div>
-      <div class="text">
-        <h3><img src="img/daruma.png" alt="" width="52" height="52"><span>だるまさんがころんだ <span style="white-space:nowrap">5時まで</span></span></h3>
-        <p>長押しで走って、はなすと止まる。でも走るほど急には止まれない。鬼はフェイントをかけてくる。5時のチャイムまでに、何人タッチできる？</p>
-        <a class="go" href="https://gunhana.com/daruma/">▶ 遊ぶ（無料・登録なし）</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="game amber">
-    <div aria-hidden="true"><span class="deco glyph" style="left:1.5%;bottom:22px;font-size:40px;--r:-10deg">ごろごろ</span><span class="deco glyph wide" style="right:3%;top:90px;font-size:64px;--r:8deg">2.6m</span></div>
-    <div class="inner">
-      <div class="pv">
-        <video src="video/yukidama-pv.mp4" poster="video/yukidama-pv.jpg" width="960" height="540" muted loop playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="雪玉ごろごろの紹介動画（30秒）"></video>
-      </div>
-      <div class="text">
-        <h3><img src="img/yukidama.png" alt="" width="52" height="52">雪玉ごろごろ</h3>
-        <p>雪山で雪玉を転がすだけ。自分より小さい物は、ぜんぶ巻きこんで大きくなる。雪だるま、看板、木、ついには町へ。月を巻きこんだらゴール。</p>
-        <a class="go" href="https://gunhana.com/yukidama/">▶ 遊ぶ（無料・登録なし）</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="game rust">
-    <div aria-hidden="true"><span class="deco glyph" style="right:3%;top:92px;font-size:60px;--r:8deg">号外</span><span class="deco glyph wide" style="left:1.5%;bottom:22px;font-size:48px;--r:-8deg">決</span></div>
-    <div class="inner">
-      <div class="pv">
-        <video src="video/shacho-pv.mp4" poster="video/shacho-pv.jpg" width="960" height="540" muted loop playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="社長、ご決断を。の紹介動画（30秒）"></video>
-      </div>
-      <div class="text">
-        <h3><img src="img/shacho.png" alt="" width="52" height="52">社長、ご決断を。</h3>
-        <p>もしあなたが社長だったら、会社は何年もつ？ 出来事に2択で決断するだけ。でも、どっちを選んでも何かが減る。倒産すると、号外の新聞にのります。</p>
-        <a class="go" href="https://gunhana.com/shacho/">▶ 遊ぶ（無料・登録なし）</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="game salmon">
-    <div aria-hidden="true"><span class="deco glyph" style="left:2%;top:92px;font-size:80px;--r:-10deg">？</span><span class="deco glyph wide" style="right:3%;bottom:24px;font-size:44px;--r:6deg">10問</span></div>
-    <div class="inner">
-      <div class="pv">
-        <video src="video/mayoi-pv.mp4" poster="video/mayoi-pv.jpg" width="960" height="540" muted loop playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="本性診断の紹介動画（30秒）"></video>
-      </div>
-      <div class="text">
-        <h3><img src="img/mayoi.png" alt="" width="52" height="52">本性診断</h3>
-        <p>どちらか選ぶだけの10問。1分で終わる性格診断。なのに、最後に本性がぜんぶバレる。結果は、予想とちがう所から出てきます。</p>
-        <a class="go" href="https://gunhana.com/mayoi/">▶ 遊ぶ（無料・登録なし）</a>
-      </div>
-    </div>
-  </article>
-
-  <section class="about-site">
-    <h2 class="head">このサイトについて</h2>
-    <svg class="ghost mini" viewBox="-25 -2 180 180" aria-hidden="true"><use href="#dragon-art"/></svg>
-    <div class="say">
+  <!-- 4. このサイトについて ＋ 応援 -->
+  <section class="duo">
+    <div class="about-card">
+      <svg class="mini" viewBox="-25 -2 180 180" aria-hidden="true"><use href="#dragon-art"/></svg>
+      <h2>このサイトについて</h2>
       <p>誰でも「あるある」と笑えるような、短く遊べるゲームを作っています。スマホでもパソコンでも、ブラウザを開くだけで遊べます。新しいゲームができたら、ここに並べていきます。</p>
-      <p class="small">更新情報は X でお知らせしています（<a href="contact.html">お問い合わせ・リンク</a>）。</p>
+      <a class="text-link" href="howto.html">ゲームの遊び方を読む →</a>
     </div>
-  </section>
-
-  <section class="support">
-    <h2 class="head">応援する</h2>
-    <div class="cheer">
+    <div class="cheer" id="support">
+      <h2>応援する</h2>
       <p>遊んで「おもしろかった」と思ったら、応援してもらえるとうれしいです。いただいた応援は、新しいゲームづくりに使わせていただきます。</p>
-      <a class="go cheer-btn" href="https://ofuse.me/gunhana_games/letter" target="_blank" rel="noopener">♥ OFUSEで応援する</a>
-      <p class="small">応援は外部サービスの OFUSE から、好きな金額で送れます（メッセージだけでも届きます）。</p>
+      <a class="btn btn-cheer" href="https://ofuse.me/gunhana_games/letter" target="_blank" rel="noopener">♥ OFUSEで応援する</a>
+      <p class="small">外部サービスの OFUSE から、好きな金額で送れます（メッセージだけでも届きます）。</p>
     </div>
   </section>
 
-  <nav class="links">
-    <a href="howto.html">ゲームの遊び方</a>
-    <a href="about.html">運営について</a>
-    <a href="privacy.html">プライバシーポリシー</a>
-    <a href="contact.html">お問い合わせ</a>
-    <a href="credits.html">使用素材</a>
-  </nav>
+  <footer class="foot">
+    <a class="foot-logo" href="#top"><svg viewBox="-25 -2 180 180" aria-hidden="true"><use href="#dragon-art"/></svg>ぐんはなゲームズ</a>
+    <a class="foot-x" href="https://x.com/gunhana_games" target="_blank" rel="noopener">X：@gunhana_games</a>
+    <nav class="links">
+      <a href="howto.html">ゲームの遊び方</a>
+      <a href="about.html">運営について</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="contact.html">お問い合わせ</a>
+      <a href="credits.html">使用素材</a>
+    </nav>
+    <p class="copy">© 2026 ぐんはなゲームズ</p>
+  </footer>
 </main>
 
+<!-- くわしい画面（カードを押すと開く。#ゲーム名 で直接開ける） -->
+<dialog class="detail" id="detail" aria-labelledby="d-name">
+  <div class="d-box">
+    <button class="d-close" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="d-pv"><video id="d-video" muted loop playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture></video></div>
+    <div class="d-text">
+      <p class="d-badges" id="d-badges"></p>
+      <h2 id="d-name"><img id="d-icon" src="" alt="" width="56" height="56"><span></span></h2>
+      <p class="d-tagline" id="d-tagline"></p>
+      <p class="d-desc" id="d-desc"></p>
+      <p class="d-tags" id="d-tags"></p>
+      <a class="btn btn-play" id="d-play" href="#">▶ 遊ぶ<small>無料・登録なし</small></a>
+    </div>
+    <div class="d-nav">
+      <button type="button" id="d-prev" aria-label="前のゲーム"><svg viewBox="0 0 28 28"><path d="M24 14H4M12 6l-8 8 8 8"/></svg><span></span></button>
+      <button type="button" id="d-next" aria-label="次のゲーム"><span></span><svg viewBox="0 0 28 28"><path d="M4 14h20M16 6l8 8-8 8"/></svg></button>
+    </div>
+  </div>
+</dialog>
 <script>
-// 小物: [種類, 中身, x, y, 大きさ, 傾き, ぼかし(角に置くもの)]
 const GAMES = [
   { name: "既読から何分？", tab: "既読", word: "既読", color: "#FFAE6B", url: "https://gunhana.com/kidoku/",
+    id: "kidoku", added: "2026-12-04", tags: ["当てる", "笑える"],
+    desc: "好きな人、上司、元恋人、母…。メッセージを既読にしてから、何分後に返すのが正解？ 返信のちょうどいいタイミングを当てるゲーム。",
     screen: "img/kidoku-screen.jpg", tagline: "返信のちょうどいいタイミング、わかる？",
     pieces: [
       ["bubble", "今ひま？", 340, 180, 34, -8],
@@ -394,6 +495,8 @@ const GAMES = [
       ["bubble mine", "既読", 1260, 110, 60, 14, true],
     ] },
   { name: "うとうと学園", word: "睡魔", color: "#FF8F3A", url: "https://gunhana.com/inemuri/",
+    id: "inemuri", added: "2026-12-05", tags: ["タイミング"],
+    desc: "授業中、先生にバレずに居眠りしろ。長押しで目を閉じると眠気が下がる。でも先生に見られたらアウト。当てられたら、すぐに答えろ。",
     screen: "img/inemuri-screen.jpg", tagline: "先生にバレずに、居眠りしろ。",
     pieces: [
       ["glyph", "Z", 420, 150, 100, -14],
@@ -405,6 +508,8 @@ const GAMES = [
       ["glyph", "Zz", 1230, 90, 130, -10, true],
     ] },
   { name: "40.0℃にして浴びろ", tab: "40.0℃", word: "湯気", color: "#F2683C", url: "https://gunhana.com/shower/",
+    id: "shower", added: "2026-12-06", tags: ["当てる", "笑える"], hot: true,
+    desc: "赤と青の蛇口を回して、シャワーをちょうど40.0℃にして浴びるゲーム。お湯は遅れて変わるので、回しすぎると熱湯か氷水。確かめるほど点が減る。",
     screen: "img/shower-screen.jpg", tagline: "ちょうどいい湯加減、当てられる？",
     pieces: [
       ["bubble", "つめたっ！", 330, 190, 34, -8],
@@ -416,6 +521,8 @@ const GAMES = [
       ["glyph", "ざー", 1230, 90, 110, 12, true],
     ] },
   { name: "だるまさんがころんだ 5時まで", tab: "だるまさん", word: "5時", color: "#D9482F", url: "https://gunhana.com/daruma/",
+    id: "daruma", added: "2026-12-08", tags: ["タイミング", "3D"],
+    desc: "長押しで走って、はなすと止まる。でも走るほど急には止まれない。鬼はフェイントをかけてくる。5時のチャイムまでに、何人タッチできる？",
     screen: "img/daruma-screen.jpg", tagline: "走るほど、急には止まれない。",
     pieces: [
       ["bubble", "だるまさんが…", 270, 190, 34, -8],
@@ -427,6 +534,8 @@ const GAMES = [
       ["glyph", "17:00", 1190, 90, 100, 12, true],
     ] },
   { name: "雪玉ごろごろ", tab: "雪玉", word: "雪玉", color: "#F59A1F", url: "https://gunhana.com/yukidama/",
+    id: "yukidama", added: "2026-12-10", tags: ["3D"],
+    desc: "雪山で雪玉を転がすだけ。自分より小さい物は、ぜんぶ巻きこんで大きくなる。雪だるま、看板、木、ついには町へ。月を巻きこんだらゴール。",
     screen: "img/yukidama-screen.jpg", tagline: "巻きこんで、どこまで大きくなる？",
     pieces: [
       ["bubble", "ごろごろ…", 300, 190, 34, -8],
@@ -438,6 +547,8 @@ const GAMES = [
       ["glyph", "ごろ", 1230, 90, 110, 12, true],
     ] },
   { name: "社長、ご決断を。", tab: "社長", word: "決断", color: "#C9651F", url: "https://gunhana.com/shacho/",
+    id: "shacho", added: "2026-12-11", tags: ["選ぶだけ", "笑える"],
+    desc: "もしあなたが社長だったら、会社は何年もつ？ 出来事に2択で決断するだけ。でも、どっちを選んでも何かが減る。倒産すると、号外の新聞にのります。",
     screen: "img/shacho-screen.jpg", tagline: "あなたの会社は、何年もつ？",
     pieces: [
       ["bubble", "社長、ご決断を", 250, 190, 34, -8],
@@ -449,6 +560,8 @@ const GAMES = [
       ["glyph", "決", 1250, 80, 130, 12, true],
     ] },
   { name: "本性診断", word: "本性", color: "#F0764E", url: "https://gunhana.com/mayoi/",
+    id: "mayoi", added: "2026-12-11", tags: ["選ぶだけ"],
+    desc: "どちらか選ぶだけの10問。1分で終わる性格診断。なのに、最後に本性がぜんぶバレる。結果は、予想とちがう所から出てきます。",
     screen: "img/mayoi-screen.jpg", tagline: "10問で、本性がバレる。",
     pieces: [
       ["bubble", "そば", 370, 190, 36, -8],
@@ -460,6 +573,8 @@ const GAMES = [
       ["glyph", "1分", 1230, 90, 110, 12, true],
     ] },
 ];
+// 上の切り替え画面は、新しい順に最大7本
+const HERO = [...GAMES].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 7);
 const SHADOWS = [[345,650,170,24], [720,680,340,32], [1318,638,160,22], [1045,760,150,22]];
 // 画面が切り替わるときの「時間 → 覆った割合」(元のプロンプトの実測表)
 const COVER = [[0,0],[.031,.006],[.134,.012],[.206,.023],[.278,.047],[.34,.07],[.412,.105],[.485,.158],[.546,.246],[.583,.55],[.62,.825],[.69,.9],[.79,.94],[.85,.956],[.93,.975],[1,1]];
@@ -482,8 +597,8 @@ const tabs = document.querySelector(".tabs");
 const underline = document.querySelector(".underline");
 const play = document.getElementById("play");
 
-const slides = GAMES.map((game, i) => {
-  const slide = el("section", "slide p" + i, stage);
+const slides = HERO.map((game, i) => {
+  const slide = el("section", "slide s-" + game.id, stage);
   slide.style.background = game.color;
   const frame = el("div", "frame", slide);
   const layers = {};
@@ -532,7 +647,7 @@ function markTab(i) {
   const tab = slides[i].tab;
   underline.style.width = tab.offsetWidth + "px";
   underline.style.transform = `translateX(${tab.offsetLeft}px)`;
-  play.href = GAMES[i].url;
+  play.href = HERO[i].url;
 }
 
 function layout() {
@@ -662,44 +777,179 @@ document.fonts.ready.then(() => {
 });
 </script>
 <script>
-// 紹介動画：画面の真ん中に一番近い1本だけを音なしで流す（読み込みも見えてから。同時に流れるのは1本）。
-// 止める・戻す・音は再生バーで。自分で止めた動画は勝手に流し直さない。
-// 動きを減らす設定・データセーバーのときは自動で流さない（再生バーで流せる）。
+// ===== 下の画面（新作・一覧・くわしい画面）は、上の GAMES から作る =====
+(() => {
+  const $ = s => document.querySelector(s);
+  const mk = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hoverable = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  const list = [...GAMES].sort((a, b) => b.added.localeCompare(a.added));   // 新しい順
+  const latest = list[0].added;
+  const day = s => new Date(s + "T00:00:00").getTime();
+  const isNew = g => day(latest) - day(g.added) <= 2 * 864e5;                // いちばん新しい日から2日以内に出たもの
+  const pvOf = g => g.pv || `video/${g.id}-pv.mp4`;
+  const posterOf = g => pvOf(g).replace(/\.mp4$/, ".jpg");
+  const badges = g => (isNew(g) ? '<span class="badge">NEW</span>' : "") + (g.hot ? '<span class="badge hot">人気</span>' : "");
+  const paint = (node, g) => { node.classList.add("pat", "pat-" + g.id); node.style.setProperty("--c", g.color); };
+
+  $("#count").textContent = GAMES.length + "本";
+
+  // --- 上の帯：最初の画面を過ぎたら出す。今いる場所の行き先に下線 ---
+  const bar = $("#bar");
+  new IntersectionObserver(([e]) => bar.classList.toggle("on", !e.isIntersecting), { rootMargin: "-60px 0px 0px 0px" }).observe($("#hero"));
+  const navs = [...document.querySelectorAll(".bar-nav a")];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) navs.forEach(a => a.classList.toggle("here", a.hash === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  ["brand", "list", "support"].forEach(id => spy.observe(document.getElementById(id)));
+
+  // --- 2. 新作（いちばん新しい日に出たゲーム、最大2本） ---
+  list.filter(g => g.added === latest).slice(0, 2).forEach(g => {
+    const s = mk("article", "spot");
+    paint(s, g);
+    s.innerHTML = `
+      <div class="pv"><video src="${pvOf(g)}" poster="${posterOf(g)}" width="960" height="540" muted loop playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="${esc(g.name)}の紹介動画"></video></div>
+      <div>
+        <h3><img src="img/${g.id}.png" alt="" width="56" height="56">${esc(g.name)}</h3>
+        <p class="tagline2">${esc(g.tagline)}</p>
+        <p class="desc">${esc(g.desc)}</p>
+        <a class="btn btn-play" href="${g.url}">▶ 遊ぶ<small>無料・登録なし</small></a>
+      </div>`;
+    $("#fresh").append(s);
+  });
+
+  // --- 3. 一覧：札で絞りこみ ＋ カード ---
+  const LIMIT = 9;                       // 最初に見せる数。これより多いと「もっと見る」
+  let filter = "すべて", expanded = false;
+  const counts = new Map([["すべて", GAMES.length]]);
+  if (GAMES.some(isNew)) counts.set("新作", GAMES.filter(isNew).length);
+  GAMES.forEach(g => g.tags.forEach(t => counts.set(t, (counts.get(t) || 0) + 1)));
+  const chips = [...counts].map(([name, n]) => {
+    const b = mk("button", "chip", `${esc(name)} <i>${n}</i>`);
+    b.type = "button";
+    b.setAttribute("aria-pressed", name === filter);
+    b.onclick = () => { filter = name; expanded = false; chips.forEach(c => c.setAttribute("aria-pressed", c === b)); render(); };
+    $("#chips").append(b);
+    return b;
+  });
+
+  const card = (g, i) => {
+    const c = mk("article", "card show");
+    paint(c, g);
+    c.style.setProperty("--i", i);
+    c.innerHTML = `
+      <button class="thumb" type="button" aria-label="${esc(g.name)}をくわしく見る"><img src="${posterOf(g)}" alt="" loading="lazy" width="960" height="540"><span class="badges">${badges(g)}</span><span class="peek">動画</span></button>
+      <h3 class="name"><img src="img/${g.id}.png" alt="" width="40" height="40">${esc(g.name)}</h3>
+      <p class="tl">${esc(g.tagline)}</p>
+      <div class="row"><span class="tags">${g.tags.map(t => "#" + esc(t)).join(" ")}</span><a class="go" href="${g.url}">▶ 遊ぶ</a></div>`;
+    c.addEventListener("click", e => { if (!e.target.closest(".go")) openDetail(g); });
+    // パソコンでは、カードに乗せると紹介動画が音なしで流れる（読み込みは乗せたときだけ）
+    if (hoverable && !reduced) {
+      const th = c.querySelector(".thumb");
+      let v = null;
+      c.addEventListener("pointerenter", () => {
+        if (!v) { v = mk("video"); Object.assign(v, { src: pvOf(g), muted: true, loop: true, playsInline: true, preload: "auto" }); th.append(v); v.addEventListener("playing", () => v.classList.add("playing")); }
+        const p = v.play(); if (p) p.catch(() => {});
+      });
+      c.addEventListener("pointerleave", () => { if (v) { v.pause(); v.classList.remove("playing"); } });
+    }
+    return c;
+  };
+  const match = g => filter === "すべて" || (filter === "新作" ? isNew(g) : g.tags.includes(filter));
+  function render() {
+    const hit = list.filter(match), shown = expanded ? hit : hit.slice(0, LIMIT);
+    $("#grid").replaceChildren(...shown.map(card));
+    if (!hit.length) $("#grid").append(mk("p", "empty", "この種類のゲームは、まだありません。"));
+    const btn = $("#more-btn"), rest = hit.length - shown.length;
+    btn.hidden = rest <= 0;
+    btn.textContent = `ほかの${rest}本も見る ▼`;
+  }
+  $("#more-btn").onclick = () => { expanded = true; render(); };
+  render();
+
+  // --- くわしい画面 ---
+  const dlg = $("#detail"), box = dlg.querySelector(".d-box"), dv = $("#d-video");
+  let at = 0;
+  function openDetail(g, fromHash) {
+    at = list.indexOf(g);
+    box.className = "d-box";
+    paint(box, g);
+    $("#d-badges").innerHTML = badges(g);
+    $("#d-icon").src = `img/${g.id}.png`;
+    $("#d-name span").textContent = g.name;
+    $("#d-tagline").textContent = g.tagline;
+    $("#d-desc").textContent = g.desc;
+    $("#d-tags").textContent = g.tags.map(t => "#" + t).join("  ");
+    $("#d-play").href = g.url;
+    dv.poster = posterOf(g); dv.src = pvOf(g);
+    dv.setAttribute("aria-label", g.name + "の紹介動画");
+    const prev = list[(at - 1 + list.length) % list.length], next = list[(at + 1) % list.length];
+    $("#d-prev span").textContent = prev.name; $("#d-next span").textContent = next.name;
+    if (!dlg.open) { window.__pv && window.__pv.stopAll(); dlg.showModal(); document.documentElement.style.overflow = "hidden"; }
+    if (!reduced) { const p = dv.play(); if (p) p.catch(() => {}); }
+    if (!fromHash) history.replaceState(null, "", "#" + g.id);
+  }
+  const closeDetail = () => dlg.close();
+  dlg.addEventListener("close", () => {
+    dv.pause(); dv.removeAttribute("src"); dv.load();
+    document.documentElement.style.overflow = "";
+    history.replaceState(null, "", location.pathname + location.search);
+    window.__pv && window.__pv.pick();
+  });
+  dlg.querySelector(".d-close").onclick = closeDetail;
+  dlg.addEventListener("click", e => { if (e.target === dlg) closeDetail(); });   // 外側を押したら閉じる
+  $("#d-prev").onclick = () => openDetail(list[(at - 1 + list.length) % list.length]);
+  $("#d-next").onclick = () => openDetail(list[(at + 1) % list.length]);
+  dlg.addEventListener("keydown", e => {
+    if (e.target.tagName === "VIDEO") return;
+    if (e.key === "ArrowLeft") $("#d-prev").click();
+    if (e.key === "ArrowRight") $("#d-next").click();
+  });
+  // gunhana.com/#shower のように、ゲーム名つきで来たら、そのゲームを開く
+  const fromHash = () => { const g = GAMES.find(g => "#" + g.id === location.hash); if (g) openDetail(g, true); };
+  addEventListener("hashchange", fromHash);
+  fromHash();
+
+  // --- 紹介動画：「音ありで見る」で頭から音つき ---
+  const brandV = $(".brandpv video"), unmute = $(".unmute");
+  unmute.onclick = () => { brandV.muted = false; brandV.currentTime = 0; const p = brandV.play(); if (p) p.catch(() => {}); unmute.hidden = true; };
+  brandV.addEventListener("volumechange", () => { if (!brandV.muted) unmute.hidden = true; });
+})();
+
+// 紹介動画：画面の真ん中に一番近い1本だけを音なしで流す（今のサイトと同じ決まり）。
+// 止める・戻す・音は再生バーで。自分で止めた動画は勝手に流し直さない。くわしい画面を開いている間は流さない。
 (() => {
   const vids = [...document.querySelectorAll(".pv video")];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
-  const held = new Set();     // 自分で止めた動画
-  const auto = new Set();     // こちらから止めた動画（pause の知らせは少し遅れて届くので、印を付けておく）
+  const held = new Set(), auto = new Set();
   const stop = v => { if (!v.paused) { auto.add(v); v.pause(); } };
   const play = v => { const p = v.play(); if (p) p.catch(() => {}); };
   vids.forEach(v => {
     v.addEventListener("play", () => { held.delete(v); vids.forEach(o => { if (o !== v) stop(o); }); });
     v.addEventListener("pause", () => { if (auto.has(v)) auto.delete(v); else if (!v.ended) held.add(v); });
   });
-  if (calm) return;
-  // 半分以上見えている動画のうち、画面の真ん中に一番近い1本を流す。
-  // 入れ替わりでチラつかないよう、今の1本より 60px 以上真ん中に近いときだけ替える。
   const look = v => {
     const r = v.getBoundingClientRect(), vh = innerHeight;
     const seen = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) / r.height;
     return { seen, gap: Math.abs((r.top + r.bottom) / 2 - vh / 2) };
   };
   const pick = () => {
+    if (calm || document.querySelector("dialog[open]")) return;
     const info = new Map(vids.map(v => [v, look(v)]));
-    vids.forEach(v => { if (info.get(v).seen === 0) held.delete(v); });  // 画面から出たら、次に来たときはまた流す
+    vids.forEach(v => { if (info.get(v).seen === 0) held.delete(v); });
     const now = vids.find(v => !v.paused);
     let best = null;
-    vids.forEach(v => {
-      const i = info.get(v);
-      if (i.seen >= 0.5 && (!best || i.gap < info.get(best).gap)) best = v;
-    });
-    if (best && held.has(best)) best = null;  // 真ん中の動画を自分で止めたら、ほかも流さない
+    vids.forEach(v => { const i = info.get(v); if (i.seen >= 0.5 && (!best || i.gap < info.get(best).gap)) best = v; });
+    if (best && held.has(best)) best = null;
     if (now && info.get(now).seen >= 0.5 && (!best || best === now || info.get(best).gap > info.get(now).gap - 60)) return;
     if (now) stop(now);
     if (best) play(best);
   };
+  window.__pv = { stopAll: () => vids.forEach(stop), pick };
   let queued = false;
-  const later = () => { if (!queued) { queued = true; setTimeout(() => { queued = false; pick(); }, 100); } };  // スクロール中は0.1秒に1回だけ見る
+  const later = () => { if (!queued) { queued = true; setTimeout(() => { queued = false; pick(); }, 100); } };
   addEventListener("scroll", later, { passive: true });
   addEventListener("resize", later);
   pick();
