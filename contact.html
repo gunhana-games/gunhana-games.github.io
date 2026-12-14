@@ -29,5 +29,29 @@
     <a href="credits.html">使用素材</a>
   </nav>
 </div>
+<!-- アクセス解析ここから -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-50PH44ZQKQ"></script>
+<script>
+// アクセス解析（Google アナリティクス）。数えるもの：
+//   select_game … ゲームへのリンクを押した（game: どのゲーム、place: どのボタン）
+//   author_x … 作者のX   support … OFUSEで応援する
+(function () {
+  if (location.protocol === 'file:') return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-50PH44ZQKQ');
+  addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var m = a.href.match(/^https:\/\/gunhana\.com\/([a-z0-9-]+)\/?$/);
+    var place = a.id || (a.className || '').split(' ').pop() || 'link';
+    if (m) gtag('event', 'select_game', { game: m[1], place: place });
+    else if (/x\.com\/gunhana_games/.test(a.href)) gtag('event', 'author_x', { place: place });
+    else if (/ofuse\.me/.test(a.href)) gtag('event', 'support', { place: place });
+  }, true);
+})();
+</script>
+<!-- アクセス解析ここまで -->
 </body>
 </html>
