@@ -17,9 +17,9 @@
 <link rel="icon" href="img/kidoku.png">
 <style>
   /* 丸い書体（M PLUS Rounded 1c / ライセンスは fonts/OFL.txt）。このページで使う文字だけを入れてある */
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=20261211b) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=20261211b) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=20261211b) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=20261214b) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=20261214b) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=20261214b) format("woff2"); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root { --u: 1; --n: clamp(0.5px, min(0.06944vw, 0.11111vh), 1.3px); }
   #hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; color: #fff; line-height: normal; font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -39,6 +39,8 @@
   .slide.s-yukidama::before { background: radial-gradient(circle, rgba(255,255,255,.75) 0 4px, transparent 5px) 10px 20px / 200px 230px, radial-gradient(circle, rgba(255,255,255,.5) 0 7px, transparent 8px) 70px 90px / 290px 260px, radial-gradient(circle, rgba(255,255,255,.6) 0 3px, transparent 4px) 40px 60px / 140px 170px; }
   .slide.s-shacho::before { background: linear-gradient(rgba(255,255,255,.16) 2px, transparent 2px) 0 0 / 72px 72px, linear-gradient(90deg, rgba(255,255,255,.16) 2px, transparent 2px) 0 0 / 72px 72px; }
   .slide.s-mayoi::before { background: repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 80px, transparent 80px calc(80px * 2)); }
+  .slide.s-noujiru::before { background: repeating-conic-gradient(from 0deg at 50% 62%, rgba(255,255,255,.16) 0 5deg, transparent 5deg 15deg); }
+  .slide.s-make-tpo::before { background: radial-gradient(circle, transparent 0 34px, rgba(255,255,255,.3) 35px 40px, transparent 41px) 0 0 / 260px 240px, radial-gradient(circle, transparent 0 16px, rgba(255,255,255,.24) 17px 21px, transparent 22px) 130px 120px / 260px 240px, radial-gradient(circle, rgba(255,255,255,.55) 0 4px, transparent 5px) 60px 150px / 130px 120px; }
   .frame { position: absolute; width: 1440px; height: 900px; transform-origin: 0 0; }
   .layer { position: absolute; inset: 0; will-change: transform; }
   .word { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 900; line-height: 1; white-space: nowrap; }
@@ -184,12 +186,16 @@
   .pat-yukidama::before { background: radial-gradient(circle, rgba(255,255,255,.75) 0 4px, transparent 5px) 10px 20px / 130px 150px, radial-gradient(circle, rgba(255,255,255,.5) 0 7px, transparent 8px) 70px 90px / 190px 170px, radial-gradient(circle, rgba(255,255,255,.6) 0 3px, transparent 4px) 40px 60px / 90px 110px; }
   .pat-shacho::before { background: linear-gradient(rgba(255,255,255,.16) 2px, transparent 2px) 0 0 / 46px 46px, linear-gradient(90deg, rgba(255,255,255,.16) 2px, transparent 2px) 0 0 / 46px 46px; }
   .pat-mayoi::before { background: repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 46px, transparent 46px calc(46px * 2)); }
+  .pat-noujiru::before { background: repeating-conic-gradient(from 0deg at 50% 70%, rgba(255,255,255,.17) 0 5deg, transparent 5deg 15deg); }
+  .pat-make-tpo::before { background: radial-gradient(circle, transparent 0 20px, rgba(255,255,255,.32) 21px 24px, transparent 25px) 0 0 / 150px 140px, radial-gradient(circle, transparent 0 9px, rgba(255,255,255,.26) 10px 13px, transparent 14px) 75px 70px / 150px 140px, radial-gradient(circle, rgba(255,255,255,.6) 0 3px, transparent 4px) 35px 90px / 75px 70px; }
   /* 動画の枠の色（ゲームごと） */
   .pat { --frame: #23242b; }
   .pat-inemuri, .pat-yukidama { --frame: #fff; }
   .pat-daruma { --frame: #4a2410; }
   .pat-shacho { --frame: #FFD76B; }
   .pat-mayoi { --frame: #2b2f55; }
+  .pat-noujiru { --frame: #3a1d5c; }
+  .pat-make-tpo { --frame: #7a2f4a; }
 
   /* 2. 新作：大きな札 */
   .fresh { padding: 8px 20px 84px; }
@@ -571,6 +577,19 @@ const GAMES = [
       ["bubble", "うどん", 950, 600, 38, 8],
       ["icon", "img/mayoi.png", -20, 620, 220, -12, true],
       ["glyph", "1分", 1230, 90, 110, 12, true],
+    ] },
+  { name: "脳汁ドバドバ", tab: "脳汁", word: "脳汁", color: "#E8761C", url: "https://gunhana.com/noujiru/",
+    id: "noujiru", added: "2026-12-14", tags: ["爽快"],
+    desc: "画面を1回タップするだけ。爆発が玉を呼び、玉が爆発を呼んで、連鎖が止まらない。リーチ、確変、復活チャンス。最後に、出た脳汁が何リットルかわかります。",
+    screen: "img/noujiru-screen.jpg", tagline: "1回タップで、連鎖が止まらない。",
+    pieces: [
+      ["bubble", "リーチ！", 330, 190, 36, -8],
+      ["glyph", "165連鎖", 930, 180, 80, 10],
+      ["bubble mine", "追い打ち！", 230, 480, 36, 6],
+      ["glyph", "確変", 1140, 430, 84, -10],
+      ["bubble", "止まらない", 945, 600, 36, 8],
+      ["icon", "img/noujiru.png", -20, 620, 220, -12, true],
+      ["glyph", "汁", 1250, 80, 130, 12, true],
     ] },
 ];
 // 上の切り替え画面は、新しい順に最大7本
