@@ -591,6 +591,19 @@ const GAMES = [
       ["icon", "img/noujiru.png", -20, 620, 220, -12, true],
       ["glyph", "汁", 1250, 80, 130, 12, true],
     ] },
+  { name: "そのメイクで行くの？", tab: "メイク", word: "メイク", color: "#F28C78", url: "https://gunhana.com/make-tpo/",
+    id: "make-tpo", added: "2026-12-14", tags: ["当てる", "笑える"],
+    desc: "出勤、面接、初デート、結婚式、お葬式…。行き先に合うメイクを、出発までの時間内に仕上げるゲーム。華やかにするほど良く見える。でも、その場の線をこえるとアウト。",
+    screen: "img/make-tpo-screen.jpg", tagline: "盛るほどキレイ。こえたらアウト。",
+    pieces: [
+      ["bubble", "初デート", 330, 190, 36, -8],
+      ["glyph", "お葬式", 950, 180, 84, 10],
+      ["bubble mine", "もう一塗り…", 230, 480, 36, 6],
+      ["glyph", "アウト", 1140, 430, 84, -10],
+      ["bubble", "そのメイクで？", 935, 600, 36, 8],
+      ["icon", "img/make-tpo.png", -20, 620, 220, -12, true],
+      ["glyph", "紅", 1250, 80, 130, 12, true],
+    ] },
 ];
 // 上の切り替え画面は、新しい順に最大7本
 const HERO = [...GAMES].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 7);
