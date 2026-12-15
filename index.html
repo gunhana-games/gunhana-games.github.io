@@ -17,9 +17,9 @@
 <link rel="icon" href="img/kidoku.png">
 <style>
   /* 丸い書体（M PLUS Rounded 1c / ライセンスは fonts/OFL.txt）。このページで使う文字だけを入れてある */
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=20261214b) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=20261214b) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=20261214b) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=20261215) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=20261215) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=20261215) format("woff2"); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root { --u: 1; --n: clamp(0.5px, min(0.06944vw, 0.11111vh), 1.3px); }
   #hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; color: #fff; line-height: normal; font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -41,6 +41,7 @@
   .slide.s-mayoi::before { background: repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 80px, transparent 80px calc(80px * 2)); }
   .slide.s-noujiru::before { background: repeating-conic-gradient(from 0deg at 50% 62%, rgba(255,255,255,.16) 0 5deg, transparent 5deg 15deg); }
   .slide.s-make-tpo::before { background: radial-gradient(circle, transparent 0 34px, rgba(255,255,255,.3) 35px 40px, transparent 41px) 0 0 / 260px 240px, radial-gradient(circle, transparent 0 16px, rgba(255,255,255,.24) 17px 21px, transparent 22px) 130px 120px / 260px 240px, radial-gradient(circle, rgba(255,255,255,.55) 0 4px, transparent 5px) 60px 150px / 130px 120px; }
+  .slide.s-zettai-watashi::before { background: conic-gradient(from 152deg at 16% -6%, rgba(255,255,255,0.2) 0 14deg, transparent 14deg), conic-gradient(from 194deg at 84% -6%, rgba(255,255,255,0.2) 0 14deg, transparent 14deg), conic-gradient(from 170deg at 50% -6%, rgba(255,255,255,0.13) 0 20deg, transparent 20deg), linear-gradient(90deg, transparent 20px, rgba(255,255,255,0.5) 20px 29px, transparent 29px) 0 100% / 120px 130px repeat-x, linear-gradient(90deg, transparent 60px, rgba(255,255,255,0.34) 60px 69px, transparent 69px) 0 100% / 120px 80px repeat-x, linear-gradient(90deg, transparent 100px, rgba(255,255,255,0.42) 100px 109px, transparent 109px) 0 100% / 120px 106px repeat-x; }
   .frame { position: absolute; width: 1440px; height: 900px; transform-origin: 0 0; }
   .layer { position: absolute; inset: 0; will-change: transform; }
   .word { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 900; line-height: 1; white-space: nowrap; }
@@ -188,6 +189,7 @@
   .pat-mayoi::before { background: repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 46px, transparent 46px calc(46px * 2)); }
   .pat-noujiru::before { background: repeating-conic-gradient(from 0deg at 50% 70%, rgba(255,255,255,.17) 0 5deg, transparent 5deg 15deg); }
   .pat-make-tpo::before { background: radial-gradient(circle, transparent 0 20px, rgba(255,255,255,.32) 21px 24px, transparent 25px) 0 0 / 150px 140px, radial-gradient(circle, transparent 0 9px, rgba(255,255,255,.26) 10px 13px, transparent 14px) 75px 70px / 150px 140px, radial-gradient(circle, rgba(255,255,255,.6) 0 3px, transparent 4px) 35px 90px / 75px 70px; }
+  .pat-zettai-watashi::before { background: conic-gradient(from 152deg at 16% -6%, rgba(255,255,255,0.2) 0 14deg, transparent 14deg), conic-gradient(from 194deg at 84% -6%, rgba(255,255,255,0.2) 0 14deg, transparent 14deg), conic-gradient(from 170deg at 50% -6%, rgba(255,255,255,0.13) 0 20deg, transparent 20deg), linear-gradient(90deg, transparent 10px, rgba(255,255,255,0.5) 10px 15px, transparent 15px) 0 100% / 60px 52px repeat-x, linear-gradient(90deg, transparent 30px, rgba(255,255,255,0.34) 30px 35px, transparent 35px) 0 100% / 60px 32px repeat-x, linear-gradient(90deg, transparent 50px, rgba(255,255,255,0.42) 50px 55px, transparent 55px) 0 100% / 60px 42px repeat-x; }
   /* 動画の枠の色（ゲームごと） */
   .pat { --frame: #23242b; }
   .pat-inemuri, .pat-yukidama { --frame: #fff; }
@@ -196,6 +198,7 @@
   .pat-mayoi { --frame: #2b2f55; }
   .pat-noujiru { --frame: #3a1d5c; }
   .pat-make-tpo { --frame: #7a2f4a; }
+  .pat-zettai-watashi { --frame: #2a0f1c; }
 
   /* 2. 新作：大きな札 */
   .fresh { padding: 8px 20px 84px; }
@@ -603,6 +606,19 @@ const GAMES = [
       ["bubble", "そのメイクで？", 935, 600, 36, 8],
       ["icon", "img/make-tpo.png", -20, 620, 220, -12, true],
       ["glyph", "紅", 1250, 80, 130, 12, true],
+    ] },
+  { name: "今の、絶対わたし。", tab: "絶対わたし", word: "推し", color: "#E5533D", url: "https://gunhana.com/zettai-watashi/",
+    id: "zettai-watashi", added: "2026-12-15", tags: ["タイミング", "笑える"],
+    desc: "推しがよそ見をしている間に、前の人をシュッとはじいて最前列へ。推しがこっちを向いたら、いい子でペンライト。暴れているところを3回見られたら終わり。推しは2人、会場は3つ。",
+    screen: "img/zettai-watashi-screen.jpg", tagline: "オタクをどけて、推しと目が合うゲーム。",
+    pieces: [
+      ["bubble", "今、私見た！！", 290, 190, 36, -8],
+      ["glyph", "ファンサ", 940, 180, 84, 10],
+      ["bubble mine", "今の、絶対わたし", 200, 480, 34, 6],
+      ["glyph", "最前列", 1120, 430, 84, -10],
+      ["bubble", "そこの君！", 945, 600, 36, 8],
+      ["icon", "img/zettai-watashi.png", -20, 620, 220, -12, true],
+      ["glyph", "推", 1250, 80, 130, 12, true],
     ] },
 ];
 // 上の切り替え画面は、新しい順に最大7本
