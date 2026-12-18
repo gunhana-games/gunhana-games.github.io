@@ -4,7 +4,7 @@
      → ここを直せば、全ゲームの応援欄が一度に変わる
    ・ゲーム側は、結果画面の出したい場所に <div data-gh-support></div> を置き、
      </body> の前で <script src="https://gunhana.com/gunhana-support.js" defer></script> を読むだけ
-   ・SUPPORTERS … 結果画面に載せるニックネーム（レターで「載せてOK」と言ってくれた人だけ）
+   ・SUPPORTERS … 結果画面に載せるニックネーム（550円以上の応援で、レターに「載せてOK」と書いてくれた人だけ。0円のレターは載せない）
    ============================================================ */
 (function () {
   var SUPPORTERS = [];   // 例：["ねこまる", "たこやき"]
@@ -27,7 +27,7 @@
   function html() {
     var names = SUPPORTERS.length
       ? '<div class="gh-sup-names"><b>制作サポーター</b>' + SUPPORTERS.map(function (n) { return "<span>" + esc(n) + " さん</span>"; }).join("") + "</div>"
-      : '<div class="gh-sup-wish"><p>名前を載せてOKの方は、レターに書いてね。</p></div>';
+      : '<div class="gh-sup-wish"><p>550円以上の応援で、お名前を載せます。</p><p>載せてOKの方は、レターに書いてね。</p></div>';
     // 文章は1文ずつ <p> に分けて、1行ずつ読めるようにする
     return '<p>このゲームは無料です。</p><p>応援してもらえると、次のゲームが作れます。</p>'
       + '<a class="gh-sup-btn" href="' + LETTER + '" target="_blank" rel="noopener">♥ 1回応援する</a>'
