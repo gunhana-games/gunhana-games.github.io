@@ -11,26 +11,26 @@
   var LETTER = "https://ofuse.me/gunhana_games/letter";
 
   var css = ""
-    + ".gh-support{box-sizing:border-box;width:100%;max-width:340px;margin:10px auto 0;padding:8px 10px;border:2px dashed rgba(255,138,61,.55);border-radius:14px;background:rgba(255,255,255,.85);color:#5c5248;text-align:left;font-size:11px;line-height:1.5;font-weight:400;letter-spacing:0;text-shadow:none;}"
+    + ".gh-support{box-sizing:border-box;width:100%;max-width:340px;margin:10px auto 0;padding:8px 10px;border:2px dashed rgba(255,138,61,.55);border-radius:14px;background:rgba(255,255,255,.85);color:#5c5248;text-align:center;font-size:12px;line-height:1.55;font-weight:400;letter-spacing:0;text-shadow:none;}"
     + ".gh-support *{box-sizing:border-box;}"
-    + ".gh-support p{margin:0;}"
-    + ".gh-support .gh-sup-row{display:flex;align-items:center;gap:8px;}"
-    + ".gh-support .gh-sup-row p{flex:1;}"
-    + ".gh-support .gh-sup-btn{flex:none;display:inline-block;padding:8px 12px;border-radius:999px;background:#ff8a3d;color:#fff;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 3px 0 #d4691f;white-space:nowrap;}"
+    + ".gh-support p{margin:0!important;padding:0!important;font-size:12px!important;line-height:1.55!important;word-break:auto-phrase;}"   // 1文＝1行。幅が足りないときも文節の切れ目で折り返す
+    + ".gh-support .gh-sup-btn{display:inline-block;margin:6px 0 2px;padding:7px 16px;border-radius:999px;background:#ff8a3d;color:#fff;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 3px 0 #d4691f;white-space:nowrap;}"
     + ".gh-support .gh-sup-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d4691f;}"
     + ".gh-support .gh-sup-names{margin-top:5px;text-align:center;}"
     + ".gh-support .gh-sup-names b{color:#d4691f;font-size:10px;margin-right:4px;}"
     + ".gh-support .gh-sup-names span{display:inline-block;margin:0 4px;color:#3a332c;font-weight:700;}"
-    + ".gh-support .gh-sup-wish{margin-top:5px;font-size:10px;color:#8a8076;text-align:center;}";
+    + ".gh-support .gh-sup-wish{margin-top:4px;font-size:10.5px;color:#8a8076;}"
+    + ".gh-support .gh-sup-wish p{font-size:10.5px!important;}";
 
   function esc(s) { return String(s).replace(/[<>&"]/g, ""); }
 
   function html() {
     var names = SUPPORTERS.length
       ? '<div class="gh-sup-names"><b>制作サポーター</b>' + SUPPORTERS.map(function (n) { return "<span>" + esc(n) + " さん</span>"; }).join("") + "</div>"
-      : '<p class="gh-sup-wish">名前を載せてOKの方は、レターに書いてね。ここに載ります</p>';
-    return '<div class="gh-sup-row"><p>このゲームは無料です。応援してもらえると、次のゲームが作れます。</p>'
-      + '<a class="gh-sup-btn" href="' + LETTER + '" target="_blank" rel="noopener">♥ 1回応援する</a></div>'
+      : '<div class="gh-sup-wish"><p>名前を載せてOKの方は、レターに書いてね。</p></div>';
+    // 文章は1文ずつ <p> に分けて、1行ずつ読めるようにする
+    return '<p>このゲームは無料です。</p><p>応援してもらえると、次のゲームが作れます。</p>'
+      + '<a class="gh-sup-btn" href="' + LETTER + '" target="_blank" rel="noopener">♥ 1回応援する</a>'
       + names;
   }
 
