@@ -25,9 +25,11 @@
   function esc(s) { return String(s).replace(/[<>&"]/g, ""); }
 
   function html() {
-    var names = SUPPORTERS.length
+    // 名前が載ったあとも、「550円以上で載ります」の案内は出し続ける
+    var names = (SUPPORTERS.length
       ? '<div class="gh-sup-names"><b>制作サポーター</b>' + SUPPORTERS.map(function (n) { return "<span>" + esc(n) + " さん</span>"; }).join("") + "</div>"
-      : '<div class="gh-sup-wish"><p>550円以上の応援で、お名前を載せます。</p><p>載せてOKの方は、レターに書いてね。</p></div>';
+      : "")
+      + '<div class="gh-sup-wish"><p>550円以上の応援で、お名前を載せます。</p><p>載せてOKの方は、レターに書いてね。</p></div>';
     // 文章は1文ずつ <p> に分けて、1行ずつ読めるようにする
     return '<p>このゲームは無料です。</p><p>応援してもらえると、次のゲームが作れます。</p>'
       + '<a class="gh-sup-btn" href="' + LETTER + '" target="_blank" rel="noopener">♥ 1回応援する</a>'
