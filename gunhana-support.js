@@ -17,7 +17,7 @@
   var SUPPORTERS = [];   // 例：["ねこまる", "たこやき"]
   var LETTER = "https://ofuse.me/gunhana_games/letter";
   var MEMBERSHIP = "https://ofuse.me/gunhana_games?tab=memberships";
-  var MEMBER_CODES = {"2026-12": ["28fd34fdb441627367ef5cebf59eb62142c05e686d5455e923e9cd568c0e3489", "ce094cea1c83b69cea940ffcd5ea7e0c4563afcf50f3df5b16d1459c4671183c", "7af495a8ae593fa3b536be8f7d8a5d7def855e3b72d16fd0843d0bce3dcaa323"]};   // 例：{"2026-12": ["（月550円のハッシュ）", "（月1,100円のハッシュ）", "（月3,300円のハッシュ）"]}
+  var MEMBER_CODES = {"2026-12": ["28fd34fdb441627367ef5cebf59eb62142c05e686d5455e923e9cd568c0e3489", "ce094cea1c83b69cea940ffcd5ea7e0c4563afcf50f3df5b16d1459c4671183c", "7af495a8ae593fa3b536be8f7d8a5d7def855e3b72d16fd0843d0bce3dcaa323"], "2027-01": ["223549e1efbb8eb6ff7edf79919c273424819b80132224718903eb57fc447e6f", "478f24a10336c4171fea80d6d415457d12fd6d67be619816151ce29d3486d6c9", "f6726e5c3dfad0370597a7388205ec683c04da7cb11179aa48e7fca66a3bc4db"]};   // 例：{"2026-12": ["（月550円のハッシュ）", "（月1,100円のハッシュ）", "（月3,300円のハッシュ）"]}
   var KEY = "gunhana-member", GRACE = 7, PRICE = ["", "おやつプラン", "ごはんプラン", "ごちそうプラン"];
   var RULES = "https://gunhana.com/membership.html";
   // ゲーム側の GH_PERKS は金額で書いてある（"月550円" など）。見せる時に、OFUSE でのプランの名前に直す
