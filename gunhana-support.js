@@ -17,7 +17,7 @@
   var SUPPORTERS = [];   // 例：["ねこまる", "たこやき"]
   var LETTER = "https://ofuse.me/gunhana_games/letter";
   var MEMBERSHIP = "https://ofuse.me/gunhana_games?tab=memberships";
-  var MEMBER_CODES = {};   // 例：{"2026-12": ["（月550円のハッシュ）", "（月1,100円のハッシュ）", "（月3,300円のハッシュ）"]}
+  var MEMBER_CODES = {"2026-12": ["28fd34fdb441627367ef5cebf59eb62142c05e686d5455e923e9cd568c0e3489", "ce094cea1c83b69cea940ffcd5ea7e0c4563afcf50f3df5b16d1459c4671183c", "7af495a8ae593fa3b536be8f7d8a5d7def855e3b72d16fd0843d0bce3dcaa323"]};   // 例：{"2026-12": ["（月550円のハッシュ）", "（月1,100円のハッシュ）", "（月3,300円のハッシュ）"]}
   var KEY = "gunhana-member", GRACE = 7, PRICE = ["", "月550円", "月1,100円", "月3,300円"];
 
   // ---- メンバーの段（この端末が覚えている分）----
