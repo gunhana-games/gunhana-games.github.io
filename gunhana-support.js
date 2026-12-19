@@ -12,6 +12,8 @@
      - ただし、次の月の合言葉がまだ MEMBER_CODES に無い間は、前の月の合言葉のまま使える（投稿し忘れても、メンバーのおまけに鍵がかからないように）
      - ゲーム側は window.ghMember.level() で、いまの段（0＝なし、1〜3）を見る。変わったら window に "gh-member" が飛ぶ
      - おまけがあるゲームは、window.GH_PERKS = [["月550円",["…","…"]], …] を置くと、応援欄に表と合言葉の欄が出る
+     - おまけがあるゲームは、最初の画面にも <div data-gh-member></div> を置く。小さな「月額メンバーの方はこちら」が出て、押すと合言葉の欄が開く
+       （結果画面まで遊ばなくても、合言葉を入れられるように）
    ============================================================ */
 (function () {
   var SUPPORTERS = [];   // 例：["ねこまる", "たこやき"]
@@ -72,7 +74,21 @@
     + ".gh-support .gh-sup-code input{flex:1;min-width:0;height:34px;padding:0 10px;border:2px solid #f0c9a8;border-radius:999px;background:#fff;color:#3a332c;font-size:16px;font-family:inherit;}"   // 16px より小さいと、iPhone で画面が勝手に拡大される
     + ".gh-support .gh-sup-code button{flex:none;height:34px;padding:0 14px;border:0;border-radius:999px;background:#ff8a3d;color:#fff;font-weight:800;font-size:13px;font-family:inherit;width:auto;min-width:0;margin:0;box-shadow:none;}"
     + ".gh-support .gh-sup-msg p{margin-top:5px!important;font-size:11.5px!important;font-weight:700;color:#d4691f;min-height:0;}"
-    + ".gh-support .gh-sup-now p{margin-top:5px!important;font-size:11.5px!important;font-weight:800;color:#d4691f;}";
+    + ".gh-support .gh-sup-now p{margin-top:5px!important;font-size:11.5px!important;font-weight:800;color:#d4691f;}"
+    // 最初の画面に置く、合言葉の小さな入口
+    + ".gh-member{box-sizing:border-box;width:100%;max-width:340px;margin:8px auto 0;color:#5c5248;text-align:center;font-size:12px;line-height:1.55;font-weight:400;letter-spacing:0;text-shadow:none;}"
+    + ".gh-member *{box-sizing:border-box;}"
+    + ".gh-member p{margin:0!important;padding:0!important;font-size:11.5px!important;line-height:1.55!important;word-break:auto-phrase;}"
+    + ".gh-member .gh-mem-now p{font-weight:800;color:#d4691f;}"
+    + ".gh-member .gh-mem-open{display:inline-block;width:auto;min-width:0;height:auto;margin:0;padding:6px 10px;border:0;border-radius:999px;background:none;box-shadow:none;color:#d4691f;font-size:12px;font-weight:800;font-family:inherit;text-decoration:underline;cursor:pointer;}"
+    + ".gh-member .gh-mem-box{margin-top:2px;padding:8px 10px;border:2px dashed rgba(255,138,61,.55);border-radius:14px;background:rgba(255,255,255,.85);}"
+    + ".gh-member .gh-mem-box[hidden]{display:none;}"
+    + ".gh-member .gh-sup-code{display:flex;gap:6px;margin-top:6px;}"
+    + ".gh-member .gh-sup-code input{flex:1;min-width:0;height:34px;padding:0 10px;border:2px solid #f0c9a8;border-radius:999px;background:#fff;color:#3a332c;font-size:16px;font-family:inherit;}"
+    + ".gh-member .gh-sup-code button{flex:none;height:34px;padding:0 14px;border:0;border-radius:999px;background:#ff8a3d;color:#fff;font-weight:800;font-size:13px;font-family:inherit;width:auto;min-width:0;margin:0;box-shadow:none;}"
+    + ".gh-member .gh-sup-msg p{margin-top:5px!important;font-weight:700;color:#d4691f;}"
+    + ".gh-member .gh-sup-note p{margin-top:4px!important;font-size:10.5px!important;color:#8a8076;}"
+    + ".gh-member .gh-sup-note a{color:#d4691f;font-weight:800;}";
 
   function esc(s) { return String(s).replace(/[<>&"]/g, ""); }
   // ふだんは日付を出さない。新しい月の合言葉が出ているのに、まだ前の月のまま（＝7日までの間）の時だけ、入れ直しを案内する
@@ -91,7 +107,7 @@
       ? '<div class="gh-sup-now">' + nowLine() + "</div>"
         + "<details open><summary>月額メンバーの、このゲームのおまけ</summary>"
         + perks.map(function (p) { return '<div class="gh-sup-plan"><b>' + esc(plan(p[0], 1)) + "</b>" + p[1].map(function (t) { return "<p>" + esc(plan(t)) + "</p>"; }).join("") + "</div>"; }).join("")
-        + '<div class="gh-sup-note"><p>上のプランには、下のプランのおまけが全部ふくまれます。</p><p>1つ入れば、おまけのある全部のゲームで使えます。</p><p><a href="' + RULES + '" target="_blank" rel="noopener">月額メンバーシップの決まり</a></p></div>'
+        + '<div class="gh-sup-note"><p>上のプランには、下のプランのおまけが全部ふくまれます。</p><p>その月は、おまけのある全部のゲームで使えます。</p><p><a href="' + RULES + '" target="_blank" rel="noopener">月額メンバーシップの決まり</a></p></div>'
         + '<form class="gh-sup-code"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="メンバーの合言葉" aria-label="メンバーの合言葉"><button type="submit">入れる</button></form>'
         + '<div class="gh-sup-msg" aria-live="polite"></div>'
         + "</details>"
@@ -105,7 +121,7 @@
 
   function render() {
     var spots = document.querySelectorAll("[data-gh-support]");
-    if (!spots.length) return;
+    if (!spots.length && !document.querySelector("[data-gh-member]")) return;
     if (!document.getElementById("gh-support-css")) {
       var st = document.createElement("style");
       st.id = "gh-support-css"; st.textContent = css;
@@ -123,30 +139,63 @@
           if (window.ghTrack) window.ghTrack("support", { type: a.getAttribute("data-t") });
         });
       });
-      var form = el.querySelector(".gh-sup-code");
-      if (form) form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var inp = form.querySelector("input"), msg = el.querySelector(".gh-sup-msg");
-        if (!norm(inp.value)) return;
-        enter(inp.value).then(function (r) {
-          msg.innerHTML = r ? "<p>合言葉を確かめました。" + PRICE[r.lv] + "のおまけが使えます。</p>" : "<p>合言葉がちがうようです。今月の合言葉を確かめてください。</p>";
-          if (r) inp.value = "";
-        });
+      bindCode(el);
+      quiet(el);
+    });
+    // 最初の画面の、合言葉の小さな入口
+    [].forEach.call(document.querySelectorAll("[data-gh-member]"), function (el) {
+      if (el.getAttribute("data-gh-done")) return;
+      el.setAttribute("data-gh-done", "1");
+      el.classList.add("gh-member");
+      el.innerHTML = '<div class="gh-mem-now">' + nowLine() + "</div>"
+        + '<button type="button" class="gh-mem-open" aria-expanded="false">' + openLabel() + "</button>"
+        + '<div class="gh-mem-box" hidden>'
+        + "<p>合言葉は、OFUSEの限定投稿にあります。</p>"
+        + '<form class="gh-sup-code"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="メンバーの合言葉" aria-label="メンバーの合言葉"><button type="submit">入れる</button></form>'
+        + '<div class="gh-sup-msg" aria-live="polite"></div>'
+        + '<div class="gh-sup-note"><p>その月は、全部のゲームで使えます。</p><p><a href="' + RULES + '" target="_blank" rel="noopener">月額メンバーシップの決まり</a></p></div>'
+        + "</div>";
+      var btn = el.querySelector(".gh-mem-open"), box = el.querySelector(".gh-mem-box");
+      btn.addEventListener("click", function () {
+        box.hidden = !box.hidden;
+        btn.setAttribute("aria-expanded", box.hidden ? "false" : "true");
+        if (!box.hidden && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
       });
-      // ボタンを押してもゲームの操作（タップで次へ等）が動かないようにする
-      ["pointerdown", "mousedown", "touchstart", "keydown", "keyup"].forEach(function (t) {
-        el.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
+      bindCode(el);
+      quiet(el);
+    });
+  }
+  function openLabel() { return saved() ? "合言葉を入れ直す" : "★ 月額メンバーの方はこちら"; }
+  // 合言葉の欄：入れたら確かめて、結果を1行で出す
+  function bindCode(el) {
+    var form = el.querySelector(".gh-sup-code");
+    if (form) form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var inp = form.querySelector("input"), msg = el.querySelector(".gh-sup-msg");
+      if (!norm(inp.value)) return;
+      enter(inp.value).then(function (r) {
+        msg.innerHTML = r ? "<p>合言葉を確かめました。</p><p>" + PRICE[r.lv] + "のおまけが使えます。</p>" : "<p>合言葉がちがうようです。</p><p>今月の合言葉を確かめてください。</p>";
+        if (r) inp.value = "";
       });
     });
   }
+  // ボタンを押してもゲームの操作（タップで次へ等）が動かないようにする
+  function quiet(el) {
+    ["pointerdown", "mousedown", "touchstart", "keydown", "keyup"].forEach(function (t) {
+      el.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
+    });
+  }
   // 段が変わったら、「いま使えるおまけ」の1行を書きかえる
-  window.addEventListener("gh-member", function () { [].forEach.call(document.querySelectorAll(".gh-sup-now"), function (n) { n.innerHTML = nowLine(); }); });
+  window.addEventListener("gh-member", function () {
+    [].forEach.call(document.querySelectorAll(".gh-sup-now, .gh-mem-now"), function (n) { n.innerHTML = nowLine(); });
+    [].forEach.call(document.querySelectorAll(".gh-mem-open"), function (b) { b.textContent = openLabel(); });
+  });
 
   function start() {
     render();
     // 結果画面をあとから作るゲームのために、目印が増えたらそのつど描く
     new MutationObserver(function () {
-      if (document.querySelector("[data-gh-support]:not([data-gh-done])")) render();
+      if (document.querySelector("[data-gh-support]:not([data-gh-done]), [data-gh-member]:not([data-gh-done])")) render();
     }).observe(document.body, { childList: true, subtree: true });
     tell();   // ゲーム側に「段が読めるようになった」と知らせる
   }
