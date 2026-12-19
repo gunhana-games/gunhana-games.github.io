@@ -4,36 +4,99 @@
      → ここを直せば、全ゲームの応援欄が一度に変わる
    ・ゲーム側は、結果画面の出したい場所に <div data-gh-support></div> を置き、
      </body> の前で <script src="https://gunhana.com/gunhana-support.js" defer></script> を読むだけ
-   ・SUPPORTERS … 結果画面に載せるニックネーム（550円以上の応援で、レターに「載せてOK」と書いてくれた人だけ。0円のレターは載せない）
+   ・SUPPORTERS … 結果画面に載せるニックネーム（月額メンバーのうち、「載せてOK」と希望した人だけ）
+   ・月額メンバーのおまけ
+     - MEMBER_CODES … 月ごとの合言葉（そのままではなく、SHA-256 にした物）。[月550円, 月1,100円, 月3,300円] の順
+     - 合言葉は全ゲーム共通。1つのゲームで入れれば、gunhana.com のほかのゲームでも効く
+     - 入れた合言葉は、次の月の7日まで使える。次の月は、新しい合言葉を入れてもらう
+     - ただし、次の月の合言葉がまだ MEMBER_CODES に無い間は、前の月の合言葉のまま使える（投稿し忘れても、メンバーのおまけに鍵がかからないように）
+     - ゲーム側は window.ghMember.level() で、いまの段（0＝なし、1〜3）を見る。変わったら window に "gh-member" が飛ぶ
+     - おまけがあるゲームは、window.GH_PERKS = [["月550円",["…","…"]], …] を置くと、応援欄に表と合言葉の欄が出る
    ============================================================ */
 (function () {
   var SUPPORTERS = [];   // 例：["ねこまる", "たこやき"]
   var LETTER = "https://ofuse.me/gunhana_games/letter";
+  var MEMBERSHIP = "https://ofuse.me/gunhana_games?tab=memberships";
+  var MEMBER_CODES = {};   // 例：{"2026-12": ["（月550円のハッシュ）", "（月1,100円のハッシュ）", "（月3,300円のハッシュ）"]}
+  var KEY = "gunhana-member", GRACE = 7, PRICE = ["", "月550円", "月1,100円", "月3,300円"];
+
+  // ---- メンバーの段（この端末が覚えている分）----
+  function until(m) { var p = String(m).split("-"), d = new Date(+p[0], +p[1], 1); d.setDate(d.getDate() + GRACE); return d; }   // 次の月の1日＋7日
+  function latest() { return Object.keys(MEMBER_CODES).sort().pop() || ""; }
+  function alive(m) { return new Date() < until(m) || m >= latest(); }   // 期限内か、まだ次の月の合言葉が出ていない
+  function ym() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2); }
+  function saved() { try { var j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j && j.lv >= 1 && j.lv <= 3 && /^\d{4}-\d{2}$/.test(j.m) && alive(j.m)) return j; } catch (e) {} return null; }
+  function old() { try { var j = JSON.parse(localStorage.getItem(KEY) || "null"); return !!(j && j.lv >= 1 && !saved()); } catch (e) { return false; } }   // 前に入れた合言葉の期限が切れた
+  function level() { var j = saved(); return j ? j.lv : 0; }
+  function tell() { try { window.dispatchEvent(new Event("gh-member")); } catch (e) {} }
+  function sha(s) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)).then(function (b) { return [].map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }); }
+  function norm(s) { s = String(s).trim().toLowerCase(); return s.normalize ? s.normalize("NFKC") : s; }
+  // 合言葉を確かめる。合えば、その段を覚える。答えは {lv, m} か null
+  function enter(code) {
+    var months = Object.keys(MEMBER_CODES), c = norm(code);
+    if (!c || !window.crypto || !crypto.subtle) return Promise.resolve(null);
+    return Promise.all(months.map(function (m) { return sha(m + ":" + c); })).then(function (H) {
+      var best = null;
+      months.forEach(function (m, i) { if (!alive(m)) return; var lv = MEMBER_CODES[m].indexOf(H[i]) + 1; if (lv && (!best || lv > best.lv)) best = { lv: lv, m: m }; });
+      if (best) { try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) {} tell(); }
+      return best;
+    });
+  }
+  window.ghMember = { level: level, enter: enter };
 
   var css = ""
     + ".gh-support{box-sizing:border-box;width:100%;max-width:340px;margin:10px auto 0;padding:8px 10px;border:2px dashed rgba(255,138,61,.55);border-radius:14px;background:rgba(255,255,255,.85);color:#5c5248;text-align:center;font-size:12px;line-height:1.55;font-weight:400;letter-spacing:0;text-shadow:none;}"
     + ".gh-support *{box-sizing:border-box;}"
     + ".gh-support p{margin:0!important;padding:0!important;font-size:12px!important;line-height:1.55!important;word-break:auto-phrase;}"   // 1文＝1行。幅が足りないときも文節の切れ目で折り返す
-    + ".gh-support .gh-sup-btn{display:inline-block;margin:6px 0 2px;padding:7px 16px;border-radius:999px;background:#ff8a3d;color:#fff;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 3px 0 #d4691f;white-space:nowrap;}"
+    + ".gh-support .gh-sup-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 2px;}"
+    + ".gh-support .gh-sup-btn{display:inline-block;padding:7px 13px;border-radius:999px;background:#ff8a3d;color:#fff;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 3px 0 #d4691f;white-space:nowrap;}"
+    + ".gh-support .gh-sup-btn.gh-sup-month{background:#fff;color:#d4691f;box-shadow:0 3px 0 #f0c9a8;border:2px solid #ff8a3d;padding:5px 11px;}"
     + ".gh-support .gh-sup-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d4691f;}"
     + ".gh-support .gh-sup-names{margin-top:5px;text-align:center;}"
     + ".gh-support .gh-sup-names b{color:#d4691f;font-size:10px;margin-right:4px;}"
     + ".gh-support .gh-sup-names span{display:inline-block;margin:0 4px;color:#3a332c;font-weight:700;}"
-    + ".gh-support .gh-sup-wish{margin-top:4px;font-size:10.5px;color:#8a8076;}"
-    + ".gh-support .gh-sup-wish p{font-size:10.5px!important;}";
+    + ".gh-support details{margin-top:6px;border-top:1px dashed rgba(255,138,61,.45);padding-top:5px;}"
+    + ".gh-support summary{cursor:pointer;font-size:12px;font-weight:800;color:#d4691f;list-style:none;padding:3px 0;}"
+    + ".gh-support summary::-webkit-details-marker{display:none;}"
+    + ".gh-support summary::before{content:'▼ ';font-size:9px;}"
+    + ".gh-support details[open] summary::before{content:'▲ ';}"
+    + ".gh-support .gh-sup-plan{margin:6px 0 0;padding:6px 8px;border-radius:10px;background:rgba(255,138,61,.09);text-align:left;}"
+    + ".gh-support .gh-sup-plan b{display:block;font-size:12px;color:#d4691f;}"
+    + ".gh-support .gh-sup-plan p{font-size:11.5px!important;text-align:left!important;}"
+    + ".gh-support .gh-sup-note p{margin-top:5px!important;font-size:10.5px!important;color:#8a8076;}"
+    + ".gh-support .gh-sup-code{display:flex;gap:6px;margin-top:7px;}"
+    + ".gh-support .gh-sup-code input{flex:1;min-width:0;height:34px;padding:0 10px;border:2px solid #f0c9a8;border-radius:999px;background:#fff;color:#3a332c;font-size:16px;font-family:inherit;}"   // 16px より小さいと、iPhone で画面が勝手に拡大される
+    + ".gh-support .gh-sup-code button{flex:none;height:34px;padding:0 14px;border:0;border-radius:999px;background:#ff8a3d;color:#fff;font-weight:800;font-size:13px;font-family:inherit;width:auto;min-width:0;margin:0;box-shadow:none;}"
+    + ".gh-support .gh-sup-msg p{margin-top:5px!important;font-size:11.5px!important;font-weight:700;color:#d4691f;min-height:0;}"
+    + ".gh-support .gh-sup-now p{margin-top:5px!important;font-size:11.5px!important;font-weight:800;color:#d4691f;}";
 
   function esc(s) { return String(s).replace(/[<>&"]/g, ""); }
+  // ふだんは日付を出さない。新しい月の合言葉が出ているのに、まだ前の月のまま（＝7日までの間）の時だけ、入れ直しを案内する
+  function nowLine() {
+    var j = saved(), NEW = "<p>新しい月の合言葉を入れてね。</p><p>OFUSEのメンバー限定の投稿にあります。</p>";
+    if (!j) return old() ? NEW : "";
+    return "<p>★ " + PRICE[j.lv] + "のおまけが使えます</p>" + (j.m < latest() && j.m < ym() ? NEW : "");
+  }
 
   function html() {
-    // 名前が載ったあとも、「550円以上で載ります」の案内は出し続ける
-    var names = (SUPPORTERS.length
+    var perks = window.GH_PERKS, names = SUPPORTERS.length
       ? '<div class="gh-sup-names"><b>制作サポーター</b>' + SUPPORTERS.map(function (n) { return "<span>" + esc(n) + " さん</span>"; }).join("") + "</div>"
-      : "")
-      + '<div class="gh-sup-wish"><p>550円以上の応援で、お名前を載せます。</p><p>載せてOKの方は、レターに書いてね。</p></div>';
+      : "";
+    // おまけがあるゲームだけ、表と合言葉の欄を出す（ないものは約束しない）。表は、はじめから開いておく（「こんなのがあるんだ」と見てもらうため）
+    var member = Array.isArray(perks) && perks.length
+      ? '<div class="gh-sup-now">' + nowLine() + "</div>"
+        + "<details open><summary>月額メンバーの、このゲームのおまけ</summary>"
+        + perks.map(function (p) { return '<div class="gh-sup-plan"><b>' + esc(p[0]) + "</b>" + p[1].map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>"; }).join("")
+        + '<div class="gh-sup-note"><p>上のプランには、下のプランのおまけが全部ふくまれます。</p><p>1つ入れば、おまけのある全部のゲームで使えます。</p></div>'
+        + '<form class="gh-sup-code"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="メンバーの合言葉" aria-label="メンバーの合言葉"><button type="submit">入れる</button></form>'
+        + '<div class="gh-sup-msg" aria-live="polite"></div>'
+        + "</details>"
+      : "";
     // 文章は1文ずつ <p> に分けて、1行ずつ読めるようにする
-    return '<p>このゲームは無料です。</p><p>応援してもらえると、次のゲームが作れます。</p>'
-      + '<a class="gh-sup-btn" href="' + LETTER + '" target="_blank" rel="noopener">♥ 1回応援する</a>'
-      + names;
+    return '<p>このゲームは無料です。</p><p>感想だけのレターも、とてもうれしいです。</p><p>応援してもらえると、次のゲームが作れます。</p>'
+      + '<div class="gh-sup-btns"><a class="gh-sup-btn" data-t="once" href="' + LETTER + '" target="_blank" rel="noopener">♥ 1回応援する</a>'
+      + '<a class="gh-sup-btn gh-sup-month" data-t="month" href="' + MEMBERSHIP + '" target="_blank" rel="noopener">★ 月額で応援する</a></div>'
+      + member + names;
   }
 
   function render() {
@@ -50,16 +113,30 @@
       el.classList.add("gh-support");
       el.innerHTML = html();
       // アクセス解析（各ゲームの ghTrack）があれば「応援ボタンが押された」を数える
-      el.querySelector(".gh-sup-btn").addEventListener("click", function (e) {
-        e.stopPropagation();
-        if (window.ghTrack) window.ghTrack("support", { type: "once" });
+      [].forEach.call(el.querySelectorAll(".gh-sup-btn"), function (a) {
+        a.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (window.ghTrack) window.ghTrack("support", { type: a.getAttribute("data-t") });
+        });
+      });
+      var form = el.querySelector(".gh-sup-code");
+      if (form) form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var inp = form.querySelector("input"), msg = el.querySelector(".gh-sup-msg");
+        if (!norm(inp.value)) return;
+        enter(inp.value).then(function (r) {
+          msg.innerHTML = r ? "<p>合言葉を確かめました。" + PRICE[r.lv] + "のおまけが使えます。</p>" : "<p>合言葉がちがうようです。今月の合言葉を確かめてください。</p>";
+          if (r) inp.value = "";
+        });
       });
       // ボタンを押してもゲームの操作（タップで次へ等）が動かないようにする
-      ["pointerdown", "mousedown", "touchstart"].forEach(function (t) {
+      ["pointerdown", "mousedown", "touchstart", "keydown", "keyup"].forEach(function (t) {
         el.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
       });
     });
   }
+  // 段が変わったら、「いま使えるおまけ」の1行を書きかえる
+  window.addEventListener("gh-member", function () { [].forEach.call(document.querySelectorAll(".gh-sup-now"), function (n) { n.innerHTML = nowLine(); }); });
 
   function start() {
     render();
@@ -67,6 +144,7 @@
     new MutationObserver(function () {
       if (document.querySelector("[data-gh-support]:not([data-gh-done])")) render();
     }).observe(document.body, { childList: true, subtree: true });
+    tell();   // ゲーム側に「段が読めるようになった」と知らせる
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
