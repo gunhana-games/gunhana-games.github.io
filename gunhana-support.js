@@ -18,7 +18,10 @@
   var LETTER = "https://ofuse.me/gunhana_games/letter";
   var MEMBERSHIP = "https://ofuse.me/gunhana_games?tab=memberships";
   var MEMBER_CODES = {"2026-12": ["28fd34fdb441627367ef5cebf59eb62142c05e686d5455e923e9cd568c0e3489", "ce094cea1c83b69cea940ffcd5ea7e0c4563afcf50f3df5b16d1459c4671183c", "7af495a8ae593fa3b536be8f7d8a5d7def855e3b72d16fd0843d0bce3dcaa323"]};   // 例：{"2026-12": ["（月550円のハッシュ）", "（月1,100円のハッシュ）", "（月3,300円のハッシュ）"]}
-  var KEY = "gunhana-member", GRACE = 7, PRICE = ["", "月550円", "月1,100円", "月3,300円"];
+  var KEY = "gunhana-member", GRACE = 7, PRICE = ["", "おやつプラン", "ごはんプラン", "ごちそうプラン"];
+  var RULES = "https://gunhana.com/membership.html";
+  // ゲーム側の GH_PERKS は金額で書いてある（"月550円" など）。見せる時に、OFUSE でのプランの名前に直す
+  function plan(t, head) { return String(t).replace(/月3,300円/g, head ? "ごちそうプラン（月3,300円）" : "ごちそうプラン").replace(/月1,100円/g, head ? "ごはんプラン（月1,100円）" : "ごはんプラン").replace(/月550円/g, head ? "おやつプラン（月550円）" : "おやつプラン"); }
 
   // ---- メンバーの段（この端末が覚えている分）----
   function until(m) { var p = String(m).split("-"), d = new Date(+p[0], +p[1], 1); d.setDate(d.getDate() + GRACE); return d; }   // 次の月の1日＋7日
@@ -64,6 +67,7 @@
     + ".gh-support .gh-sup-plan b{display:block;font-size:12px;color:#d4691f;}"
     + ".gh-support .gh-sup-plan p{font-size:11.5px!important;text-align:left!important;}"
     + ".gh-support .gh-sup-note p{margin-top:5px!important;font-size:10.5px!important;color:#8a8076;}"
+    + ".gh-support .gh-sup-note a{color:#d4691f;font-weight:800;}"
     + ".gh-support .gh-sup-code{display:flex;gap:6px;margin-top:7px;}"
     + ".gh-support .gh-sup-code input{flex:1;min-width:0;height:34px;padding:0 10px;border:2px solid #f0c9a8;border-radius:999px;background:#fff;color:#3a332c;font-size:16px;font-family:inherit;}"   // 16px より小さいと、iPhone で画面が勝手に拡大される
     + ".gh-support .gh-sup-code button{flex:none;height:34px;padding:0 14px;border:0;border-radius:999px;background:#ff8a3d;color:#fff;font-weight:800;font-size:13px;font-family:inherit;width:auto;min-width:0;margin:0;box-shadow:none;}"
@@ -86,8 +90,8 @@
     var member = Array.isArray(perks) && perks.length
       ? '<div class="gh-sup-now">' + nowLine() + "</div>"
         + "<details open><summary>月額メンバーの、このゲームのおまけ</summary>"
-        + perks.map(function (p) { return '<div class="gh-sup-plan"><b>' + esc(p[0]) + "</b>" + p[1].map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>"; }).join("")
-        + '<div class="gh-sup-note"><p>上のプランには、下のプランのおまけが全部ふくまれます。</p><p>1つ入れば、おまけのある全部のゲームで使えます。</p></div>'
+        + perks.map(function (p) { return '<div class="gh-sup-plan"><b>' + esc(plan(p[0], 1)) + "</b>" + p[1].map(function (t) { return "<p>" + esc(plan(t)) + "</p>"; }).join("") + "</div>"; }).join("")
+        + '<div class="gh-sup-note"><p>上のプランには、下のプランのおまけが全部ふくまれます。</p><p>1つ入れば、おまけのある全部のゲームで使えます。</p><p><a href="' + RULES + '" target="_blank" rel="noopener">月額メンバーシップの決まり</a></p></div>'
         + '<form class="gh-sup-code"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="メンバーの合言葉" aria-label="メンバーの合言葉"><button type="submit">入れる</button></form>'
         + '<div class="gh-sup-msg" aria-live="polite"></div>'
         + "</details>"
