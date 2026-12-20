@@ -191,7 +191,18 @@
     [].forEach.call(document.querySelectorAll(".gh-mem-open"), function (b) { b.textContent = openLabel(); });
   });
 
+  // 入口サイトの「遊んだ」の印のために、開いたゲームを覚えておく（gunhana.com/<ゲーム名>/ のときだけ。中身はゲーム名と日時だけ）
+  function stamp() {
+    try {
+      var m = location.hostname === "gunhana.com" && location.pathname.match(/^\/([a-z0-9-]+)\//);
+      if (!m || m[1] === "games") return;
+      var k = "gunhana-played", o = JSON.parse(localStorage.getItem(k) || "{}") || {};
+      if (!o[m[1]]) { o[m[1]] = Date.now(); localStorage.setItem(k, JSON.stringify(o)); }
+    } catch (e) {}
+  }
+
   function start() {
+    stamp();
     render();
     // 結果画面をあとから作るゲームのために、目印が増えたらそのつど描く
     new MutationObserver(function () {

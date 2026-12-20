@@ -12,14 +12,15 @@
 <meta property="og:image" content="https://gunhana.com/img/site-ogp.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://gunhana.com/img/site-ogp.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "ぐんはなゲームズ", "url": "https://gunhana.com/", "inLanguage": "ja", "description": "ブラウザですぐ遊べる無料の小さなゲーム集。", "publisher": {"@type": "Organization", "name": "ぐんはなゲームズ", "url": "https://gunhana.com/", "sameAs": ["https://x.com/gunhana_games"]}}</script>
 <link rel="canonical" href="https://gunhana.com/">
 <meta name="theme-color" content="#FFAE6B">
 <link rel="icon" href="img/kidoku.png">
 <style>
   /* 丸い書体（M PLUS Rounded 1c / ライセンスは fonts/OFL.txt）。このページで使う文字だけを入れてある */
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=20261219) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=20261219) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=20261219) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=20261220) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=20261220) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=20261220) format("woff2"); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root { --u: 1; --n: clamp(0.5px, min(0.06944vw, 0.11111vh), 1.3px); }
   #hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; color: #fff; line-height: normal; font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -243,6 +244,16 @@
   .chip i { font-style: normal; font-size: 12px; opacity: .6; }
   .chip:hover { box-shadow: inset 0 0 0 1.5px #ff8f3a; }
   .chip[aria-pressed="true"] { background: #4a2410; color: #fff; box-shadow: none; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin: -12px auto 30px; }
+  .dice { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 15em; justify-content: center; padding: 6px 22px; border: 0; border-radius: 999px; background: #FF8F3A; color: #fff; font: 900 16px "M PLUS Rounded 1c", sans-serif; cursor: pointer; box-shadow: 0 4px 0 #c2570c; }
+  .dice:active { transform: translateY(2px); box-shadow: 0 2px 0 #c2570c; }
+  .dice span { display: inline-block; font-size: 20px; }
+  .dice.rolling span { animation: roll .3s linear infinite; }
+  @keyframes roll { to { transform: rotate(360deg); } }
+  .stamps { margin: 0; font-size: 14px; font-weight: 800; color: #8a3d0a; }
+  .stamps b { font-size: 18px; color: #c2570c; }
+  .stamps.all b { color: #d4302c; }
+  .card .thumb .hanko { position: absolute; left: 10px; bottom: 10px; display: grid; place-items: center; width: 54px; height: 54px; border: 3px solid #d4302c; border-radius: 50%; background: rgba(255,255,255,.82); color: #d4302c; font-size: 13px; font-weight: 900; text-shadow: none; transform: rotate(-14deg); }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; max-width: 1120px; margin: 0 auto; }
   .card { border-radius: 28px; padding: 12px 12px 16px; color: #fff; text-shadow: 0 1px 5px rgba(90,45,10,.3); cursor: pointer; display: flex; flex-direction: column;
           box-shadow: 0 18px 34px -22px rgba(120,45,10,.65); transition: transform .3s cubic-bezier(.22,.8,.3,1), box-shadow .3s; }
@@ -262,6 +273,8 @@
   .card .tl { margin: 6px 6px 0; font-size: 14px; font-weight: 800; line-height: 1.6; opacity: .95; flex: 1; }
   .card .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 4px 0; }
   .card .tags { font-size: 12px; font-weight: 800; opacity: .85; }
+  .card .tags .time { display: inline-block; margin-right: 6px; padding: 1px 8px 0; border-radius: 999px; background: rgba(255,255,255,.25); font-weight: 900; }
+  .card .tags .time::before { content: "⏱ "; }
   .card .go { flex: none; padding: 6px 16px; border-radius: 999px; background: #fff; color: #4a2410 !important; font-size: 14px; font-weight: 900; text-shadow: none; box-shadow: 0 3px 0 rgba(74,36,16,.3); }
   .pat-daruma .go, .pat-shacho .go { background: #FFF3E6; }
   .card .go:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(74,36,16,.3); }
@@ -281,6 +294,8 @@
     .card { border-radius: 20px; padding: 7px 7px 10px; }
     .card .thumb { border-width: 3px; border-radius: 13px; } .card .thumb img { border-radius: 10px; }
     .card .thumb .peek { display: none; }
+    .card .thumb .hanko { width: 38px; height: 38px; left: 5px; bottom: 5px; border-width: 2px; font-size: 10px; }
+    .tools { margin: -6px auto 22px; } .dice { min-height: 40px; font-size: 15px; }
     .badges { left: 6px; top: 6px; } .badge { font-size: 10px; padding: 1px 7px; }
     .card .name { font-size: 14px; gap: 7px; margin: 9px 2px 0; } .card .name img { width: 28px; height: 28px; }
     .card .tl { font-size: 11.5px; margin: 4px 3px 0; }
@@ -454,6 +469,10 @@
   <section class="all" id="list" aria-labelledby="list-h">
     <h2 class="head" id="list-h">ゲーム一覧</h2>
     <div class="chips" id="chips" role="group" aria-label="種類で絞りこむ"></div>
+    <div class="tools">
+      <button class="dice" id="dice" type="button"><span aria-hidden="true">🎲</span> <b>どれで遊ぶ？</b></button>
+      <p class="stamps" id="stamps" hidden></p>
+    </div>
     <div class="grid" id="grid"></div>
     <button class="btn btn-line more" id="more-btn" type="button" hidden></button>
   </section>
@@ -527,7 +546,7 @@
 <script>
 const GAMES = [
   { name: "既読から何分？", tab: "既読", word: "既読", color: "#FFAE6B", url: "https://gunhana.com/kidoku/",
-    id: "kidoku", added: "2026-12-04", tags: ["当てる", "笑える"],
+    id: "kidoku", added: "2026-12-04", tags: ["当てる", "笑える"], play: "2分くらい", mins: 2,
     desc: "好きな人、上司、元恋人、母…。メッセージを既読にしてから、何分後に返すのが正解？ 返信のちょうどいいタイミングを当てるゲーム。",
     screen: "img/kidoku-screen.jpg", tagline: "返信のちょうどいいタイミング、わかる？",
     pieces: [
@@ -540,7 +559,7 @@ const GAMES = [
       ["bubble mine", "既読", 1260, 110, 60, 14, true],
     ] },
   { name: "うとうと学園", word: "睡魔", color: "#FF8F3A", url: "https://gunhana.com/inemuri/",
-    id: "inemuri", added: "2026-12-05", tags: ["タイミング"],
+    id: "inemuri", added: "2026-12-05", tags: ["タイミング"], play: "3分〜", mins: 3,
     desc: "授業中、先生にバレずに居眠りしろ。長押しで目を閉じると眠気が下がる。でも先生に見られたらアウト。当てられたら、すぐに答えろ。",
     screen: "img/inemuri-screen.jpg", tagline: "先生にバレずに、居眠りしろ。",
     pieces: [
@@ -553,7 +572,7 @@ const GAMES = [
       ["glyph", "Zz", 1230, 90, 130, -10, true],
     ] },
   { name: "40.0℃にして浴びろ", tab: "40.0℃", word: "湯気", color: "#F2683C", url: "https://gunhana.com/shower/",
-    id: "shower", added: "2026-12-06", tags: ["当てる", "笑える"], hot: true,
+    id: "shower", added: "2026-12-06", tags: ["当てる", "笑える"], play: "数秒", mins: 0, hot: true,
     desc: "赤と青の蛇口を回して、シャワーをちょうど40.0℃にして浴びるゲーム。お湯は遅れて変わるので、回しすぎると熱湯か氷水。確かめるほど点が減る。",
     screen: "img/shower-screen.jpg", tagline: "ちょうどいい湯加減、当てられる？",
     pieces: [
@@ -566,7 +585,7 @@ const GAMES = [
       ["glyph", "ざー", 1230, 90, 110, 12, true],
     ] },
   { name: "だるまさんがころんだ 5時まで", tab: "だるまさん", word: "5時", color: "#D9482F", url: "https://gunhana.com/daruma/",
-    id: "daruma", added: "2026-12-08", tags: ["タイミング", "3D"],
+    id: "daruma", added: "2026-12-08", tags: ["タイミング", "3D"], play: "1分くらい", mins: 1,
     desc: "長押しで走って、はなすと止まる。でも走るほど急には止まれない。鬼はフェイントをかけてくる。5時のチャイムまでに、何人タッチできる？",
     screen: "img/daruma-screen.jpg", tagline: "走るほど、急には止まれない。",
     pieces: [
@@ -579,7 +598,7 @@ const GAMES = [
       ["glyph", "17:00", 1190, 90, 100, 12, true],
     ] },
   { name: "雪玉ごろごろ", tab: "雪玉", word: "雪玉", color: "#F59A1F", url: "https://gunhana.com/yukidama/",
-    id: "yukidama", added: "2026-12-10", tags: ["3D"],
+    id: "yukidama", added: "2026-12-10", tags: ["3D"], play: "2分くらい", mins: 2,
     desc: "雪山で雪玉を転がすだけ。自分より小さい物は、ぜんぶ巻きこんで大きくなる。雪だるま、看板、木、ついには町へ。月を巻きこんだらゴール。",
     screen: "img/yukidama-screen.jpg", tagline: "巻きこんで、どこまで大きくなる？",
     pieces: [
@@ -592,7 +611,7 @@ const GAMES = [
       ["glyph", "ごろ", 1230, 90, 110, 12, true],
     ] },
   { name: "社長、ご決断を。", tab: "社長", word: "決断", color: "#C9651F", url: "https://gunhana.com/shacho/",
-    id: "shacho", added: "2026-12-11", tags: ["選ぶだけ", "笑える"],
+    id: "shacho", added: "2026-12-11", tags: ["選ぶだけ", "笑える"], play: "2分くらい", mins: 2,
     desc: "もしあなたが社長だったら、会社は何年もつ？ 出来事に2択で決断するだけ。でも、どっちを選んでも何かが減る。倒産すると、号外の新聞にのります。",
     screen: "img/shacho-screen.jpg", tagline: "あなたの会社は、何年もつ？",
     pieces: [
@@ -605,7 +624,7 @@ const GAMES = [
       ["glyph", "決", 1250, 80, 130, 12, true],
     ] },
   { name: "本性診断", word: "本性", color: "#F0764E", url: "https://gunhana.com/mayoi/",
-    id: "mayoi", added: "2026-12-11", tags: ["選ぶだけ"],
+    id: "mayoi", added: "2026-12-11", tags: ["選ぶだけ"], play: "1分", mins: 1,
     desc: "どちらか選ぶだけの10問。1分で終わる性格診断。なのに、最後に本性がぜんぶバレる。結果は、予想とちがう所から出てきます。",
     screen: "img/mayoi-screen.jpg", tagline: "10問で、本性がバレる。",
     pieces: [
@@ -618,7 +637,7 @@ const GAMES = [
       ["glyph", "1分", 1230, 90, 110, 12, true],
     ] },
   { name: "脳汁ドバドバ", tab: "脳汁", word: "脳汁", color: "#E8761C", url: "https://gunhana.com/noujiru/",
-    id: "noujiru", added: "2026-12-14", tags: ["爽快"],
+    id: "noujiru", added: "2026-12-14", tags: ["爽快"], play: "1分くらい", mins: 1,
     desc: "画面を1回タップするだけ。爆発が玉を呼び、玉が爆発を呼んで、連鎖が止まらない。リーチ、確変、復活チャンス。最後に、出た脳汁が何リットルかわかります。",
     screen: "img/noujiru-screen.jpg", tagline: "1回タップで、連鎖が止まらない。",
     pieces: [
@@ -631,7 +650,7 @@ const GAMES = [
       ["glyph", "汁", 1250, 80, 130, 12, true],
     ] },
   { name: "そのメイクで行くの？", tab: "メイク", word: "メイク", color: "#F28C78", url: "https://gunhana.com/make-tpo/",
-    id: "make-tpo", added: "2026-12-18", tags: ["当てる", "笑える"],
+    id: "make-tpo", added: "2026-12-18", tags: ["当てる", "笑える"], play: "3分くらい", mins: 3,
     desc: "出勤、面接、初デート、結婚式、お葬式…。行き先に合うメイクを、出発までの時間内に仕上げるゲーム。華やかにするほど良く見える。でも、その場の線をこえるとアウト。",
     screen: "img/make-tpo-screen.jpg", tagline: "盛るほどキレイ。こえたらアウト。",
     pieces: [
@@ -644,7 +663,7 @@ const GAMES = [
       ["glyph", "紅", 1250, 80, 130, 12, true],
     ] },
   { name: "今の、絶対わたし。", tab: "絶対わたし", word: "推し", color: "#E5533D", url: "https://gunhana.com/zettai-watashi/",
-    id: "zettai-watashi", added: "2026-12-15", tags: ["タイミング", "笑える"],
+    id: "zettai-watashi", added: "2026-12-15", tags: ["タイミング", "笑える"], play: "1分くらい", mins: 1,
     desc: "推しがよそ見をしている間に、前の人をシュッとはじいて最前列へ。推しがこっちを向いたら、いい子でペンライト。暴れているところを3回見られたら終わり。推しは2人、会場は3つ。",
     screen: "img/zettai-watashi-screen.jpg", tagline: "オタクをどけて、推しと目が合うゲーム。",
     pieces: [
@@ -657,7 +676,7 @@ const GAMES = [
       ["glyph", "推", 1250, 80, 130, 12, true],
     ] },
   { name: "理想メイクシミュレーター", tab: "理想メイク", word: "理想", color: "#E5809F", url: "https://gunhana.com/make-free/",
-    id: "make-free", added: "2026-12-19", tags: ["自由に作る"],
+    id: "make-free", added: "2026-12-19", tags: ["自由に作る"], play: "じっくり", mins: 5,
     desc: "すっぴんの顔に、好きな色を好きな濃さで。30種類のコスメに、ほくろ、シール、落書きまで。髪型と服は5,000通り以上、服の色も16色。時間も正解もありません。最後に、すっぴんと並べた1枚の画像になります。",
     screen: "img/make-free-screen.jpg", tagline: "好きな色を、好きな濃さで。",
     pieces: [
@@ -670,7 +689,7 @@ const GAMES = [
       ["glyph", "彩", 1250, 80, 130, 12, true],
     ] },
   { name: "字医者", tab: "字医者", word: "診察", color: "#B8702E", url: "https://gunhana.com/ji-isha/",
-    id: "ji-isha", added: "2026-12-17", tags: ["当てる", "3D"],
+    id: "ji-isha", added: "2026-12-17", tags: ["当てる", "3D"], play: "3分くらい", mins: 3,
     desc: "漢字の町医者になって、どこかおかしい漢字の患者を診るゲーム。虫めがねで見て、よぶんな線は取り、足りない線は書き足す。でも、どこも悪くない患者もまざっている。見落とすほど、町の評判が下がる。",
     screen: "img/ji-isha-screen.jpg", tagline: "この漢字、どこかおかしい。",
     pieces: [
@@ -936,6 +955,10 @@ document.fonts.ready.then(() => {
   const counts = new Map([["すべて", GAMES.length]]);
   if (GAMES.some(isNew)) counts.set("新作", GAMES.filter(isNew).length);
   GAMES.forEach(g => g.tags.forEach(t => counts.set(t, (counts.get(t) || 0) + 1)));
+  // 遊ぶ時間で選ぶ札（mins＝1回の目安の分）
+  const quick = g => g.mins != null && g.mins <= 1, slow = g => g.mins >= 3;
+  if (GAMES.some(quick)) counts.set("すきま時間に", GAMES.filter(quick).length);
+  if (GAMES.some(slow)) counts.set("じっくり", GAMES.filter(slow).length);
   const chips = [...counts].map(([name, n]) => {
     const b = mk("button", "chip", `${esc(name)} <i>${n}</i>`);
     b.type = "button";
@@ -945,15 +968,27 @@ document.fonts.ready.then(() => {
     return b;
   });
 
+  // --- 遊んだ印：ゲーム側の共通ファイル（gunhana-support.js）が、開いたゲームを "gunhana-played" に残している ---
+  let played = {};
+  try { played = JSON.parse(localStorage.getItem("gunhana-played") || "{}") || {}; } catch (e) {}
+  const did = g => !!played[g.id];
+  const nDid = GAMES.filter(did).length;
+  if (nDid) {
+    const st = $("#stamps");
+    st.hidden = false;
+    st.innerHTML = nDid === GAMES.length ? `<b>全制覇！</b> ${GAMES.length}本ぜんぶ遊びました。ありがとうございます。` : `遊んだゲーム <b>${nDid}</b> / ${GAMES.length}本`;
+    if (nDid === GAMES.length) st.classList.add("all");
+  }
+
   const card = (g, i) => {
     const c = mk("article", "card show");
     paint(c, g);
     c.style.setProperty("--i", i);
     c.innerHTML = `
-      <button class="thumb" type="button" aria-label="${esc(g.name)}をくわしく見る"><img src="${posterOf(g)}" alt="" loading="lazy" width="960" height="540"><span class="badges">${badges(g)}</span><span class="peek">動画</span></button>
+      <button class="thumb" type="button" aria-label="${esc(g.name)}をくわしく見る"><img src="${posterOf(g)}" alt="" loading="lazy" width="960" height="540"><span class="badges">${badges(g)}</span><span class="peek">動画</span>${did(g) ? '<span class="hanko">遊んだ</span>' : ""}</button>
       <h3 class="name"><img src="img/${g.id}.png" alt="" width="40" height="40">${esc(g.name)}</h3>
       <p class="tl">${esc(g.tagline)}</p>
-      <div class="row"><span class="tags">${g.tags.map(t => "#" + esc(t)).join(" ")}</span><a class="go" href="${g.url}">▶ 遊ぶ</a></div>`;
+      <div class="row"><span class="tags">${g.play ? `<b class="time">${esc(g.play)}</b>` : ""}${g.tags.map(t => "#" + esc(t)).join(" ")}</span><a class="go" href="${g.url}">▶ 遊ぶ</a></div>`;
     c.addEventListener("click", e => { if (!e.target.closest(".go")) openDetail(g); });
     // パソコンでは、カードに乗せると紹介動画が音なしで流れる（読み込みは乗せたときだけ）
     if (hoverable && !reduced) {
@@ -967,7 +1002,7 @@ document.fonts.ready.then(() => {
     }
     return c;
   };
-  const match = g => filter === "すべて" || (filter === "新作" ? isNew(g) : g.tags.includes(filter));
+  const match = g => filter === "すべて" || (filter === "新作" ? isNew(g) : filter === "すきま時間に" ? quick(g) : filter === "じっくり" ? slow(g) : g.tags.includes(filter));
   function render() {
     const hit = list.filter(match), shown = expanded ? hit : hit.slice(0, LIMIT);
     $("#grid").replaceChildren(...shown.map(card));
@@ -977,6 +1012,24 @@ document.fonts.ready.then(() => {
     btn.textContent = `ほかの${rest}本も見る ▼`;
   }
   $("#more-btn").onclick = () => { expanded = true; render(); };
+
+  // --- 「どれで遊ぶ？」：名前をくるくる回してから、1本えらんでくわしい画面を開く（まだ遊んでいないゲームを先に） ---
+  const dice = $("#dice"), dName = dice.querySelector("b");
+  dice.onclick = () => {
+    if (dice.disabled) return;
+    const pool = GAMES.filter(g => !did(g)).length ? GAMES.filter(g => !did(g)) : GAMES;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (reduced) { openDetail(pick); return; }
+    dice.disabled = true; dice.classList.add("rolling");
+    let n = 0;
+    const spin = () => {
+      n++;
+      if (n < 14) { dName.textContent = GAMES[Math.floor(Math.random() * GAMES.length)].name; setTimeout(spin, 40 + n * n * 1.6); return; }
+      dName.textContent = pick.name;
+      setTimeout(() => { openDetail(pick); dice.disabled = false; dice.classList.remove("rolling"); dName.textContent = "どれで遊ぶ？"; }, 450);
+    };
+    spin();
+  };
   render();
 
   // --- くわしい画面 ---
@@ -991,7 +1044,7 @@ document.fonts.ready.then(() => {
     $("#d-name span").textContent = g.name;
     $("#d-tagline").textContent = g.tagline;
     $("#d-desc").textContent = g.desc;
-    $("#d-tags").textContent = g.tags.map(t => "#" + t).join("  ");
+    $("#d-tags").textContent = (g.play ? "1回 " + g.play + "  " : "") + g.tags.map(t => "#" + t).join("  ");
     $("#d-play").href = g.url;
     $("#d-more").href = `games/${g.id}.html`;
     dv.poster = posterOf(g); dv.src = pvOf(g);
