@@ -1,8 +1,8 @@
 * { box-sizing: border-box; }
 /* トップページ（index.html）と同じ、丸い書体・クリーム・茶・オレンジ */
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=f56668e7) format("woff2"); }
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=f56668e7) format("woff2"); }
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=f56668e7) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=cf267053) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=cf267053) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=cf267053) format("woff2"); }
 html { scroll-padding-top: 84px; }
 body {
   margin: 0; background: #FFF3E6; color: #4a2410;
@@ -26,12 +26,16 @@ strong, b { font-weight: 800; }
 .gbar-nav a { position: relative; padding: 4px 0; }
 .gbar-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; border-radius: 2px; background: #ff6b35; transform: scaleX(0); transition: transform .25s; }
 .gbar-nav a:hover::after, .gbar-nav a[aria-current]::after { transform: none; }
-.gbar-x { margin-left: auto; display: flex; align-items: center; gap: 7px; padding: 7px 16px; border-radius: 999px; background: #16161c; color: #fff !important; font-weight: 800; font-size: 14px; white-space: nowrap; }
+.gbar-cheer { margin-left: auto; display: flex; align-items: center; gap: 5px; padding: 7px 16px; border-radius: 999px; background: #ff6b35; color: #fff !important; font-weight: 900; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 0 #c94a1e; }
+.gbar-cheer i { font-style: normal; animation: beat 1.6s ease-in-out infinite; }
+@keyframes beat { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(1.28); } }
+@media (prefers-reduced-motion: reduce) { .gbar-cheer i { animation: none; } }
+.gbar-x { margin-left: -16px; display: flex; align-items: center; gap: 7px; padding: 7px 16px; border-radius: 999px; background: #16161c; color: #fff !important; font-weight: 800; font-size: 14px; white-space: nowrap; }
 .gbar-x svg { width: 15px; height: 15px; fill: #fff; }
 @media (max-width: 760px) {
   .gbar { height: auto; flex-wrap: wrap; gap: 0 12px; padding: 8px 14px 0; }
   .gbar-logo { font-size: 16px; } .gbar-logo img { width: 32px; height: 32px; }
-  .gbar-x { padding: 6px 13px; font-size: 13px; }
+  .gbar-x { padding: 6px 11px; font-size: 13px; margin-left: 0; } .gbar-cheer { padding: 6px 11px; font-size: 13px; }
   .gbar-nav { order: 3; width: 100%; gap: 18px; overflow-x: auto; padding: 6px 2px 8px; font-size: 14px; scrollbar-width: none; }
   .gbar-nav::-webkit-scrollbar { display: none; }
 }
@@ -214,3 +218,47 @@ ul.recs li.none .v b { color: #c2570c; font-size: 16px; }
   .pod-name { font-size: 12px; } .p1 .pod-name { font-size: 13.5px; } .pod-num { font-size: 15px; } .p1 .pod-num { font-size: 20px; }
   .podium .gbtn { padding: 3px 10px; font-size: 12px; }
 }
+/* ---- 月額メンバーシップの帯・SNS（トップと同じ形） ---- */
+.mband { margin: 44px auto 56px; padding: 0 20px; }
+.mband-in { max-width: 980px; margin: 0 auto; padding: 26px 28px 24px; border-radius: 30px; background: #4a2410; color: #fff3e6; text-align: center; box-shadow: 0 14px 30px -12px rgba(74,36,16,.55); background-image: radial-gradient(rgba(255,255,255,.07) 2px, transparent 2.5px); background-size: 22px 22px; }
+.mband-k { display: inline-block; margin: 0 !important; padding: 2px 16px !important; border-radius: 999px; background: #ffc21f; color: #4a2410; font-size: 14px; font-weight: 900; letter-spacing: .06em; }
+.mband-t { text-wrap: balance; margin: 10px 0 0 !important; padding: 0 !important; font-size: 21px; font-weight: 900; line-height: 1.45; color: #fff; }
+.mband ul { list-style: none; margin: 18px 0 0 !important; padding: 0 !important; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.mband li { margin: 0; background: #fff; color: #4a2410; border-radius: 18px; overflow: hidden; padding-bottom: 10px; }
+.mband li img { display: block; width: 100%; height: auto; }
+.mband li b { display: block; margin-top: 8px; font-size: 15px; font-weight: 900; line-height: 1.35; }
+.mband li b small { display: block; font-size: 13px; color: #c2570c; }
+.mband li span { display: block; margin-top: 3px; padding: 0 10px; font-size: 12px; line-height: 1.5; }
+.mband-b { margin: 20px 0 0 !important; padding: 0 !important; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 22px; }
+.mband-btn { display: inline-block; padding: 11px 30px; border-radius: 999px; background: #ff6b35; color: #fff !important; font-size: 17px; font-weight: 900; text-decoration: none !important; box-shadow: 0 5px 0 #b8421a; transition: transform .15s; }
+.mband-btn:hover { transform: translateY(-2px); } .mband-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b8421a; }
+.mband-more { color: #ffd7a8 !important; font-weight: 800; font-size: 14px; }
+.sns { list-style: none; margin: 14px 0 0 !important; padding: 0 !important; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sns li { margin: 0; }
+.sns a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 16px; border-radius: 999px; background: #16161c; color: #fff !important; font-size: 14px; font-weight: 800; text-decoration: none !important; transition: transform .15s; }
+.sns a:hover { transform: translateY(-2px); }
+.sns svg { width: 16px; height: 16px; fill: #fff; flex: none; }
+.sns-foot a { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1.5px rgba(255,215,168,.5); color: #ffd7a8 !important; }
+.sns-foot svg { fill: #ffd7a8; }
+@media (max-width: 720px) {
+  .mband { margin-bottom: 64px; padding: 0 12px; } .mband-in { padding: 22px 14px 20px; border-radius: 24px; } .mband-t { font-size: 17px; }
+  .mband ul { gap: 6px; } .mband li b { font-size: 12.5px; } .mband li b small { font-size: 11.5px; } .mband li span { padding: 0 5px; font-size: 10.5px; }
+  .mband-btn { padding: 10px 22px; font-size: 15.5px; }
+  .sns a { min-height: 38px; padding: 5px 13px; font-size: 13px; }
+}
+/* ---- ゲーム紹介：月額メンバーの欄 ---- */
+.mplans { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.mplans > li { margin: 0; background: #fff8f0; border: 2.5px solid #ffd2ad; border-radius: 18px; overflow: hidden; padding-bottom: 12px; }
+.mplans > li > img { display: block; width: 100%; height: auto; }
+.mplans b { display: block; margin: 10px 12px 0; font-size: 16px; font-weight: 900; line-height: 1.35; }
+.mplans b small { display: block; font-size: 13.5px; color: #c2570c; }
+.mplans p { margin: 6px 12px 0; font-size: 13px; line-height: 1.6; }
+.mplans ul { list-style: none; margin: 8px 12px 0; padding: 0; }
+.mplans ul li { position: relative; margin: 0 0 4px; padding-left: 1.2em; font-size: 13px; line-height: 1.55; }
+.mplans ul li::before { content: "★"; position: absolute; left: 0; color: #ff8f3a; font-size: .8em; top: .15em; }
+.mnote { font-size: 13.5px; color: #6b4a35; }
+.mbtns { display: flex; flex-wrap: wrap; gap: 10px; }
+.ttl.mem { background: #4a2410; color: #ffc21f; }
+@media (max-width: 760px) { .mplans { grid-template-columns: 1fr; } .mplans > li { display: grid; grid-template-columns: 38% 1fr; align-items: start; padding-bottom: 10px; } .mplans > li > img { grid-row: span 3; height: 100%; object-fit: cover; } }
+@media (max-width: 480px) { .gbar-x span { display: none; } .gbar-x { padding: 8px 10px; } .gbar-logo { margin-right: auto; } .gbar-cheer { margin-left: 0; } }
+@media (max-width: 350px) { .gbar-logo { font-size: 14px; gap: 4px; } .gbar-logo img { width: 26px; height: 26px; } .gbar { gap: 0 8px; padding-left: 10px; padding-right: 10px; } .gbar-cheer { padding: 6px 9px; font-size: 12px; } }
