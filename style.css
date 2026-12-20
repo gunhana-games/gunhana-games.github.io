@@ -1,8 +1,8 @@
 * { box-sizing: border-box; }
 /* トップページ（index.html）と同じ、丸い書体・クリーム・茶・オレンジ */
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=eb18561c) format("woff2"); }
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=eb18561c) format("woff2"); }
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=eb18561c) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=bacb075a) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=bacb075a) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=bacb075a) format("woff2"); }
 html { scroll-padding-top: 84px; }
 body {
   margin: 0; background: #FFF3E6; color: #4a2410;
@@ -172,3 +172,14 @@ ul.recs li { border-radius: 18px; }
   .hcard h3 { font-size: 17px; } .hcard h3 img { width: 44px; height: 44px; }
 }
 .wrap { overflow-wrap: anywhere; }
+/* 仕上げ2：折り返し・ランキングの棒・記録 */
+h1.page, h2, .gh-head h1 { text-wrap: balance; }
+.gh-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px !important; opacity: 1; }
+.gh-meta span { white-space: nowrap; background: rgba(255,255,255,.22); border-radius: 999px; padding: 1px 10px; font-weight: 800; font-size: 12.5px; text-shadow: none; }
+ol.rank li { grid-template-columns: 22px minmax(0, 13em) 1fr 5.2em; }
+ol.rank b { text-align: right; }
+ol.rank .bar i { min-width: 3px; }
+@media (max-width: 560px) { ol.rank li { grid-template-columns: 22px 1fr 5.2em; } }
+ul.recs li.none { border-color: #ecdccd; border-style: dashed; background: #fffaf4; }
+ul.recs li.none img { filter: none; opacity: 1; }
+ul.recs li.none .v b { color: #c2570c; font-size: 16px; }

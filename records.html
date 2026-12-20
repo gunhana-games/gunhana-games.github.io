@@ -16,7 +16,7 @@
 <meta name="twitter:image" content="https://gunhana.com/img/site-ogp.png">
 <meta name="theme-color" content="#FFAE6B">
 <link rel="icon" href="img/kidoku.png">
-<link rel="stylesheet" href="style.css?v=bee9b650">
+<link rel="stylesheet" href="style.css?v=dd1c7bdf">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7964532732455422"
      crossorigin="anonymous"></script>
 </head>
@@ -113,11 +113,11 @@
     li.style.setProperty("--c", gm.color);
     li.innerHTML = '<img src="img/' + gm.id + '.png" alt="" width="44" height="44" loading="lazy"><span class="t"><a href="https://gunhana.com/' + gm.id + '/"></a></span><span class="v"><b></b><small></small></span>';
     li.querySelector("a").textContent = gm.name;
-    li.querySelector("b").textContent = r ? r[0] : (seen ? "遊んだ" : "まだ");
-    li.querySelector("small").textContent = r ? r[1] : (seen ? "" : "遊ぶ →");
+    li.querySelector("b").textContent = r ? r[0] : (seen ? "遊んだ" : "遊ぶ →");
+    li.querySelector("small").textContent = r ? r[1] : (seen ? "" : "記録はまだ");
     ul.appendChild(li);
   });
-  document.getElementById("rec-sum").textContent = got ? "遊んだゲーム " + got + " / " + GAMES.length + " 本" : "まだ記録がありません。気になるゲームから遊んでみてください。";
+  document.getElementById("rec-sum").textContent = "遊んだゲーム " + got + " / " + GAMES.length + " 本";
 })();
 </script>
 
