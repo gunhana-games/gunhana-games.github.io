@@ -18,9 +18,9 @@
 <link rel="icon" href="img/kidoku.png">
 <style>
   /* 丸い書体（M PLUS Rounded 1c / ライセンスは fonts/OFL.txt）。このページで使う文字だけを入れてある */
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=20261221) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=20261221) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=20261221) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=20261222) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=20261222) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=20261222) format("woff2"); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root { --u: 1; --n: clamp(0.5px, min(0.06944vw, 0.11111vh), 1.3px); }
   #hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; color: #fff; line-height: normal; font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -209,6 +209,25 @@
 
   /* 2. 新作：大きな札 */
   .fresh { padding: 8px 20px 84px; }
+  .fun { padding: 0 20px 84px; }
+  .fun-grid { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .fun-card { display: flex; flex-direction: column; gap: 10px; background: #fff; border-radius: 26px; padding: 22px 24px 18px; box-shadow: 0 10px 26px rgba(194,87,12,.14); border: 3px solid #ffd2ad; transition: transform .2s, box-shadow .2s; }
+  .fun-card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 16px 32px rgba(194,87,12,.2); }
+  .fun-rec { background: repeating-linear-gradient(-45deg, #fffaf4 0 14px, #fff3e6 14px 28px); }
+  .fun-k { align-self: flex-start; font-size: 12px; font-weight: 900; letter-spacing: .12em; color: #fff; background: #ff8f3a; border-radius: 999px; padding: 2px 12px; }
+  .fun-rec .fun-k { background: #c2570c; }
+  .fun-t { font-size: 20px; font-weight: 900; color: #4a2410; line-height: 1.4; }
+  .fun-card ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .fun-card li { display: grid; grid-template-columns: 24px 40px 1fr auto; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: #4a2410; }
+  .fun-card li i { font-style: normal; font-weight: 900; font-size: 18px; color: #c2570c; text-align: center; }
+  .fun-card li:first-child i { color: #e0a100; font-size: 22px; }
+  .fun-card li img { width: 40px; height: 40px; border-radius: 11px; }
+  .fun-card li small { font-size: 13px; color: #8a6a55; }
+  .fun-icons { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fun-icons img { width: 34px; height: 34px; border-radius: 9px; filter: grayscale(1); opacity: .35; }
+  .fun-icons img.on { filter: none; opacity: 1; box-shadow: 0 2px 6px rgba(74,36,16,.25); }
+  .fun-more { margin-top: auto; align-self: flex-end; font-weight: 800; font-size: 14px; color: #c2570c; }
+  @media (max-width: 720px) { .fun { padding: 0 14px 64px; } .fun-grid { grid-template-columns: 1fr; gap: 14px; } .fun-t { font-size: 18px; } }
   .soon { max-width: 900px; margin: 44px auto 0; padding: 18px 20px 14px; border: 3px dashed #f0b98a; border-radius: 24px; text-align: center; }
   .soon h3 { margin: 0 0 12px; font-size: 18px; font-weight: 900; color: #8a3d0a; letter-spacing: .1em; }
   .soon ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 22px; }
@@ -394,7 +413,7 @@
 <!-- 下へ進むと上に出る細い帯（サイト名・行き先・Xでフォロー） -->
 <header class="bar" id="bar" aria-label="サイトのメニュー">
   <a class="bar-logo" href="#top"><svg viewBox="-25 -2 180 180" aria-hidden="true"><use href="#dragon-art"/></svg>ぐんはなゲームズ</a>
-  <nav class="bar-nav"><a href="#list">ゲーム一覧</a><a href="#brand">紹介動画</a><a href="#support">応援</a></nav>
+  <nav class="bar-nav"><a href="#list">ゲーム一覧</a><a href="numbers.html">ランキング</a><a href="records.html">わたしの記録</a><a href="#brand">紹介動画</a><a href="#support">応援</a></nav>
   <a class="bar-x" href="https://x.com/gunhana_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>フォロー</a>
 </header>
 <span id="top"></span>
@@ -476,6 +495,25 @@
       <h3>近日公開</h3>
       <ul id="soon-list"></ul>
       <p class="small">公開したら、<a href="https://x.com/gunhana_games" target="_blank" rel="noopener">X</a> と<a href="news.html">更新情報</a>でお知らせします。</p>
+    </div>
+  </section>
+
+  <!-- 2.5 もっと楽しむ：ランキング（stats.json）と、わたしの記録（端末の記録） -->
+  <section class="fun" id="fun" aria-labelledby="fun-h">
+    <h2 class="head" id="fun-h">もっと楽しむ</h2>
+    <div class="fun-grid">
+      <a class="fun-card fun-rank" href="numbers.html">
+        <span class="fun-k">ランキング</span>
+        <b class="fun-t">いちばん遊ばれたゲームは？</b>
+        <ol id="fun-rank"></ol>
+        <span class="fun-more" id="fun-rank-note">ランキングをもっと見る →</span>
+      </a>
+      <a class="fun-card fun-rec" href="records.html">
+        <span class="fun-k">わたしの記録</span>
+        <b class="fun-t" id="fun-rec-t">あなたの自己ベストを、1ページに。</b>
+        <span class="fun-icons" id="fun-icons"></span>
+        <span class="fun-more">記録を見る →</span>
+      </a>
     </div>
   </section>
 
@@ -720,6 +758,7 @@ const GAMES = [
       ["glyph", "字", 1250, 80, 130, 12, true],
     ] },
 ];
+const RANK = {"top": [["make-tpo", 47798], ["shacho", 15639], ["make-free", 11319]]};
 const SOON = [{"id": "magirero", "name": "音にまぎれろ", "color": "#3F7F6A", "tagline": "試験中、おならがしたい。"}, {"id": "kasa-kaite", "name": "傘かいて！", "color": "#4A8FD0", "tagline": "かいた傘で、災害を耐えろ。"}];
 // 上の切り替え画面は、新しい順に最大7本
 const HERO = [...GAMES].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 7);
@@ -1011,6 +1050,20 @@ document.fonts.ready.then(() => {
     st.innerHTML = nDid === GAMES.length ? `<b>全制覇！</b> ${GAMES.length}本ぜんぶ遊びました。ありがとうございます。` : `遊んだゲーム <b>${nDid}</b> / ${GAMES.length}本`;
     st.innerHTML += ` <a href="records.html">わたしの記録 →</a>`;
     if (nDid === GAMES.length) st.classList.add("all");
+  }
+
+  // --- もっと楽しむ：ランキングの上位3本と、遊んだゲームのアイコン（遊んだ物だけ色つき） ---
+  if (typeof RANK !== "undefined") {
+    RANK.top.forEach((r, i) => {
+      const g = GAMES.find(x => x.id === r[0]); if (!g) return;
+      $("#fun-rank").append(mk("li", "", `<i>${i + 1}</i><img src="img/${g.id}.png" alt="" width="40" height="40" loading="lazy"><span>${esc(g.name)}</span><small>${r[1].toLocaleString()}人</small>`));
+    });
+  }
+  {
+    const n = GAMES.filter(did).length;
+    if (n) $("#fun-rec-t").textContent = n === GAMES.length ? `全制覇！ ${n}本ぜんぶ遊びました` : `遊んだゲーム ${n} / ${GAMES.length}本。あなたの自己ベストは？`;
+    GAMES.forEach(g => $("#fun-icons").append(mk("img", did(g) ? "on" : "", null)));
+    [...$("#fun-icons").children].forEach((im, i) => { im.src = `img/${GAMES[i].id}.png`; im.alt = ""; im.width = im.height = 34; im.loading = "lazy"; });
   }
 
   const card = (g, i) => {

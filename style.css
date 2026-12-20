@@ -78,3 +78,9 @@ ul.kit li { display: grid; grid-template-columns: 48px 1fr; gap: 0 10px; align-i
 ul.kit img { grid-row: span 2; width: 48px; height: 48px; border-radius: 12px; }
 ul.kit b { font-size: 14px; }
 ul.kit span { font-size: 13px; }
+/* 上のメニュー（どのページにも） */
+.topnav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 8px; margin: 12px 0 0; }
+.topnav a { font-size: 14px; font-weight: 800; color: #8a3d0a; text-decoration: none; background: #fff; border: 2px solid #ffd2ad; border-radius: 999px; padding: 4px 14px; }
+.topnav a:hover { border-color: #ff8f3a; }
+.topnav a.here { background: #ff8f3a; border-color: #ff8f3a; color: #fff; }
+@media (max-width: 420px) { .topnav a { font-size: 13px; padding: 4px 10px; } }
