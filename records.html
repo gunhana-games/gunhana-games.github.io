@@ -16,7 +16,7 @@
 <meta name="twitter:image" content="https://gunhana.com/img/site-ogp.png">
 <meta name="theme-color" content="#FFAE6B">
 <link rel="icon" href="img/kidoku.png">
-<link rel="stylesheet" href="style.css?v=b93b5fe9">
+<link rel="stylesheet" href="style.css?v=1abdb7f5">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7964532732455422"
      crossorigin="anonymous"></script>
 </head>
@@ -104,7 +104,21 @@ var GH_REC = (function () {
       return [Math.max(n("jiisha_best_long"), n("jiisha_best_rush")) + "人", t.join("・")];
     }
   };
-  return function (id) { try { return R[id] ? R[id]() : null; } catch (e) { return null; } };
+  // 記録を数字で（きょうの挑戦の「次の目標」を決めるのに使う）。記録がなければ null
+  var N = {
+    "shower": function () { var b = J("shower-best7"); return b ? b.score : null; },
+    "daruma": function () { return g("daruma-best") === null ? null : n("daruma-best"); },
+    "yukidama": function () { return g("yukidama-best") === null ? null : n("yukidama-best"); },
+    "shacho": function () { return n("shacho-best-m") || null; },
+    "noujiru": function () { return g("noujiru_best") === null ? null : n("noujiru_best"); },
+    "ji-isha": function () { return g("jiisha_best_long") === null && g("jiisha_best_rush") === null ? null : Math.max(n("jiisha_best_long"), n("jiisha_best_rush")); },
+    "inemuri": function () { return n("inemuri-best") || null; },
+    "zettai-watashi": function () { var s = J("zettai-watashi-save"), m = null; if (s && s.best) for (var v in s.best) if (s.best[v] && (m === null || s.best[v].look > m)) m = s.best[v].look; return m; },
+    "make-tpo": function () { var s = J("make-tpo-save"); if (!s || !s.best) return null; var k = 0; for (var x in s.best) if (s.best[x] === "best") k++; return k; }
+  };
+  var api = function (id) { try { return R[id] ? R[id]() : null; } catch (e) { return null; } };
+  api.num = function (id) { try { return N[id] ? N[id]() : null; } catch (e) { return null; } };
+  return api;
 })();
 (function () {
   var J = function (k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
