@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>わたしの記録｜ぐんはなゲームズ</title>
+<meta name="description" content="ぐんはなゲームズで遊んだ自分の記録を、1ページにまとめて見られます。記録はお使いの端末の中だけにあり、ほかの人には見えません。">
+<link rel="canonical" href="https://gunhana.com/records.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ぐんはなゲームズ">
+<meta property="og:title" content="わたしの記録｜ぐんはなゲームズ">
+<meta property="og:description" content="ぐんはなゲームズで遊んだ自分の記録を、1ページにまとめて見られます。記録はお使いの端末の中だけにあり、ほかの人には見えません。">
+<meta property="og:url" content="https://gunhana.com/records.html">
+<meta property="og:image" content="https://gunhana.com/img/site-ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gunhana.com/img/site-ogp.png">
+<meta name="theme-color" content="#FFAE6B">
+<link rel="icon" href="img/kidoku.png">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7964532732455422"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><p class="site"><a href="index.html">ぐんはなゲームズ</a></p></header>
+  <p class="crumb"><a href="index.html">トップ</a> › わたしの記録</p>
+  <h1 class="page">わたしの記録</h1>
+  <p>このブラウザで遊んだ、あなたの記録です。記録はお使いの端末の中だけにあって、ほかの人には見えません（サーバーには送っていません）。別の端末やブラウザで遊んだ分は出ません。</p>
+  <p class="rec-sum" id="rec-sum">記録を読んでいます…</p>
+  <ul class="recs" id="recs"></ul>
+  <noscript><p>記録を見るには、JavaScript をオンにしてください。</p></noscript>
+  <p class="note">記録は、各ゲームが端末に残しているものをそのまま読んでいます。ブラウザの履歴やサイトのデータを消すと、記録も消えます。</p>
+<script>
+(function () {
+  var g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var J = function (k) { try { return JSON.parse(g(k) || "null"); } catch (e) { return null; } };
+  var n = function (k) { var v = parseFloat(g(k)); return isFinite(v) ? v : 0; };
+  // 脳汁の量の書き方（noujiru と同じ）
+  var UNITS = [[1e68, "無量大数"], [1e64, "不可思議"], [1e60, "那由他"], [1e56, "阿僧祇"], [1e52, "恒河沙"], [1e48, "極"], [1e44, "載"], [1e40, "正"], [1e36, "澗"], [1e32, "溝"], [1e28, "穣"], [1e24, "秭"], [1e20, "垓"], [1e16, "京"], [1e12, "兆"], [1e8, "億"], [1e4, "万"]];
+  function big(v) {
+    if (v < 10000) return String(Math.floor(v));
+    for (var i = 0; i < UNITS.length; i++) {
+      if (v >= UNITS[i][0]) {
+        var top = Math.min(9999, Math.floor(v / UNITS[i][0])), out = top + UNITS[i][1];
+        if (top < 1000 && i + 1 < UNITS.length) { var r = Math.floor((v % UNITS[i][0]) / UNITS[i + 1][0]); if (r > 0) out += r + UNITS[i + 1][1]; }
+        return out;
+      }
+    }
+    return String(v);
+  }
+  function span(m) { var y = Math.floor(m / 12), r = m % 12; return (y ? y + "年" : "") + (r || !y ? r + "か月" : ""); }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  var VENUE = { live: "ライブハウス", hall: "ホール", arena: "アリーナ", dome: "ドーム", field: "野外" };
+
+  // ゲームごとに [大きく出す記録, 小さく添える文]。遊んでいなければ null
+  var R = {
+    "kidoku": function () {
+      var d = J("kidoku-daily"); if (!d || !d.results || !d.results.length) return null;
+      var t = 0; d.results.forEach(function (r) { t += r.score || 0; });
+      var dev = Math.round(35 + t / (d.results.length * 100) * 40), m = d.date.split("-");
+      return d.date === today() ? ["偏差値 " + dev, "今日の5問"] : ["偏差値 " + dev, (+m[1]) + "/" + (+m[2]) + " の5問（今日はまだ）"];
+    },
+    "inemuri": function () {
+      var b = n("inemuri-best"); if (!b && !n("inemuri-plays")) return null;
+      return [b + "時間目", "まで進んだ・第" + n("inemuri-plays") + "学期・行動の記録 " + (J("inemuri-badges") || []).length + "個"];
+    },
+    "shower": function () {
+      var b = J("shower-best7"); if (!b) return null;
+      return [b.score + "点", b.temp.toFixed(1) + "℃・" + b.time.toFixed(2) + "秒"];
+    },
+    "daruma": function () { var b = n("daruma-best"); return g("daruma-best") === null ? null : [b + "人", "にタッチした"]; },
+    "yukidama": function () {
+      if (g("yukidama-best") === null) return null;
+      return [(n("yukidama-best") / 100).toFixed(2) + "m", "の雪玉・図かん " + Object.keys(J("yukidama-zukan") || {}).length + "個"];
+    },
+    "shacho": function () {
+      var m = n("shacho-best-m"); if (m) return [span(m), "会社が続いた"];
+      return g("shacho-played") ? ["遊んだ", ""] : null;
+    },
+    "mayoi": function () { return g("mayoi-played") ? ["診断ずみ", ""] : null; },
+    "noujiru": function () { return g("noujiru_best") === null ? null : [big(n("noujiru_best")) + "L", "の脳汁が出た"]; },
+    "make-tpo": function () {
+      var s = J("make-tpo-save"); if (!s || !s.best) return null;
+      var k = 0; for (var x in s.best) if (s.best[x] === "best") k++;
+      return s.comp ? ["全部 ◎", "9場面ぜんぶ、ぴったり"] : ["◎ " + k + " / 9", "場面でぴったり"];
+    },
+    "make-free": function () {
+      var s = J("make-free-slots"); if (s && s.length) return [s.length + "個", "のメイクを保存"];
+      return g("make-free-save") ? ["メイク中", ""] : null;
+    },
+    "zettai-watashi": function () {
+      var s = J("zettai-watashi-save"); if (!s || !s.best) return null;
+      var bestV = null, bestL = -1;
+      for (var v in s.best) if (s.best[v] && s.best[v].look > bestL) { bestL = s.best[v].look; bestV = v; }
+      if (!bestV) return s.plays ? ["遊んだ", ""] : null;
+      var b = s.best[bestV];
+      return [b.look.toFixed(2) + "秒", "目が合った（" + (VENUE[bestV] || bestV) + "・" + (b.row === 1 ? "最前列" : b.row + "列目") + "）"];
+    },
+    "ji-isha": function () {
+      var a = g("jiisha_best_long"), b = g("jiisha_best_rush"); if (a === null && b === null) return null;
+      var t = []; if (a !== null) t.push("名医への道 " + n("jiisha_best_long") + "人"); if (b !== null) t.push("大いそがし " + n("jiisha_best_rush") + "人");
+      return [Math.max(n("jiisha_best_long"), n("jiisha_best_rush")) + "人", t.join("・")];
+    }
+  };
+  var GAMES = [{"id": "kidoku", "name": "既読から何分？", "color": "#FFAE6B"}, {"id": "inemuri", "name": "うとうと学園", "color": "#FF8F3A"}, {"id": "shower", "name": "40.0℃にして浴びろ", "color": "#F2683C"}, {"id": "daruma", "name": "だるまさんがころんだ 5時まで", "color": "#D9482F"}, {"id": "yukidama", "name": "雪玉ごろごろ", "color": "#F59A1F"}, {"id": "shacho", "name": "社長、ご決断を。", "color": "#C9651F"}, {"id": "mayoi", "name": "本性診断", "color": "#F0764E"}, {"id": "noujiru", "name": "脳汁ドバドバ", "color": "#E8761C"}, {"id": "make-tpo", "name": "そのメイクで行くの？", "color": "#F28C78"}, {"id": "zettai-watashi", "name": "今の、絶対わたし。", "color": "#E5533D"}, {"id": "make-free", "name": "理想メイクシミュレーター", "color": "#E5809F"}, {"id": "ji-isha", "name": "字医者", "color": "#B8702E"}];
+  var played = J("gunhana-played") || {}, ul = document.getElementById("recs"), got = 0;
+  GAMES.forEach(function (gm) {
+    var r = null; try { r = R[gm.id] ? R[gm.id]() : null; } catch (e) { r = null; }
+    var seen = r || played[gm.id];
+    if (seen) got++;
+    var li = document.createElement("li");
+    li.className = seen ? "" : "none";
+    li.style.setProperty("--c", gm.color);
+    li.innerHTML = '<img src="img/' + gm.id + '.png" alt="" width="44" height="44" loading="lazy"><span class="t"><a href="https://gunhana.com/' + gm.id + '/"></a></span><span class="v"><b></b><small></small></span>';
+    li.querySelector("a").textContent = gm.name;
+    li.querySelector("b").textContent = r ? r[0] : (seen ? "遊んだ" : "まだ");
+    li.querySelector("small").textContent = r ? r[1] : (seen ? "" : "遊ぶ →");
+    ul.appendChild(li);
+  });
+  document.getElementById("rec-sum").textContent = got ? "遊んだゲーム " + got + " / " + GAMES.length + " 本" : "まだ記録がありません。気になるゲームから遊んでみてください。";
+})();
+</script>
+
+  <nav class="foot">
+    <a href="index.html">トップ</a>
+    <a href="games/index.html">ゲーム紹介</a>
+    <a href="howto.html">ゲームの遊び方</a>
+    <a href="news.html">更新情報</a>
+    <a href="numbers.html">数字で見る</a>
+    <a href="records.html">わたしの記録</a>
+    <a href="stream.html">配信・実況する方へ</a>
+    <a href="about.html">運営について</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="contact.html">お問い合わせ</a>
+    <a href="credits.html">使用素材</a>
+  </nav>
+</div>
+<!-- アクセス解析ここから -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-50PH44ZQKQ"></script>
+<script>
+// アクセス解析（Google アナリティクス）。数えるもの：
+//   select_game … ゲームへのリンクを押した（game: どのゲーム、place: どのボタン）
+//   author_x … 作者のX   support … OFUSEで応援する
+(function () {
+  if (location.protocol === 'file:') return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-50PH44ZQKQ');
+  addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var m = a.href.match(/^https:\/\/gunhana\.com\/([a-z0-9-]+)\/?$/);
+    var place = a.id || (a.className || '').split(' ').pop() || 'link';
+    if (m) gtag('event', 'select_game', { game: m[1], place: place });
+    else if (/x\.com\/gunhana_games/.test(a.href)) gtag('event', 'author_x', { place: place });
+    else if (/ofuse\.me/.test(a.href)) gtag('event', 'support', { place: place });
+  }, true);
+})();
+</script>
+<!-- アクセス解析ここまで -->
+</body>
+</html>

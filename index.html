@@ -18,9 +18,9 @@
 <link rel="icon" href="img/kidoku.png">
 <style>
   /* 丸い書体（M PLUS Rounded 1c / ライセンスは fonts/OFL.txt）。このページで使う文字だけを入れてある */
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=20261220) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=20261220) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=20261220) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=20261221) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=20261221) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=20261221) format("woff2"); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root { --u: 1; --n: clamp(0.5px, min(0.06944vw, 0.11111vh), 1.3px); }
   #hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; color: #fff; line-height: normal; font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -209,6 +209,15 @@
 
   /* 2. 新作：大きな札 */
   .fresh { padding: 8px 20px 84px; }
+  .soon { max-width: 900px; margin: 44px auto 0; padding: 18px 20px 14px; border: 3px dashed #f0b98a; border-radius: 24px; text-align: center; }
+  .soon h3 { margin: 0 0 12px; font-size: 18px; font-weight: 900; color: #8a3d0a; letter-spacing: .1em; }
+  .soon ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 22px; }
+  .soon li { display: flex; align-items: center; gap: 10px; text-align: left; }
+  .soon li img { width: 56px; height: 56px; border-radius: 26%; box-shadow: 0 0 0 3px var(--c); filter: saturate(.85); }
+  .soon li b { display: block; font-size: 15px; color: #4a2410; }
+  .soon li small { display: block; font-size: 12.5px; font-weight: 700; color: #8a6a55; }
+  .soon .small { margin: 12px 0 0; font-size: 12.5px; color: #8a6a55; }
+  .soon .small a { color: #c2570c; }
   #fresh { display: grid; gap: 28px; max-width: 1120px; margin: 0 auto; }
   .spot { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 44px; padding: 40px 48px; border-radius: 36px; color: #fff; text-shadow: 0 1px 6px rgba(90,45,10,.3);
           box-shadow: 0 30px 50px -30px rgba(120,45,10,.6); }
@@ -463,6 +472,11 @@
   <section class="fresh" aria-labelledby="fresh-h">
     <h2 class="head" id="fresh-h"><span class="kicker">NEW</span>新作</h2>
     <div id="fresh"></div>
+    <div class="soon" id="soon" hidden>
+      <h3>近日公開</h3>
+      <ul id="soon-list"></ul>
+      <p class="small">公開したら、<a href="https://x.com/gunhana_games" target="_blank" rel="noopener">X</a> と<a href="news.html">更新情報</a>でお知らせします。</p>
+    </div>
   </section>
 
   <!-- 3. ぜんぶのゲーム（カード。札で絞りこめる） -->
@@ -486,6 +500,7 @@
       <a class="text-link" href="howto.html">ゲームの遊び方を読む →</a>
       <a class="text-link" href="games/index.html">ゲーム紹介を読む →</a>
       <a class="text-link" href="news.html">更新情報を見る →</a>
+      <a class="text-link" href="numbers.html">数字で見るぐんはなゲームズ →</a>
     </div>
     <div class="cheer" id="support">
       <h2>応援する</h2>
@@ -513,6 +528,9 @@
       <a href="games/index.html">ゲーム紹介</a>
       <a href="howto.html">ゲームの遊び方</a>
       <a href="news.html">更新情報</a>
+      <a href="numbers.html">数字で見る</a>
+      <a href="records.html">わたしの記録</a>
+      <a href="stream.html">配信・実況する方へ</a>
       <a href="about.html">運営について</a>
       <a href="privacy.html">プライバシーポリシー</a>
       <a href="membership.html">月額メンバーシップの決まり</a>
@@ -702,6 +720,7 @@ const GAMES = [
       ["glyph", "字", 1250, 80, 130, 12, true],
     ] },
 ];
+const SOON = [{"id": "magirero", "name": "音にまぎれろ", "color": "#3F7F6A", "tagline": "試験中、おならがしたい。"}, {"id": "hori-dice", "name": "掘りダイス", "color": "#8A5A33", "tagline": "寝落ちしたら、埋まる。"}, {"id": "kasa-kaite", "name": "傘かいて！", "color": "#4A8FD0", "tagline": "かいた傘で、災害を耐えろ。"}];
 // 上の切り替え画面は、新しい順に最大7本
 const HERO = [...GAMES].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 7);
 const SHADOWS = [[345,650,170,24], [720,680,340,32], [1318,638,160,22], [1045,760,150,22]];
@@ -949,6 +968,16 @@ document.fonts.ready.then(() => {
     $("#fresh").append(s);
   });
 
+  // --- 近日公開（build_mock.py の SOON。名前と一言だけ） ---
+  if (typeof SOON !== "undefined" && SOON.length) {
+    $("#soon").hidden = false;
+    SOON.forEach(g => {
+      const li = mk("li", "", `<img src="img/${g.id}.png" alt="" width="56" height="56" loading="lazy"><span><b>${esc(g.name)}</b><small>${esc(g.tagline)}</small></span>`);
+      li.style.setProperty("--c", g.color);
+      $("#soon-list").append(li);
+    });
+  }
+
   // --- 3. 一覧：札で絞りこみ ＋ カード ---
   const LIMIT = 9;                       // 最初に見せる数。これより多いと「もっと見る」
   let filter = "すべて", expanded = false;
@@ -971,12 +1000,16 @@ document.fonts.ready.then(() => {
   // --- 遊んだ印：ゲーム側の共通ファイル（gunhana-support.js）が、開いたゲームを "gunhana-played" に残している ---
   let played = {};
   try { played = JSON.parse(localStorage.getItem("gunhana-played") || "{}") || {}; } catch (e) {}
+  // 印ができる前に遊んだ分も、各ゲームが残している記録があれば「遊んだ」にする（わたしの記録のページと同じ数になるように）
+  const REC = { kidoku: ["kidoku-daily"], inemuri: ["inemuri-plays", "inemuri-best"], shower: ["shower-best7"], daruma: ["daruma-best"], yukidama: ["yukidama-best"], shacho: ["shacho-played", "shacho-best-m"], mayoi: ["mayoi-played"], noujiru: ["noujiru_best"], "make-tpo": ["make-tpo-save"], "make-free": ["make-free-save", "make-free-slots"], "zettai-watashi": ["zettai-watashi-save"], "ji-isha": ["jiisha_best_long", "jiisha_best_rush"] };
+  try { for (const id in REC) if (!played[id] && REC[id].some(k => localStorage.getItem(k) !== null)) played[id] = 1; } catch (e) {}
   const did = g => !!played[g.id];
   const nDid = GAMES.filter(did).length;
   if (nDid) {
     const st = $("#stamps");
     st.hidden = false;
     st.innerHTML = nDid === GAMES.length ? `<b>全制覇！</b> ${GAMES.length}本ぜんぶ遊びました。ありがとうございます。` : `遊んだゲーム <b>${nDid}</b> / ${GAMES.length}本`;
+    st.innerHTML += ` <a href="records.html">わたしの記録 →</a>`;
     if (nDid === GAMES.length) st.classList.add("all");
   }
 
