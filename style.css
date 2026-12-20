@@ -1,8 +1,8 @@
 * { box-sizing: border-box; }
 /* トップページ（index.html）と同じ、丸い書体・クリーム・茶・オレンジ */
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=bacb075a) format("woff2"); }
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=bacb075a) format("woff2"); }
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=bacb075a) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=56f9b2b2) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=56f9b2b2) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=56f9b2b2) format("woff2"); }
 html { scroll-padding-top: 84px; }
 body {
   margin: 0; background: #FFF3E6; color: #4a2410;
@@ -183,3 +183,34 @@ ol.rank .bar i { min-width: 3px; }
 ul.recs li.none { border-color: #ecdccd; border-style: dashed; background: #fffaf4; }
 ul.recs li.none img { filter: none; opacity: 1; }
 ul.recs li.none .v b { color: #c2570c; font-size: 16px; }
+/* ---- 称号（人気 No.1 など）と表彰台：トップと同じ形 ---- */
+.ttl { display: inline-flex; align-items: center; gap: 4px; padding: 1px 11px; margin: 0 6px 4px 0; border-radius: 999px; font-size: 12.5px; font-weight: 900; text-shadow: none; white-space: nowrap; box-shadow: 0 2px 6px rgba(74,36,16,.18); }
+.ttl svg { width: 13px; height: 11px; fill: currentColor; }
+.ttl.r1 { background: linear-gradient(135deg, #ffe27a, #ffc21f); color: #5a3a00; }
+.ttl.r2 { background: linear-gradient(135deg, #f4f6f8, #cfd6dd); color: #39424c; }
+.ttl.r3 { background: linear-gradient(135deg, #f6c79d, #dd9357); color: #4a2410; }
+.ttl.long { background: #4a2410; color: #ffe2c6; }
+.ttl.quick { background: #fff; color: #c2570c; box-shadow: inset 0 0 0 2px #ffd2ad; }
+.gh-ttl { margin: 0 0 2px !important; }
+.card .ttl { margin-bottom: 6px; }
+.podium { list-style: none; margin: 34px auto 26px; padding: 34px 0 0; max-width: 640px; display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: end; gap: 8px; border-bottom: 6px solid #4a2410; border-radius: 3px; text-align: center; }
+.podium li { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; margin: 0; }
+.pod-face { position: relative; display: block; }
+.pod-face img { display: block; width: 72px; height: 72px; border-radius: 24%; box-shadow: 0 0 0 4px #fff, 0 8px 18px rgba(74,36,16,.25); }
+.p1 .pod-face img { width: 96px; height: 96px; }
+.pod-face svg { position: absolute; left: 50%; top: -28px; width: 40px; height: 33px; transform: translateX(-50%) rotate(-6deg); fill: #ffc21f; stroke: #b97a00; stroke-width: 1.2; stroke-linejoin: round; }
+.pod-name { font-size: 14px; font-weight: 900; line-height: 1.35; margin-top: 6px; }
+.p1 .pod-name { font-size: 16px; }
+.pod-num { font-size: 19px; font-weight: 900; color: #c2570c; line-height: 1.2; }
+.p1 .pod-num { font-size: 26px; }
+.pod-num small { font-size: .55em; margin-left: 2px; }
+.podium .gbtn { min-height: 34px; padding: 3px 16px; font-size: 13px; box-shadow: 0 3px 0 #c2570c; }
+.pod-step { display: grid; place-items: center; width: 100%; margin-top: 8px; border-radius: 16px 16px 0 0; background: linear-gradient(var(--c), color-mix(in srgb, var(--c) 78%, #4a2410)); box-shadow: inset 0 6px 0 rgba(255,255,255,.28); }
+.p1 .pod-step { height: 104px; } .p2 .pod-step { height: 74px; } .p3 .pod-step { height: 52px; }
+.pod-step i { font-style: normal; font-size: 36px; font-weight: 900; color: #fff; text-shadow: 0 3px 0 rgba(74,36,16,.25); }
+.p1 .pod-step i { font-size: 52px; }
+@media (max-width: 760px) {
+  .pod-face img { width: 54px; height: 54px; } .p1 .pod-face img { width: 74px; height: 74px; }
+  .pod-name { font-size: 12px; } .p1 .pod-name { font-size: 13.5px; } .pod-num { font-size: 15px; } .p1 .pod-num { font-size: 20px; }
+  .podium .gbtn { padding: 3px 10px; font-size: 12px; }
+}

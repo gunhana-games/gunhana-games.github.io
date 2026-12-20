@@ -16,7 +16,7 @@
 <meta name="twitter:image" content="https://gunhana.com/img/site-ogp.png">
 <meta name="theme-color" content="#FFAE6B">
 <link rel="icon" href="img/kidoku.png">
-<link rel="stylesheet" href="style.css?v=dd1c7bdf">
+<link rel="stylesheet" href="style.css?v=b93b5fe9">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7964532732455422"
      crossorigin="anonymous"></script>
 </head>
@@ -31,7 +31,9 @@
   <noscript><p>記録を見るには、JavaScript をオンにしてください。</p></noscript>
   <p class="note">記録は、各ゲームが端末に残しているものをそのまま読んでいます。ブラウザの履歴やサイトのデータを消すと、記録も消えます。</p>
 <script>
-(function () {
+// 各ゲームが端末（localStorage）に残した記録を読む。トップ（build_mock.py）と、わたしの記録（build_pages.py）の両方に入れる。
+// GH_REC(id) → [大きく出す記録, 小さく添える文]。記録がなければ null。ゲームを足したら、ここの R に1つ足す。
+var GH_REC = (function () {
   var g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
   var J = function (k) { try { return JSON.parse(g(k) || "null"); } catch (e) { return null; } };
   var n = function (k) { var v = parseFloat(g(k)); return isFinite(v) ? v : 0; };
@@ -102,10 +104,14 @@
       return [Math.max(n("jiisha_best_long"), n("jiisha_best_rush")) + "人", t.join("・")];
     }
   };
+  return function (id) { try { return R[id] ? R[id]() : null; } catch (e) { return null; } };
+})();
+(function () {
+  var J = function (k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
   var GAMES = [{"id": "kidoku", "name": "既読から何分？", "color": "#FFAE6B"}, {"id": "inemuri", "name": "うとうと学園", "color": "#FF8F3A"}, {"id": "shower", "name": "40.0℃にして浴びろ", "color": "#F2683C"}, {"id": "daruma", "name": "だるまさんがころんだ 5時まで", "color": "#D9482F"}, {"id": "yukidama", "name": "雪玉ごろごろ", "color": "#F59A1F"}, {"id": "shacho", "name": "社長、ご決断を。", "color": "#C9651F"}, {"id": "mayoi", "name": "本性診断", "color": "#F0764E"}, {"id": "noujiru", "name": "脳汁ドバドバ", "color": "#E8761C"}, {"id": "make-tpo", "name": "そのメイクで行くの？", "color": "#F28C78"}, {"id": "zettai-watashi", "name": "今の、絶対わたし。", "color": "#E5533D"}, {"id": "make-free", "name": "理想メイクシミュレーター", "color": "#E5809F"}, {"id": "ji-isha", "name": "字医者", "color": "#B8702E"}];
   var played = J("gunhana-played") || {}, ul = document.getElementById("recs"), got = 0;
   GAMES.forEach(function (gm) {
-    var r = null; try { r = R[gm.id] ? R[gm.id]() : null; } catch (e) { r = null; }
+    var r = GH_REC(gm.id);
     var seen = r || played[gm.id];
     if (seen) got++;
     var li = document.createElement("li");

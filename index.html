@@ -18,9 +18,9 @@
 <link rel="icon" href="img/kidoku.png">
 <style>
   /* 丸い書体（M PLUS Rounded 1c / ライセンスは fonts/OFL.txt）。このページで使う文字だけを入れてある */
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=bacb075a) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=bacb075a) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=bacb075a) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=56f9b2b2) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=56f9b2b2) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=56f9b2b2) format("woff2"); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root { --u: 1; --n: clamp(0.5px, min(0.06944vw, 0.11111vh), 1.3px); }
   #hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; color: #fff; line-height: normal; font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -215,25 +215,85 @@
 
   /* 2. 新作：大きな札 */
   .fresh { padding: 8px 20px 84px; }
+  /* ---- 並べかえ・ランキングの切りかえ ---- */
+  .sorts { display: flex; justify-content: center; gap: 0; width: fit-content; margin: 0 auto 22px; padding: 4px; border-radius: 999px; background: #ffe2c6; }
+  .sort { min-height: 36px; padding: 4px 16px; border: 0; border-radius: 999px; background: transparent; color: #8a3d0a; font: 800 13.5px "M PLUS Rounded 1c", sans-serif; cursor: pointer; transition: background .2s, color .2s; }
+  .sort[aria-pressed="true"] { background: #fff; color: #4a2410; box-shadow: 0 2px 6px rgba(138,61,10,.18); }
+  /* ---- 称号の印（王冠つきの人気 No.1 など） ---- */
+  .badge.ttl { display: inline-flex; align-items: center; gap: 4px; color: #4a2410; }
+  .badge.ttl svg { width: 13px; height: 11px; fill: currentColor; }
+  .badge.r1 { background: linear-gradient(135deg, #ffe27a, #ffc21f); color: #5a3a00; }
+  .badge.r2 { background: linear-gradient(135deg, #f4f6f8, #cfd6dd); color: #39424c; }
+  .badge.r3 { background: linear-gradient(135deg, #f6c79d, #dd9357); color: #4a2410; }
+  .badge.long { background: #4a2410; color: #ffe2c6; }
+  .badge.quick { background: #fff; color: #c2570c; }
+  /* ---- ランキング：表彰台 ---- */
+  .rank { padding: 0 20px 84px; text-align: center; }
+  .podium { list-style: none; margin: 0 auto; padding: 34px 0 0; max-width: 760px; display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: end; gap: 10px; }
+  .podium li { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; animation: podUp .6s cubic-bezier(.2,.9,.3,1.2) both; }
+  .podium .p1 { animation-delay: .12s; } .podium .p3 { animation-delay: .06s; }
+  @keyframes podUp { from { opacity: 0; transform: translateY(26px); } }
+  .pod-face { position: relative; border: 0; background: none; padding: 0; cursor: pointer; }
+  .pod-face img { display: block; width: 84px; height: 84px; border-radius: 24%; box-shadow: 0 0 0 4px #fff, 0 8px 18px rgba(74,36,16,.25); transition: transform .2s; }
+  .pod-face:hover img { transform: translateY(-4px) rotate(-3deg); }
+  .p1 .pod-face img { width: 112px; height: 112px; }
+  .pod-face svg { position: absolute; left: 50%; top: -30px; width: 44px; height: 36px; transform: translateX(-50%) rotate(-6deg); fill: #ffc21f; stroke: #b97a00; stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 2px 0 rgba(74,36,16,.2)); animation: crown 2.4s ease-in-out infinite; }
+  @keyframes crown { 50% { transform: translateX(-50%) rotate(5deg) translateY(-3px); } }
+  .pod-name { font-size: 15px; font-weight: 900; line-height: 1.35; margin-top: 6px; }
+  .p1 .pod-name { font-size: 18px; }
+  .pod-num { font-size: 22px; font-weight: 900; color: #c2570c; line-height: 1.2; }
+  .p1 .pod-num { font-size: 30px; }
+  .pod-num small { font-size: .55em; margin-left: 2px; }
+  .podium .go { padding: 5px 18px; border-radius: 999px; background: #ff8f3a; color: #fff !important; font-size: 14px; font-weight: 900; box-shadow: 0 3px 0 #c2570c; }
+  .podium .go:active { transform: translateY(2px); box-shadow: 0 1px 0 #c2570c; }
+  .pod-step { display: grid; place-items: center; width: 100%; margin-top: 8px; border-radius: 18px 18px 0 0; background: linear-gradient(var(--c), color-mix(in srgb, var(--c) 78%, #4a2410)); box-shadow: inset 0 6px 0 rgba(255,255,255,.28); }
+  .p1 .pod-step { height: 128px; } .p2 .pod-step { height: 92px; } .p3 .pod-step { height: 66px; }
+  .pod-step i { font-style: normal; font-size: 44px; font-weight: 900; color: #fff; text-shadow: 0 3px 0 rgba(74,36,16,.25); }
+  .p1 .pod-step i { font-size: 64px; }
+  .rank-term { max-width: 760px; margin: 0 auto !important; padding: 12px 10px 0 !important; border-top: 6px solid #4a2410; border-radius: 3px; font-size: 13px; color: #8a6a55; }
+  .rank-more { margin-top: 18px; }
+  /* ---- きょうの1本 ＋ わたしの記録 ---- */
   .fun { padding: 0 20px 84px; }
   .fun-grid { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .fun-card { display: flex; flex-direction: column; gap: 10px; background: #fff; border-radius: 26px; padding: 22px 24px 18px; box-shadow: 0 10px 26px rgba(194,87,12,.14); border: 3px solid #ffd2ad; transition: transform .2s, box-shadow .2s; }
-  .fun-card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 16px 32px rgba(194,87,12,.2); }
+  .fun-card { display: flex; flex-direction: column; gap: 10px; background: #fff; border-radius: 30px; padding: 22px 24px 20px; box-shadow: 0 10px 26px rgba(194,87,12,.14); border: 3px solid #ffd2ad; transition: transform .2s, box-shadow .2s; }
+  .fun-rec:hover { transform: translateY(-4px) rotate(.4deg); box-shadow: 0 16px 32px rgba(194,87,12,.2); }
   .fun-rec { background: repeating-linear-gradient(-45deg, #fffaf4 0 14px, #fff3e6 14px 28px); }
-  .fun-k { align-self: flex-start; font-size: 12px; font-weight: 900; letter-spacing: .12em; color: #fff; background: #ff8f3a; border-radius: 999px; padding: 2px 12px; }
-  .fun-rec .fun-k { background: #c2570c; }
+  .fun-k { align-self: flex-start; font-size: 12.5px; font-weight: 900; letter-spacing: .1em; color: #fff; background: #c2570c; border-radius: 999px; padding: 2px 14px; }
   .fun-t { font-size: 20px; font-weight: 900; color: #4a2410; line-height: 1.4; }
-  .fun-card ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .fun-card li { display: grid; grid-template-columns: 24px 40px 1fr auto; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: #4a2410; }
-  .fun-card li i { font-style: normal; font-weight: 900; font-size: 18px; color: #c2570c; text-align: center; }
-  .fun-card li:first-child i { color: #e0a100; font-size: 22px; }
-  .fun-card li img { width: 40px; height: 40px; border-radius: 11px; }
-  .fun-card li small { font-size: 13px; color: #8a6a55; }
-  .fun-icons { display: flex; flex-wrap: wrap; gap: 6px; }
-  .fun-icons img { width: 34px; height: 34px; border-radius: 9px; filter: grayscale(1); opacity: .35; }
-  .fun-icons img.on { filter: none; opacity: 1; box-shadow: 0 2px 6px rgba(74,36,16,.25); }
+  .today { border: 0; background-color: var(--c); box-shadow: 0 14px 30px -10px color-mix(in srgb, var(--c) 70%, #4a2410); color: #fff; text-shadow: 0 1px 5px rgba(90,45,10,.3); }
+  .today .fun-k { background: #fff; color: #4a2410; text-shadow: none; }
+  .today-thumb { display: block; padding: 0; border: 4px solid rgba(255,255,255,.9); border-radius: 18px; overflow: hidden; background: #fff; cursor: pointer; }
+  .today-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .today-name { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 900; line-height: 1.35; }
+  .today-name img { width: 44px; height: 44px; border-radius: 24%; flex: none; box-shadow: 0 4px 10px rgba(90,45,10,.25); }
+  .today-tl { font-weight: 800; font-size: 15px; }
+  .today .btn-play { align-self: flex-start; margin-top: 4px; }
+  .meter { display: block; height: 14px; border-radius: 999px; background: #ffe2c6; overflow: hidden; }
+  .meter i { display: block; height: 100%; min-width: 0; border-radius: 999px; background: linear-gradient(90deg, #ffb057, #ff6b35); transition: width .8s cubic-bezier(.2,.8,.3,1); }
+  .stampbook { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 6px 0 10px; }
+  .stampbook span { position: relative; aspect-ratio: 1; display: grid; place-items: center; border: 2.5px dashed #f0b98a; border-radius: 50%; background: #fff; }
+  .stampbook img { width: 68%; height: 68%; border-radius: 24%; filter: grayscale(1); opacity: .28; }
+  .stampbook .on { border: 3px solid #d4302c; }
+  .stampbook .on img { filter: none; opacity: 1; }
+  .stampbook .on::after { content: "済"; position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #d4302c; color: #fff; font-size: 11px; font-weight: 900; transform: rotate(-10deg); }
   .fun-more { margin-top: auto; align-self: flex-end; font-weight: 800; font-size: 14px; color: #c2570c; }
-  @media (max-width: 720px) { .fun { padding: 0 14px 64px; } .fun-grid { grid-template-columns: 1fr; gap: 14px; } .fun-t { font-size: 18px; } }
+  /* カード：自分の記録 */
+  .mybest { display: flex; align-items: baseline; gap: 8px; margin: 8px 4px 0 !important; padding: 3px 12px !important; border-radius: 12px; background: rgba(255,255,255,.92); color: #4a2410; text-shadow: none; font-size: 12px; font-weight: 800; }
+  .mybest b { margin-left: auto; font-size: 16px; font-weight: 900; color: #d4302c; white-space: nowrap; }
+  @media (max-width: 720px) {
+    .rank { padding: 0 12px 64px; } .podium { gap: 6px; }
+    .pod-face img { width: 60px; height: 60px; } .p1 .pod-face img { width: 82px; height: 82px; }
+    .pod-face svg { width: 34px; height: 28px; top: -24px; }
+    .pod-name { font-size: 12.5px; } .p1 .pod-name { font-size: 14px; }
+    .pod-num { font-size: 16px; } .p1 .pod-num { font-size: 21px; }
+    .podium .go { padding: 4px 12px; font-size: 12.5px; }
+    .p1 .pod-step { height: 96px; } .p2 .pod-step { height: 70px; } .p3 .pod-step { height: 50px; }
+    .pod-step i { font-size: 32px; } .p1 .pod-step i { font-size: 46px; }
+    .fun { padding: 0 14px 64px; } .fun-grid { grid-template-columns: 1fr; gap: 14px; } .fun-t { font-size: 18px; }
+    .sort { padding: 4px 12px; font-size: 12.5px; }
+    .mybest { flex-direction: column; gap: 0; padding: 3px 9px !important; font-size: 10.5px; } .mybest b { margin-left: 0; font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .podium li, .pod-face svg { animation: none; } }
   .soon { max-width: 900px; margin: 44px auto 0; padding: 18px 20px 14px; border: 3px dashed #f0b98a; border-radius: 24px; text-align: center; }
   .soon h3 { margin: 0 0 12px; font-size: 18px; font-weight: 900; color: #8a3d0a; letter-spacing: .1em; }
   .soon ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 22px; }
@@ -272,8 +332,8 @@
   }
 
   /* 3. 一覧：札で絞りこみ ＋ カード */
-  .all { padding: 8px 20px 88px; }
-  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 900px; margin: 0 auto 30px; }
+  .all { padding: 64px 20px 88px; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 900px; margin: 0 auto 16px; }
   .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 0; background: #fff; color: #8a3d0a; font: 800 14.5px "M PLUS Rounded 1c", sans-serif; cursor: pointer;
           box-shadow: inset 0 0 0 1.5px #f0cba6; transition: background .2s, color .2s, box-shadow .2s; }
   .chip i { font-style: normal; font-size: 12px; opacity: .6; }
@@ -423,7 +483,7 @@
 <!-- 下へ進むと上に出る細い帯（サイト名・行き先・Xでフォロー） -->
 <header class="bar" id="bar" aria-label="サイトのメニュー">
   <a class="bar-logo" href="#top"><svg viewBox="-25 -2 180 180" aria-hidden="true"><use href="#dragon-art"/></svg>ぐんはなゲームズ</a>
-  <nav class="bar-nav"><a href="#list">ゲーム一覧</a><a href="numbers.html">ランキング</a><a href="records.html">わたしの記録</a><a href="#brand">紹介動画</a><a href="#support">応援</a></nav>
+  <nav class="bar-nav"><a href="#list">ゲーム一覧</a><a href="#rank">ランキング</a><a href="records.html">わたしの記録</a><a href="#brand">紹介動画</a><a href="#support">応援</a></nav>
   <a class="bar-x" href="https://x.com/gunhana_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>フォロー</a>
 </header>
 <span id="top"></span>
@@ -439,14 +499,67 @@
   <a class="play" id="play" href="#">▶ 無料で遊ぶ</a>
   <button class="arrow" id="prev" aria-label="前のゲーム"><svg viewBox="0 0 28 28"><path d="M24 14H4M12 6l-8 8 8 8"/></svg></button>
   <button class="arrow" id="next" aria-label="次のゲーム"><svg viewBox="0 0 28 28"><path d="M4 14h20M16 6l8 8-8 8"/></svg></button>
-  <a class="scroll" href="#more">▼ くわしく見る</a>
+  <a class="scroll" href="#list">▼ ゲーム一覧</a>
   <a class="watch" href="#brand"><i></i>25秒でわかる <small>ぐんはなゲームズ</small></a>
 </div>
 </div>
 
 <main id="more">
 
-  <!-- 1. はじめての人へ：紹介動画 -->
+  <!-- 1. ぜんぶのゲーム（カード。札で絞りこめる） -->
+  <section class="all" id="list" aria-labelledby="list-h">
+    <h2 class="head" id="list-h">ゲーム一覧</h2>
+    <div class="chips" id="chips" role="group" aria-label="種類で絞りこむ"></div>
+    <div class="sorts" id="sorts" role="group" aria-label="並べかえ"></div>
+    <div class="tools">
+      <button class="dice" id="dice" type="button"><span aria-hidden="true">🎲</span> <b>どれで遊ぶ？</b></button>
+      <p class="stamps" id="stamps" hidden></p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <button class="btn btn-line more" id="more-btn" type="button" hidden></button>
+  </section>
+
+  <!-- 2. ランキング：表彰台（stats.json の遊んだ人数）と、数字から決まる称号 -->
+  <section class="rank" id="rank" aria-labelledby="rank-h">
+    <h2 class="head" id="rank-h">ランキング</h2>
+    <div class="sorts" id="rank-tabs" role="group" aria-label="ランキングの種類"></div>
+    <ol class="podium" id="podium"></ol>
+    <p class="rank-term" id="rank-term"></p>
+    <a class="btn btn-line rank-more" href="numbers.html">4位からも見る →</a>
+  </section>
+
+  <!-- 3. きょうの1本（日付で決まる。みんな同じ）と、わたしの記録（端末の記録） -->
+  <section class="fun" id="fun">
+    <div class="fun-grid">
+      <article class="fun-card today pat" id="today">
+        <span class="fun-k" id="today-k">きょうの1本</span>
+        <button class="today-thumb" id="today-thumb" type="button"><img id="today-img" alt="" width="960" height="540" loading="lazy"></button>
+        <h3 class="today-name"><img id="today-icon" alt="" width="44" height="44"><span id="today-name"></span></h3>
+        <p class="today-tl" id="today-tl"></p>
+        <a class="btn btn-play" id="today-play">▶ 遊ぶ<small id="today-time"></small></a>
+      </article>
+      <a class="fun-card fun-rec" href="records.html">
+        <span class="fun-k">わたしの記録</span>
+        <b class="fun-t" id="fun-rec-t">あなたの自己ベストを、1ページに。</b>
+        <span class="meter" aria-hidden="true"><i id="fun-meter"></i></span>
+        <span class="stampbook" id="fun-icons"></span>
+        <span class="fun-more">記録を見る →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. 新作（いちばん新しい日に出たゲーム。最大2本）と近日公開 -->
+  <section class="fresh" aria-labelledby="fresh-h">
+    <h2 class="head" id="fresh-h"><span class="kicker">NEW</span>新作</h2>
+    <div id="fresh"></div>
+    <div class="soon" id="soon" hidden>
+      <h3>近日公開</h3>
+      <ul id="soon-list"></ul>
+      <p class="small">公開したら、<a href="https://x.com/gunhana_games" target="_blank" rel="noopener">X</a> と<a href="news.html">更新情報</a>でお知らせします。</p>
+    </div>
+  </section>
+
+  <!-- 5. はじめての人へ：紹介動画 -->
   <section class="brand" id="brand">
     <svg class="ghost" viewBox="-25 -2 180 180" aria-hidden="true"><g id="dragon-art">
 <defs>
@@ -497,49 +610,7 @@
     </div>
   </section>
 
-  <!-- 2. 新作（いちばん新しい日に出たゲーム。最大2本） -->
-  <section class="fresh" aria-labelledby="fresh-h">
-    <h2 class="head" id="fresh-h"><span class="kicker">NEW</span>新作</h2>
-    <div id="fresh"></div>
-    <div class="soon" id="soon" hidden>
-      <h3>近日公開</h3>
-      <ul id="soon-list"></ul>
-      <p class="small">公開したら、<a href="https://x.com/gunhana_games" target="_blank" rel="noopener">X</a> と<a href="news.html">更新情報</a>でお知らせします。</p>
-    </div>
-  </section>
-
-  <!-- 2.5 もっと楽しむ：ランキング（stats.json）と、わたしの記録（端末の記録） -->
-  <section class="fun" id="fun" aria-labelledby="fun-h">
-    <h2 class="head" id="fun-h">もっと楽しむ</h2>
-    <div class="fun-grid">
-      <a class="fun-card fun-rank" href="numbers.html">
-        <span class="fun-k">ランキング</span>
-        <b class="fun-t">いちばん遊ばれたゲームは？</b>
-        <ol id="fun-rank"></ol>
-        <span class="fun-more" id="fun-rank-note">ランキングをもっと見る →</span>
-      </a>
-      <a class="fun-card fun-rec" href="records.html">
-        <span class="fun-k">わたしの記録</span>
-        <b class="fun-t" id="fun-rec-t">あなたの自己ベストを、1ページに。</b>
-        <span class="fun-icons" id="fun-icons"></span>
-        <span class="fun-more">記録を見る →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 3. ぜんぶのゲーム（カード。札で絞りこめる） -->
-  <section class="all" id="list" aria-labelledby="list-h">
-    <h2 class="head" id="list-h">ゲーム一覧</h2>
-    <div class="chips" id="chips" role="group" aria-label="種類で絞りこむ"></div>
-    <div class="tools">
-      <button class="dice" id="dice" type="button"><span aria-hidden="true">🎲</span> <b>どれで遊ぶ？</b></button>
-      <p class="stamps" id="stamps" hidden></p>
-    </div>
-    <div class="grid" id="grid"></div>
-    <button class="btn btn-line more" id="more-btn" type="button" hidden></button>
-  </section>
-
-  <!-- 4. このサイトについて ＋ 応援 -->
+  <!-- 6. このサイトについて ＋ 応援 -->
   <section class="duo">
     <div class="about-card">
       <svg class="mini" viewBox="-25 -2 180 180" aria-hidden="true"><use href="#dragon-art"/></svg>
@@ -638,7 +709,7 @@ const GAMES = [
       ["glyph", "Zz", 1230, 90, 130, -10, true],
     ] },
   { name: "40.0℃にして浴びろ", tab: "40.0℃", word: "湯気", color: "#F2683C", url: "https://gunhana.com/shower/",
-    id: "shower", added: "2026-12-06", tags: ["当てる", "笑える"], play: "数秒", mins: 0, hot: true,
+    id: "shower", added: "2026-12-06", tags: ["当てる", "笑える"], play: "数秒", mins: 0,
     desc: "赤と青の蛇口を回して、シャワーをちょうど40.0℃にして浴びるゲーム。お湯は遅れて変わるので、回しすぎると熱湯か氷水。確かめるほど点が減る。",
     screen: "img/shower-screen.jpg", tagline: "ちょうどいい湯加減、当てられる？",
     pieces: [
@@ -768,7 +839,7 @@ const GAMES = [
       ["glyph", "字", 1250, 80, 130, 12, true],
     ] },
 ];
-const RANK = {"top": [["make-tpo", 47798], ["shacho", 15639], ["make-free", 11319]]};
+const STATS = {"from": "2026-12-14", "to": "2026-12-19", "g": {"make-tpo": [47798, 275], "shacho": [15639, 259], "make-free": [11319, 287], "mayoi": [9261, 47], "noujiru": [9019, 116], "zettai-watashi": [7844, 227], "yukidama": [457, 275], "shower": [386, 65], "kidoku": [310, 297], "daruma": [295, 116], "inemuri": [253, 443]}};
 const SOON = [{"id": "magirero", "name": "音にまぎれろ", "color": "#3F7F6A", "tagline": "試験中、おならがしたい。"}, {"id": "kasa-kaite", "name": "傘かいて！", "color": "#4A8FD0", "tagline": "かいた傘で、災害を耐えろ。"}];
 // 上の切り替え画面は、新しい順に最大7本
 const HERO = [...GAMES].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 7);
@@ -985,6 +1056,81 @@ document.fonts.ready.then(() => {
 });
 </script>
 <script>
+// 各ゲームが端末（localStorage）に残した記録を読む。トップ（build_mock.py）と、わたしの記録（build_pages.py）の両方に入れる。
+// GH_REC(id) → [大きく出す記録, 小さく添える文]。記録がなければ null。ゲームを足したら、ここの R に1つ足す。
+var GH_REC = (function () {
+  var g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var J = function (k) { try { return JSON.parse(g(k) || "null"); } catch (e) { return null; } };
+  var n = function (k) { var v = parseFloat(g(k)); return isFinite(v) ? v : 0; };
+  // 脳汁の量の書き方（noujiru と同じ）
+  var UNITS = [[1e68, "無量大数"], [1e64, "不可思議"], [1e60, "那由他"], [1e56, "阿僧祇"], [1e52, "恒河沙"], [1e48, "極"], [1e44, "載"], [1e40, "正"], [1e36, "澗"], [1e32, "溝"], [1e28, "穣"], [1e24, "秭"], [1e20, "垓"], [1e16, "京"], [1e12, "兆"], [1e8, "億"], [1e4, "万"]];
+  function big(v) {
+    if (v < 10000) return String(Math.floor(v));
+    for (var i = 0; i < UNITS.length; i++) {
+      if (v >= UNITS[i][0]) {
+        var top = Math.min(9999, Math.floor(v / UNITS[i][0])), out = top + UNITS[i][1];
+        if (top < 1000 && i + 1 < UNITS.length) { var r = Math.floor((v % UNITS[i][0]) / UNITS[i + 1][0]); if (r > 0) out += r + UNITS[i + 1][1]; }
+        return out;
+      }
+    }
+    return String(v);
+  }
+  function span(m) { var y = Math.floor(m / 12), r = m % 12; return (y ? y + "年" : "") + (r || !y ? r + "か月" : ""); }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  var VENUE = { live: "ライブハウス", hall: "ホール", arena: "アリーナ", dome: "ドーム", field: "野外" };
+
+  // ゲームごとに [大きく出す記録, 小さく添える文]。遊んでいなければ null
+  var R = {
+    "kidoku": function () {
+      var d = J("kidoku-daily"); if (!d || !d.results || !d.results.length) return null;
+      var t = 0; d.results.forEach(function (r) { t += r.score || 0; });
+      var dev = Math.round(35 + t / (d.results.length * 100) * 40), m = d.date.split("-");
+      return d.date === today() ? ["偏差値 " + dev, "今日の5問"] : ["偏差値 " + dev, (+m[1]) + "/" + (+m[2]) + " の5問（今日はまだ）"];
+    },
+    "inemuri": function () {
+      var b = n("inemuri-best"); if (!b && !n("inemuri-plays")) return null;
+      return [b + "時間目", "まで進んだ・第" + n("inemuri-plays") + "学期・行動の記録 " + (J("inemuri-badges") || []).length + "個"];
+    },
+    "shower": function () {
+      var b = J("shower-best7"); if (!b) return null;
+      return [b.score + "点", b.temp.toFixed(1) + "℃・" + b.time.toFixed(2) + "秒"];
+    },
+    "daruma": function () { var b = n("daruma-best"); return g("daruma-best") === null ? null : [b + "人", "にタッチした"]; },
+    "yukidama": function () {
+      if (g("yukidama-best") === null) return null;
+      return [(n("yukidama-best") / 100).toFixed(2) + "m", "の雪玉・図かん " + Object.keys(J("yukidama-zukan") || {}).length + "個"];
+    },
+    "shacho": function () {
+      var m = n("shacho-best-m"); if (m) return [span(m), "会社が続いた"];
+      return g("shacho-played") ? ["遊んだ", ""] : null;
+    },
+    "mayoi": function () { return g("mayoi-played") ? ["診断ずみ", ""] : null; },
+    "noujiru": function () { return g("noujiru_best") === null ? null : [big(n("noujiru_best")) + "L", "の脳汁が出た"]; },
+    "make-tpo": function () {
+      var s = J("make-tpo-save"); if (!s || !s.best) return null;
+      var k = 0; for (var x in s.best) if (s.best[x] === "best") k++;
+      return s.comp ? ["全部 ◎", "9場面ぜんぶ、ぴったり"] : ["◎ " + k + " / 9", "場面でぴったり"];
+    },
+    "make-free": function () {
+      var s = J("make-free-slots"); if (s && s.length) return [s.length + "個", "のメイクを保存"];
+      return g("make-free-save") ? ["メイク中", ""] : null;
+    },
+    "zettai-watashi": function () {
+      var s = J("zettai-watashi-save"); if (!s || !s.best) return null;
+      var bestV = null, bestL = -1;
+      for (var v in s.best) if (s.best[v] && s.best[v].look > bestL) { bestL = s.best[v].look; bestV = v; }
+      if (!bestV) return s.plays ? ["遊んだ", ""] : null;
+      var b = s.best[bestV];
+      return [b.look.toFixed(2) + "秒", "目が合った（" + (VENUE[bestV] || bestV) + "・" + (b.row === 1 ? "最前列" : b.row + "列目") + "）"];
+    },
+    "ji-isha": function () {
+      var a = g("jiisha_best_long"), b = g("jiisha_best_rush"); if (a === null && b === null) return null;
+      var t = []; if (a !== null) t.push("名医への道 " + n("jiisha_best_long") + "人"); if (b !== null) t.push("大いそがし " + n("jiisha_best_rush") + "人");
+      return [Math.max(n("jiisha_best_long"), n("jiisha_best_rush")) + "人", t.join("・")];
+    }
+  };
+  return function (id) { try { return R[id] ? R[id]() : null; } catch (e) { return null; } };
+})();
 // ===== 下の画面（新作・一覧・くわしい画面）は、上の GAMES から作る =====
 (() => {
   const $ = s => document.querySelector(s);
@@ -999,7 +1145,23 @@ document.fonts.ready.then(() => {
   const isNew = g => day(latest) - day(g.added) <= 2 * 864e5;                // いちばん新しい日から2日以内に出たもの
   const pvOf = g => g.pv || `video/${g.id}-pv.mp4`;
   const posterOf = g => pvOf(g).replace(/\.mp4$/, ".jpg");
-  const badges = g => (isNew(g) ? '<span class="badge">NEW</span>' : "") + (g.hot ? '<span class="badge hot">人気</span>' : "");
+  // ランキング（STATS＝アクセス解析の数字）から決まる順位と称号
+  const ST = typeof STATS !== "undefined" ? STATS.g : {};
+  const ranked = GAMES.filter(g => ST[g.id]);
+  const byUsers = [...ranked].sort((a, b) => ST[b.id][0] - ST[a.id][0]);
+  const byTime = [...ranked].sort((a, b) => ST[b.id][1] - ST[a.id][1]);
+  const rankOf = g => byUsers.indexOf(g) + 1;               // 0＝数字なし
+  const titlesOf = g => {
+    const t = [], r = rankOf(g);
+    if (r >= 1 && r <= 3) t.push(["r" + r, "人気 No." + r]);
+    if (byTime.length > 2 && byTime[0] === g) t.push(["long", "じっくり No.1"]);
+    if (byTime.length > 2 && byTime[byTime.length - 1] === g) t.push(["quick", "サクッと No.1"]);
+    return t;
+  };
+  const crown = '<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 6l5 5 5-9 5 9 5-5-2 12H4z"/></svg>';
+  const titleHtml = ([cls, text]) => `<span class="badge ttl ${cls}">${cls[0] === "r" ? crown : ""}${text}</span>`;
+  const badges = (g, max = 2) => [...(isNew(g) ? ['<span class="badge">NEW</span>'] : []), ...titlesOf(g).map(titleHtml)].slice(0, max).join("");
+  const mmss = s => s >= 60 ? `${Math.floor(s / 60)}分${String(s % 60).padStart(2, "0")}秒` : `${s}秒`;
   const paint = (node, g) => { node.classList.add("pat", "pat-" + g.id); node.style.setProperty("--c", g.color); };
 
   $("#count").textContent = GAMES.length + "本";
@@ -1011,7 +1173,7 @@ document.fonts.ready.then(() => {
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) navs.forEach(a => a.classList.toggle("here", a.hash === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
-  ["brand", "list", "support"].forEach(id => spy.observe(document.getElementById(id)));
+  ["brand", "list", "rank", "support"].forEach(id => spy.observe(document.getElementById(id)));
 
   // --- 2. 新作（いちばん新しい日に出たゲーム、最大2本） ---
   list.filter(g => g.added === latest).slice(0, 2).forEach(g => {
@@ -1040,7 +1202,18 @@ document.fonts.ready.then(() => {
 
   // --- 3. 一覧：札で絞りこみ ＋ カード ---
   const LIMIT = 12;                      // 最初に見せる数。これより多いと「もっと見る」
-  let filter = "すべて", expanded = false;
+  let filter = "すべて", expanded = false, sortBy = "new";
+  const SORTS = [["new", "新しい順", (a, b) => b.added.localeCompare(a.added)],
+                 ["pop", "人気順", (a, b) => (rankOf(a) || 99) - (rankOf(b) || 99)],
+                 ["quick", "すぐ終わる順", (a, b) => (a.mins ?? 9) - (b.mins ?? 9)]];
+  const sortBtns = SORTS.map(([key, label]) => {
+    const b = mk("button", "sort", label);
+    b.type = "button";
+    b.setAttribute("aria-pressed", key === sortBy);
+    b.onclick = () => { sortBy = key; sortBtns.forEach(x => x.setAttribute("aria-pressed", x === b)); render(); };
+    $("#sorts").append(b);
+    return b;
+  });
   const counts = new Map([["すべて", GAMES.length]]);
   if (GAMES.some(isNew)) counts.set("新作", GAMES.filter(isNew).length);
   GAMES.forEach(g => g.tags.forEach(t => counts.set(t, (counts.get(t) || 0) + 1)));
@@ -1073,26 +1246,70 @@ document.fonts.ready.then(() => {
     if (nDid === GAMES.length) st.classList.add("all");
   }
 
-  // --- もっと楽しむ：ランキングの上位3本と、遊んだゲームのアイコン（遊んだ物だけ色つき） ---
-  if (typeof RANK !== "undefined") {
-    RANK.top.forEach((r, i) => {
-      const g = GAMES.find(x => x.id === r[0]); if (!g) return;
-      $("#fun-rank").append(mk("li", "", `<i>${i + 1}</i><img src="img/${g.id}.png" alt="" width="40" height="40" loading="lazy"><span>${esc(g.name)}</span><small>${r[1].toLocaleString()}人</small>`));
+  // --- ランキング：表彰台（2位・1位・3位の順に並べる）。「遊んだ人数」と「遊んだ時間」を切りかえられる ---
+  if (byUsers.length >= 3) {
+    const d = s => { const [, m, dd] = s.split("-"); return `${+m}月${+dd}日`; };
+    const KINDS = [["みんなが遊んだ", byUsers, g => `${ST[g.id][0].toLocaleString()}<small>人</small>`, "に遊んだ人の数"],
+                   ["長く遊ばれた", byTime, g => mmss(ST[g.id][1]), "の、1人あたりの平均の遊んだ時間"]];
+    const draw = k => {
+      const [, order, num, note] = KINDS[k];
+      $("#rank-term").textContent = `${d(STATS.from)}〜${d(STATS.to)}${note}`;
+      $("#podium").replaceChildren(...[1, 0, 2].map(i => {
+        const g = order[i];
+        const li = mk("li", "p" + (i + 1), `
+          <button class="pod-face" type="button" aria-label="${esc(g.name)}をくわしく見る">${i === 0 ? crown : ""}<img src="img/${g.id}.png" alt="" width="96" height="96" loading="lazy"></button>
+          <b class="pod-name">${esc(g.name)}</b>
+          <span class="pod-num">${num(g)}</span>
+          <a class="go" href="${g.url}">▶ 遊ぶ</a>
+          <span class="pod-step"><i>${i + 1}</i></span>`);
+        li.style.setProperty("--c", g.color);
+        li.querySelector(".pod-face").onclick = () => openDetail(g);
+        return li;
+      }));
+    };
+    const tabs = KINDS.map(([label], k) => {
+      const b = mk("button", "sort", label);
+      b.type = "button";
+      b.setAttribute("aria-pressed", k === 0);
+      b.onclick = () => { tabs.forEach(x => x.setAttribute("aria-pressed", x === b)); draw(k); };
+      $("#rank-tabs").append(b);
+      return b;
     });
+    draw(0);
+  } else $("#rank").hidden = true;
+
+  // --- きょうの1本：日付で決まる（その日は、だれが見ても同じ1本） ---
+  {
+    const now = new Date(), dayNo = Math.floor((now.getTime() - now.getTimezoneOffset() * 6e4) / 864e5);
+    const pool = [...GAMES].sort((a, b) => a.id.localeCompare(b.id));
+    const g = pool[(dayNo * 7) % pool.length], t = $("#today");
+    paint(t, g);
+    $("#today-k").textContent = `きょうの1本 ${now.getMonth() + 1}/${now.getDate()}`;
+    $("#today-img").src = posterOf(g);
+    $("#today-icon").src = `img/${g.id}.png`;
+    $("#today-name").textContent = g.name;
+    $("#today-tl").textContent = g.tagline;
+    $("#today-play").href = g.url;
+    $("#today-time").textContent = g.play ? "1回 " + g.play : "無料・登録なし";
+    $("#today-thumb").setAttribute("aria-label", g.name + "をくわしく見る");
+    $("#today-thumb").onclick = () => openDetail(g);
   }
+  // --- わたしの記録：遊んだ本数のメーターと、遊んだゲームのアイコン（遊んだ物だけ色つき） ---
   {
     const n = GAMES.filter(did).length;
     if (n) $("#fun-rec-t").textContent = n === GAMES.length ? `全制覇！ ${n}本ぜんぶ遊びました` : `遊んだゲーム ${n} / ${GAMES.length}本。あなたの自己ベストは？`;
-    GAMES.forEach(g => $("#fun-icons").append(mk("img", did(g) ? "on" : "", null)));
-    [...$("#fun-icons").children].forEach((im, i) => { im.src = `img/${GAMES[i].id}.png`; im.alt = ""; im.width = im.height = 34; im.loading = "lazy"; });
+    $("#fun-meter").style.width = (n / GAMES.length * 100) + "%";
+    list.forEach(g => $("#fun-icons").append(mk("span", did(g) ? "on" : "", `<img src="img/${g.id}.png" alt="" width="44" height="44" loading="lazy">`)));
   }
 
+  // 遊んだゲームのカードには、端末に残っている自己ベストを出す（parts/records.js）
+  const best = g => { const r = typeof GH_REC === "function" ? GH_REC(g.id) : null; return r && /\d/.test(r[0]) ? `<p class="mybest"><span>あなたの記録</span><b>${esc(r[0])}</b></p>` : ""; };
   const card = (g, i) => {
     const c = mk("article", "card show");
     paint(c, g);
     c.style.setProperty("--i", i);
     c.innerHTML = `
-      <button class="thumb" type="button" aria-label="${esc(g.name)}をくわしく見る"><img src="${posterOf(g)}" alt="" loading="lazy" width="960" height="540"><span class="badges">${badges(g)}</span><span class="peek">動画</span>${did(g) ? '<span class="hanko">遊んだ</span>' : ""}</button>
+      <button class="thumb" type="button" aria-label="${esc(g.name)}をくわしく見る"><img src="${posterOf(g)}" alt="" loading="lazy" width="960" height="540"><span class="badges">${badges(g)}</span><span class="peek">動画</span>${did(g) ? '<span class="hanko">遊んだ</span>' : ""}</button>${best(g)}
       <h3 class="name"><img src="img/${g.id}.png" alt="" width="40" height="40">${esc(g.name)}</h3>
       <p class="tl">${esc(g.tagline)}</p>
       <div class="row"><span class="tags">${g.play ? `<b class="time">${esc(g.play)}</b>` : ""}${g.tags.map(t => "#" + esc(t)).join(" ")}</span><a class="go" href="${g.url}">▶ 遊ぶ</a></div>`;
@@ -1111,7 +1328,7 @@ document.fonts.ready.then(() => {
   };
   const match = g => filter === "すべて" || (filter === "新作" ? isNew(g) : filter === "すきま時間に" ? quick(g) : filter === "じっくり" ? slow(g) : g.tags.includes(filter));
   function render() {
-    const hit = list.filter(match), shown = expanded ? hit : hit.slice(0, LIMIT);
+    const hit = list.filter(match).sort(SORTS.find(s => s[0] === sortBy)[2]), shown = expanded ? hit : hit.slice(0, LIMIT);
     $("#grid").replaceChildren(...shown.map(card));
     if (!hit.length) $("#grid").append(mk("p", "empty", "この種類のゲームは、まだありません。"));
     const btn = $("#more-btn"), rest = hit.length - shown.length;
@@ -1146,7 +1363,7 @@ document.fonts.ready.then(() => {
     at = list.indexOf(g);
     box.className = "d-box";
     paint(box, g);
-    $("#d-badges").innerHTML = badges(g);
+    $("#d-badges").innerHTML = badges(g, 4);
     $("#d-icon").src = `img/${g.id}.png`;
     $("#d-name span").textContent = g.name;
     $("#d-tagline").textContent = g.tagline;
