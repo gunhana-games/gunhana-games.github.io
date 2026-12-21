@@ -1,8 +1,8 @@
 * { box-sizing: border-box; }
 /* トップページ（index.html）と同じ、丸い書体・クリーム・茶・オレンジ */
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=b05e0600) format("woff2"); }
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=b05e0600) format("woff2"); }
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=b05e0600) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=9a5c1bb8) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=9a5c1bb8) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=9a5c1bb8) format("woff2"); }
 html { scroll-padding-top: 84px; }
 body {
   margin: 0; background: #FFF3E6; color: #4a2410;

@@ -18,9 +18,9 @@
 <link rel="icon" href="img/kidoku.png">
 <style>
   /* 丸い書体（M PLUS Rounded 1c / ライセンスは fonts/OFL.txt）。このページで使う文字だけを入れてある */
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=b05e0600) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=b05e0600) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=b05e0600) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=9a5c1bb8) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=9a5c1bb8) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=9a5c1bb8) format("woff2"); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root { --u: 1; --n: clamp(0.5px, min(0.06944vw, 0.11111vh), 1.3px); }
   #hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; color: #fff; line-height: normal; font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -46,6 +46,7 @@
   .slide.s-make-free::before { background: radial-gradient(circle, rgba(255,255,255,.34) 0 13px, transparent 14px) 0 0 / 150px 150px, radial-gradient(circle, rgba(255,255,255,.22) 0 7px, transparent 8px) 75px 75px / 150px 150px, linear-gradient(45deg, transparent 49%, rgba(255,255,255,.2) 49% 51%, transparent 51%) 0 0 / 75px 75px, linear-gradient(-45deg, transparent 49%, rgba(255,255,255,.2) 49% 51%, transparent 51%) 0 0 / 75px 75px; }
   .slide.s-ji-isha::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 150 150' fill='none' stroke='white'%3E%3Crect x='15' y='15' width='120' height='120' rx='6' stroke-width='4' stroke-opacity='.3'/%3E%3Cpath d='M75 19v112M19 75h112' stroke-width='3' stroke-dasharray='9 8' stroke-opacity='.22'/%3E%3C/svg%3E") 0 0 / 190px 190px; }
   .slide.s-kessho-no-yoru::before { background: conic-gradient(from 160deg at 50% -8%, rgba(255,215,107,.22) 0 40deg, transparent 40deg), radial-gradient(circle, rgba(255,215,107,.5) 0 4px, transparent 5px) 0 100% / 60px 60px repeat-x; }
+  .slide.s-rakugaki-nui::before { background: repeating-linear-gradient(90deg, rgba(255,255,255,.2) 0 70px, transparent 70px 140px), repeating-linear-gradient(0deg, rgba(255,255,255,.5) 0 14px, transparent 14px 26px) 14px 0 / 4px 100% no-repeat, repeating-linear-gradient(0deg, rgba(255,255,255,.5) 0 14px, transparent 14px 26px) calc(100% - 14px) 0 / 4px 100% no-repeat; }
   .frame { position: absolute; width: 1440px; height: 900px; transform-origin: 0 0; }
   .layer { position: absolute; inset: 0; will-change: transform; }
   .word { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 900; line-height: 1; white-space: nowrap; }
@@ -211,6 +212,8 @@
   .pat-ji-isha::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 150 150' fill='none' stroke='white'%3E%3Crect x='15' y='15' width='120' height='120' rx='6' stroke-width='4' stroke-opacity='.3'/%3E%3Cpath d='M75 19v112M19 75h112' stroke-width='3' stroke-dasharray='9 8' stroke-opacity='.22'/%3E%3C/svg%3E") 0 0 / 110px 110px; }
   .pat-kessho-no-yoru { background: linear-gradient(#B3122A, #6e0b18); }
   .pat-kessho-no-yoru::before { background: conic-gradient(from 160deg at 50% -8%, rgba(255,215,107,.24) 0 40deg, transparent 40deg), radial-gradient(circle, rgba(255,215,107,.5) 0 3px, transparent 4px) 0 100% / 40px 40px repeat-x; }
+  .pat-rakugaki-nui { background: #EC6F8E; }
+  .pat-rakugaki-nui::before { background: repeating-linear-gradient(90deg, rgba(255,255,255,.2) 0 36px, transparent 36px 72px), repeating-linear-gradient(0deg, rgba(255,255,255,.55) 0 9px, transparent 9px 17px) 5px 0 / 3px 100% no-repeat, repeating-linear-gradient(0deg, rgba(255,255,255,.55) 0 9px, transparent 9px 17px) calc(100% - 5px) 0 / 3px 100% no-repeat; }
   /* 動画の枠の色（ゲームごと） */
   .pat { --frame: #23242b; }
   .pat-inemuri, .pat-yukidama { --frame: #fff; }
@@ -223,6 +226,7 @@
   .pat-make-free { --frame: #7a3a56; }
   .pat-ji-isha { --frame: #7d2318; }
   .pat-kessho-no-yoru { --frame: #4a0a12; }
+  .pat-rakugaki-nui { --frame: #7a2f45; }
 
   /* 2. 新作：大きな札 */
   .fresh { padding: 8px 20px 84px; }
@@ -942,8 +946,21 @@ const GAMES = [
       ["icon", "img/kessho-no-yoru.png", -20, 620, 220, -12, true],
       ["glyph", "笑", 1250, 80, 130, 12, true],
     ] },
+  { name: "らくがきぬい", tab: "らくがきぬい", word: "もふもふ", color: "#EC6F8E", url: "https://gunhana.com/rakugaki-nui/",
+    id: "rakugaki-nui", added: "2026-12-21", tags: ["自由に作る", "3D"], play: "じっくり", mins: 5,
+    desc: "描いた落書きが、その形のままふくらんで、ふわふわのぬいぐるみに。目や耳をつけて、わたを入れて、お店の棚へ。横からも後ろからも見られます。ついた値段は、1円かもしれないし、100兆円かもしれません。",
+    screen: "img/rakugaki-nui-screen.jpg", tagline: "描いた絵が、ぬいぐるみになる。",
+    pieces: [
+      ["bubble", "うちの子です", 290, 190, 36, -8],
+      ["glyph", "100兆円", 930, 190, 88, 10],
+      ["bubble mine", "わた、もう少し", 215, 480, 36, 6],
+      ["glyph", "ふわ", 1150, 430, 96, -10],
+      ["bubble", "どんぐり3こ", 930, 600, 36, 8],
+      ["icon", "img/rakugaki-nui.png", -20, 620, 220, -12, true],
+      ["glyph", "綿", 1250, 80, 130, 12, true],
+    ] },
 ];
-const PERKS = {"make-free": ["限定のコスメの色（52色）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "kessho-no-yoru": ["衣装の着せかえ7種類（2人で別々の服。チェック、ストライプなど）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"]};
+const PERKS = {"make-free": ["限定のコスメの色（52色）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "kessho-no-yoru": ["衣装の着せかえ7種類（2人で別々の服。チェック、ストライプなど）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "rakugaki-nui": ["限定の部品（ほし・おはな・キラ目・つぎあて・ぽんぽん）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"]};
 const STATS = {"from": "2026-12-14", "to": "2026-12-19", "g": {"make-tpo": [47798, 275], "shacho": [15639, 259], "make-free": [11319, 287], "mayoi": [9261, 47], "noujiru": [9019, 116], "zettai-watashi": [7844, 227], "yukidama": [457, 275], "shower": [386, 65], "kidoku": [310, 297], "daruma": [295, 116], "inemuri": [253, 443]}};
 const SOON = [{"id": "magirero", "name": "音にまぎれろ", "color": "#3F7F6A", "tagline": "試験中、おならがしたい。"}, {"id": "kasa-kaite", "name": "傘かいて！", "color": "#4A8FD0", "tagline": "かいた傘で、災害を耐えろ。"}];
 // 上の切り替え画面は、新しい順に最大7本
