@@ -14,6 +14,8 @@
      - おまけがあるゲームは、window.GH_PERKS = [["月550円",["…","…"]], …] を置くと、応援欄に表と合言葉の欄が出る
      - おまけがあるゲームは、最初の画面にも <div data-gh-member></div> を置く。小さな「月額メンバーの方はこちら」が出て、押すと合言葉の欄が開く
        （結果画面まで遊ばなくても、合言葉を入れられるように）
+       となりに「月額メンバーになる」（OFUSEのプランのページ）も出る。合言葉を入れた人には出さない
+       おまけ（GH_PERKS）がないゲームでは、「月額メンバーになる」だけが出る
    ============================================================ */
 (function () {
   var SUPPORTERS = [];   // 例：["ねこまる", "たこやき"]
@@ -80,7 +82,11 @@
     + ".gh-member *{box-sizing:border-box;}"
     + ".gh-member p{margin:0!important;padding:0!important;font-size:11.5px!important;line-height:1.55!important;word-break:auto-phrase;}"
     + ".gh-member .gh-mem-now p{font-weight:800;color:#d4691f;}"
+    + ".gh-member .gh-mem-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 2px;}"
+    + ".gh-member .gh-mem-join{order:-1;display:inline-block;padding:4px 7px;border:1.5px solid #ff8a3d;border-radius:999px;background:#fff;color:#c25a12;font-size:12px;line-height:1.5;font-weight:800;text-decoration:none;text-shadow:none;white-space:nowrap;}"
+    + ".gh-member .gh-mem-join[hidden]{display:none;}"
     + ".gh-member .gh-mem-open{display:inline-block;width:auto;min-width:0;height:auto;margin:0;padding:6px 10px;border:0;border-radius:999px;background:none;box-shadow:none;color:#d4691f;font-size:12px;font-weight:800;font-family:inherit;text-decoration:underline;cursor:pointer;}"
+    + "@media (max-width:359px){.gh-member .gh-mem-join,.gh-member .gh-mem-row .gh-mem-open{font-size:10.5px!important;}.gh-member .gh-mem-join{padding:4px 7px;}.gh-member .gh-mem-row .gh-mem-open{padding-left:5px!important;padding-right:5px!important;}}"   // 小さいスマホでも、2つを1段に収める
     + ".gh-member .gh-mem-box{margin-top:2px;padding:8px 10px;border:2px dashed rgba(255,138,61,.55);border-radius:14px;background:rgba(255,255,255,.85);}"
     + ".gh-member .gh-mem-box[hidden]{display:none;}"
     + ".gh-member .gh-sup-code{display:flex;gap:6px;margin-top:6px;}"
@@ -147,14 +153,19 @@
       if (el.getAttribute("data-gh-done")) return;
       el.setAttribute("data-gh-done", "1");
       el.classList.add("gh-member");
+      var perks = Array.isArray(window.GH_PERKS) && window.GH_PERKS.length;
       el.innerHTML = '<div class="gh-mem-now">' + nowLine() + "</div>"
-        + '<button type="button" class="gh-mem-open" aria-expanded="false">' + openLabel() + "</button>"
-        + '<div class="gh-mem-box" hidden>'
+        + '<div class="gh-mem-row">' + (perks ? '<button type="button" class="gh-mem-open" aria-expanded="false">' + openLabel() + "</button>" : "")
+        + '<a class="gh-mem-join" href="' + MEMBERSHIP + '" target="_blank" rel="noopener"' + (saved() ? " hidden" : "") + ">月額メンバーになる</a></div>"
+        + (!perks ? "" : '<div class="gh-mem-box" hidden>'
         + "<p>合言葉は、OFUSEの限定投稿にあります。</p>"
         + '<form class="gh-sup-code"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="メンバーの合言葉" aria-label="メンバーの合言葉"><button type="submit">入れる</button></form>'
         + '<div class="gh-sup-msg" aria-live="polite"></div>'
         + '<div class="gh-sup-note"><p>その月は、全部のゲームで使えます。</p><p><a href="' + RULES + '" target="_blank" rel="noopener">月額メンバーシップの決まり</a></p></div>'
-        + "</div>";
+        + "</div>");
+      el.querySelector(".gh-mem-join").addEventListener("click", function () { if (window.ghTrack) window.ghTrack("support", { type: "month_title" }); });
+      quiet(el);
+      if (!perks) return;
       var btn = el.querySelector(".gh-mem-open"), box = el.querySelector(".gh-mem-box");
       btn.addEventListener("click", function () {
         box.hidden = !box.hidden;
@@ -162,7 +173,6 @@
         if (!box.hidden && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
       });
       bindCode(el);
-      quiet(el);
     });
   }
   function openLabel() { return saved() ? "合言葉を入れ直す" : "★ 月額メンバーの方はこちら"; }
@@ -189,6 +199,7 @@
   window.addEventListener("gh-member", function () {
     [].forEach.call(document.querySelectorAll(".gh-sup-now, .gh-mem-now"), function (n) { n.innerHTML = nowLine(); });
     [].forEach.call(document.querySelectorAll(".gh-mem-open"), function (b) { b.textContent = openLabel(); });
+    [].forEach.call(document.querySelectorAll(".gh-mem-join"), function (a) { a.hidden = !!saved(); });
   });
 
   // 入口サイトの「遊んだ」の印のために、開いたゲームを覚えておく（gunhana.com/<ゲーム名>/ のときだけ。中身はゲーム名と日時だけ）
