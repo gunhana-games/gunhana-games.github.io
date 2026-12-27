@@ -74,7 +74,7 @@
   #ui a, #ui button { pointer-events: auto; }
   #ui header { position: absolute; left: calc(var(--n) * 50); right: calc(var(--n) * 50); top: calc(var(--n) * 26); height: calc(var(--n) * 50); display: flex; align-items: center; }
   .logo { font-size: calc(var(--n) * 34); font-weight: 900; }
-  .tabs { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: calc(var(--n) * 30); font-size: calc(var(--n) * 20); font-weight: 800; white-space: nowrap; }
+  .tabs { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: calc(var(--n) * 18); font-size: calc(var(--n) * 18); font-weight: 800; white-space: nowrap; }
   .tabs button { padding: calc(var(--n) * 6) 0; text-shadow: inherit; }
   .underline { position: absolute; left: 0; bottom: -2px; height: 2px; border-radius: 2px; background: #fff; transition: transform .6s cubic-bezier(.65,0,.35,1), width .6s cubic-bezier(.65,0,.35,1); }
   .about { margin-left: auto; font-size: calc(var(--n) * 20); font-weight: 800; }
@@ -90,7 +90,7 @@
     #ui header { left: 20px; right: 20px; top: 16px; height: 40px; }
     .logo { font-size: 20px; }
     .about { font-size: 14px; }
-    .tabs { top: 52px; gap: 8px; font-size: 10.5px; }
+    .tabs { top: 52px; gap: min(5px, 1.3vw); font-size: min(10px, 2.6vw); }
     .scroll { font-size: 11px; bottom: 4px; }
     .play { font-size: 15px; bottom: 28px; padding: 10px 22px; }
     .arrow { bottom: 24px; width: 48px; height: 48px; }
