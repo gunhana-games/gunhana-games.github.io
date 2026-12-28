@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja" data-live="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>堀大輔さんに、祝ってもらおう。｜ぐんはなゲームズ</title>
+<meta name="description" content="3つのゲームの1位を、堀大輔さんのメッセージ動画で祝ってもらうイベント。参加は無料です。">
+<link rel="canonical" href="https://gunhana.com/event/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ぐんはなゲームズ">
+<meta property="og:title" content="堀大輔さんに、祝ってもらおう。">
+<meta property="og:description" content="3つのゲームの1位を、堀大輔さんのメッセージ動画で祝ってもらうイベント。参加は無料です。">
+<meta property="og:url" content="https://gunhana.com/event/">
+<meta property="og:image" content="https://gunhana.com/event/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/hori-dash.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="event.css">
+</head>
+<body>
+<header class="gbar"><a class="gbar-logo" href="/index.html"><img src="img/dragon.svg" alt="" width="40" height="40">ぐんはなゲームズ</a><nav class="gbar-nav" aria-label="サイトのメニュー"><a href="/index.html#list">ゲーム一覧</a><a href="/games/index.html">ゲーム紹介</a><a href="/numbers.html">ランキング</a><a href="/records.html">わたしの記録</a></nav><a class="gbar-cheer" href="/index.html#support"><i>♥</i> 応援する</a><a class="gbar-x" href="https://x.com/gunhana_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span>フォロー</span></a></header><section class="ev-hero">
+  <picture><source media="(max-width:760px)" srcset="img/hero_tall.jpg"><img src="img/hero_wide.jpg" alt="ちょうちんの並ぶ夜の商店街を走る、ホリダッシュの主人公"></picture>
+  <div class="maku" aria-hidden="true"></div>
+  <div class="ev-hero-in">
+    <p class="ev-date" id="heroDate"></p>
+    <h1><span>堀大輔さんに、</span><span>祝ってもらおう。</span></h1>
+    <p class="ev-lead"><span>3つのゲームの1位を、</span><span>メッセージ動画で祝ってもらいます。</span></p>
+    <p class="ev-cta"><a class="gbtn ev-big" id="toRank" href="#rank"></a><a class="gbtn ev-ghost" id="cheer" href="#support">♥ 応援する</a></p>
+  </div>
+</section>
+
+<section class="board" aria-label="いまの進み具合">
+  <div class="in board-top">
+    <p class="now"><small>いまの合計</small><b id="now">0</b><i>円</i></p>
+    <p class="left"><small id="leftK">しめきりまで</small><b id="left">60</b><i id="leftU">日</i></p>
+  </div>
+  <div class="road" id="road">
+    <div class="sky" aria-hidden="true"><i id="dawn"></i><b id="sun"></b></div>
+    <div class="lamps" id="lamps"></div>
+    <img class="futon" id="futon" src="img/futon.png" alt="">
+    <span class="runner" id="runner"></span>
+    <div class="ground"></div>
+  </div>
+  <div class="in"><p class="board-msg" id="msg"></p><p class="board-note">夜が明けるまでに、ゴールへ。</p><p class="as-of" id="asOf"></p>
+    <p class="board-about"><span>応援の合計が16万6000円に届いたら、堀大輔さんのメッセージ動画を申し込みます。</span><span>祝ってもらうのは、しめきりの日に1位だった3人です。</span></p></div>
+</section>
+<svg class="hem" viewBox="0 0 1200 92" preserveAspectRatio="none" aria-hidden="true"><path class="h0" d="M0 66C82 92 248 86 330 60C388 86 502 96 560 70C646 96 819 89 905 63C979 89 1126 94 1200 68V0H0Z"/><path class="h1" d="M0 52C82 78 248 72 330 46C388 72 502 82 560 56C646 82 819 75 905 49C979 75 1126 80 1200 54V0H0Z"/><path class="h2" d="M0 40C82 66 248 60 330 34C388 60 502 70 560 44C646 70 819 63 905 37C979 63 1126 68 1200 42"/></svg>
+
+<section class="film" aria-labelledby="filmH">
+  <div class="in">
+    <h2 id="filmH">30秒でわかるイベント</h2>
+    <video src="img/event.mp4" poster="img/event.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="イベントの紹介動画（29秒、音あり）"></video>
+    <p>「上位3名」は、3つのゲームの1位の3人のことです。<br>メッセージ動画の制作には、ご本人の承諾が必要です。</p>
+    <p class="film-c">曲：Scott Buckley「Titan」「Juggernaut」（<a href="https://www.scottbuckley.com.au/" target="_blank" rel="noopener">scottbuckley.com.au</a>、<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>、編集して使用）</p>
+  </div>
+</section>
+
+<section class="news" id="news" aria-label="お知らせ" hidden><div class="in"><h2>お知らせ</h2><ul id="newsList"></ul></div></section>
+
+<section class="ask" id="rank">
+  <div class="in">
+    <div class="ask-head">
+      <h2 id="askH"></h2>
+      <img src="img/dragon.svg" alt="" width="190" height="190">
+    </div>
+    <p class="ask-lead" id="askLead"></p>
+    <ul class="kan" id="kan"></ul>
+    <div class="join" id="join">
+      <h3>参加方法</h3>
+      <ol class="steps">
+        <li><b>遊ぶ</b>記録は自動で送られます。無料で、何度でも挑戦できます。</li>
+        <li><b>順位が出る</b>3位までに入ったら、ニックネームを残せます。確認コードも出るので、保存してください。</li>
+        <li><b>しめきりの日に1位なら当選</b>堀大輔さんのメッセージ動画で、祝ってもらいます。</li>
+      </ol>
+      <p class="join-note">応援しなくても参加できます。応援しても、順位は上がりません。<br><a href="kiyaku.html">参加方法と参加規約をくわしく見る →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="prize">
+  <div class="in">
+    <div class="hang" id="hang" aria-hidden="true"></div>
+    <h2><span>ちょうちんが灯ると</span><span>エンドレスモードが開く</span></h2>
+    <p>どこまでも続けて遊べるモードです。<br>応援の合計で、1つずつ順番に開きます。掘りダイスとホリダイブは、クリアした人の数もそろうと開きます。開いたら、全員が無料で遊べます。</p>
+    <ol class="gifts" id="gifts"></ol>
+    <div class="play">
+      <video id="play" src="img/play.mp4" poster="img/play.jpg" width="480" height="854" muted loop playsinline preload="none" aria-label="ホリダッシュのプレイ画面"></video>
+      <div><h3>巨大な布団から逃げるゲーム</h3><p>合計が25%に届くと、エンドレスモードが開きます。<br>ゲームは、今すぐ無料で遊べます。</p><a class="gbtn" href="https://gunhana.com/hori-dash/" target="_blank" rel="noopener">▶ ホリダッシュを遊ぶ</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="thanks" id="thanks">
+  <div class="in">
+    <h2><span>応援してくれた人も、</span><span>いっしょに祝おう</span></h2>
+    <p>祝ってもらえるのは、1位の3人だけではありません。<br>100円でも月額でも、期間中に応援してくれた人みんなに、3つのお礼があります。</p>
+    <ul class="gift3">
+      <li><h3>名前がのこる</h3><p>このページに、ニックネームをのせます。<br>イベントが終わっても、消しません。</p></li>
+      <li><h3>動画での一言</h3><p>応援してくれたみなさんへの一言も、堀大輔さんにお願いします。<br>言ってもらえるかは、ご本人しだいです。</p></li>
+      <li class="hp"><img src="img/happi.jpg" alt="背中に「祝」と書かれた赤いはっぴを着た、ホリダッシュの主人公" loading="lazy" width="480" height="480"><div><h3>お祝いのはっぴ</h3><p>ここだけの服です。3つのゲームで着られます。支援した直後の画面に、合言葉が出ます。月額メンバーの人は、合言葉なしで着られます。</p></div></li>
+    </ul>
+    <h3 class="pp-h">いっしょに祝う人たち</h3>
+    <ul class="people" id="people"></ul>
+    <p class="pp-note">のせてほしい人は、支援する時のレターに「名前掲載：ニックネーム」と書いてください。匿名でも大丈夫です。<br>月額メンバーの人は、今月の合言葉とニックネームを、<a href="https://x.com/gunhana_games" target="_blank" rel="noopener">XのDM</a>で送ってください。<br>金額は出しません。週に1回くらい、まとめてのせます。</p>
+  </div>
+</section>
+
+<section class="sup" id="support">
+  <div class="in">
+    <h2>支援の方法</h2>
+    <p id="supNote"></p>
+    <ul class="ways">
+      <li><div><h3>メンバーシップ</h3><p>毎月の応援です。月550円から選べます。<br>ゲームで使えるメンバー限定のおまけも付きます。</p></div><a class="gbtn" href="https://ofuse.me/gunhana_games?tab=memberships" target="_blank" rel="noopener">★ 月額メンバーになる</a></li>
+      <li><div><h3>1回だけ支援</h3><p>好きな金額で、1回だけ応援できます。</p></div><a class="gbtn" href="https://ofuse.me/gunhana_games/letter" target="_blank" rel="noopener">♥ 1回だけ支援する</a></li>
+      <li><div><h3>レターだけ</h3><p>レターだけでも応援になります。よろしくお願いします。<br>お金をつけずに、無料で送れます。</p></div><a class="gbtn" href="https://ofuse.me/gunhana_games/letter" target="_blank" rel="noopener">✉ レターを送る</a></li>
+    </ul>
+    <p class="ways-note">どれも「OFUSE」という外部サービスのページが開きます。</p>
+    <div class="share"><h3>広めるだけでも応援になります</h3><p><a class="gbtn" id="shareX" target="_blank" rel="noopener">Xでこのページを広める</a><button class="gbtn" type="button" id="copyUrl">ページのURLをコピー</button></p></div>
+  </div>
+</section>
+
+<section class="rule">
+  <div class="in">
+  <h2>しめきりの後</h2>
+  <ol class="flow">
+    <li><b>記録を確かめる</b>3位までの記録を、ぐんはなが見ます。</li>
+    <li><b>1位を発表</b>しめきりから7日以内に、このページとXで発表します。</li>
+    <li><b>1位の人から連絡</b>発表から7日以内に、XのDMで確認コードを送ってください。返事が届くように、DMを開放しておいてください。</li>
+    <li><b>動画を申し込む</b>届く時期は、先方しだいです。</li>
+    <li><b>Xで公開</b>ぐんはなゲームズのXにのせます。</li>
+  </ol>
+
+  <h2 class="mt">よくある質問</h2>
+  <div class="qa">
+    <details><summary>お金はかかる？</summary><p>かかりません。遊ぶのも、順位に入るのも無料です。通信料だけは、自分の負担になります。</p></details>
+    <details><summary>応援すると、順位で有利になる？</summary><p>なりません。月額メンバーの人も、同じ条件で競います。</p></details>
+    <details><summary>Xをやっていなくても参加できる？</summary><p>できます。順位は、ゲームの中だけで決まります。ただ、1位になった時の連絡は、XのDMだけです。</p></details>
+    <details><summary>何回でも挑戦できる？</summary><p>できます。いちばん良い記録だけが残ります。</p></details>
+    <details><summary>確認コードをなくした</summary><p>記録を出した時と同じブラウザで、同じゲームをもう一度遊んでください。終わった画面に、また出ます。ブラウザの履歴やデータを消すと、出せなくなります。</p></details>
+    <details><summary>スマホとパソコンの両方で遊んだ</summary><p>別の人として順位に出ます。コードも別になります。Xの中で開いた時と、SafariやChromeで開いた時も同じです。</p></details>
+    <details><summary>通信が切れて、順位が出なかった</summary><p>「もう一度送る」を押してください。閉じてしまっても、同じブラウザで次にゲームを開いた時に送り直します。しめきりを過ぎると、送れません。</p></details>
+    <details><summary>名前を変えたい、記録を消したい</summary><p>名前は、遊び終わった画面で変えられます。記録を消したい時は、確認コードを送ってください。</p></details>
+    <details><summary>連絡先は？</summary><p><a href="https://x.com/gunhana_games" target="_blank" rel="noopener">XのDM</a>へ送ってください。</p></details>
+  </div>
+
+  <h2 class="mt">イベントの決まり</h2>
+  <dl class="rules">
+    <dt>期間</dt><dd id="ruleDate"></dd>
+    <dt>数える金額</dt><dd>期間中にOFUSEで届いた応援の合計です。<br>1回の応援と、月額の応援の両方を数えます。</dd>
+    <dt>手数料</dt><dd>OFUSEの手数料で足りなくなる分は、ぐんはなが出します。</dd>
+    <dt>祝ってもらう人</dt><dd>3つのゲームの、しめきりの日の1位です。1人ずつ、3人になります。<br>順位と名前の決まりは、<a href="kiyaku.html">参加規約</a>にあります。</dd>
+    <dt>早く届いたら</dt><dd>順位のしめきりの日を決めて、このページとXでお知らせします。</dd>
+    <dt>届いたら</dt><dd>ぐんはなが、メッセージ動画を申し込みます。<br>1位の3人の名前を呼んで祝ってもらえるよう、お願いします。応援してくれたみなさんへの一言も、お願いします。<br>動画の中身は、最後は先方が決めます。<br>届いた動画は、ぐんはなゲームズのXで公開します。</dd>
+    <dt>届かなかったら</dt><dd>申し込みはしません。まだ開いていないエンドレスモードも、開かないまま終わります。<br>1位の3人は、ぐんはなの竜が代わりに動画で祝います。<br>届いた応援は、次のゲームの制作費に使います。</dd>
+    <dt>申し込みを断られたら</dt><dd>1位の3人は、ぐんはなの竜が祝います。このページでお知らせします。</dd>
+    <dt>応援のお礼</dt><dd>期間中にOFUSEで応援してくれた人が対象です。はっぴは、着た時の見た目が変わるだけで、点は変わりません。もらった後は、イベントが終わっても使えます。<br>目標に届かなくても、名前とはっぴは、なくなりません。</dd>
+    <dt>返金</dt><dd>OFUSEの決まりに従います。</dd>
+    <dt>未成年の方</dt><dd>保護者の方に確かめてから、応援してください。</dd>
+  </dl>
+  <p class="unofficial">このイベントは、ぐんはなゲームズが開くものです。<br>堀大輔さんご本人や、関係する団体が開くものではありません。</p>
+  </div>
+</section>
+<a class="gbtn stick" id="stick" href="#support" hidden>♥ 応援する</a>
+
+<footer class="gfoot">
+    <a class="gfoot-logo" href="/index.html"><img src="img/dragon.svg" alt="" width="46" height="46">ぐんはなゲームズ</a>
+    <ul class="sns sns-foot" aria-label="SNS"><li><a href="https://x.com/gunhana_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>X</a></li><li><a href="https://www.youtube.com/@gunhana_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm5 3.8v6.4l5.6-3.2z"/></svg>YouTube</a></li><li><a href="https://www.tiktok.com/@gunhana_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3h3c.3 2.300 1.700 3.700 4 4v3c-1.500 0-2.800-.4-4-1.200V15a6 6 0 1 1-6-6h1v3.100h-1A2.900 2.900 0 1 0 13 15z"/></svg>TikTok</a></li><li><a href="https://www.instagram.com/gunhana_games/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.200A2.800 2.800 0 0 0 4.200 7v10A2.800 2.800 0 0 0 7 19.800h10a2.800 2.800 0 0 0 2.800-2.800V7A2.800 2.800 0 0 0 17 4.200zm5 2.900a4.900 4.900 0 1 1 0 9.800 4.900 4.900 0 0 1 0-9.800zm0 2.200a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400zm5.200-3.700a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg>Instagram</a></li></ul>
+    <nav class="gfoot-links">
+      <a href="/games/index.html">ゲーム紹介</a>
+      <a href="/howto.html">ゲームの遊び方</a>
+      <a href="/news.html">更新情報</a>
+      <a href="/numbers.html">ランキング</a>
+      <a href="/records.html">わたしの記録</a>
+      <a href="/stream.html">配信・実況する方へ</a>
+      <a href="/about.html">運営について</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+      <a href="/membership.html">月額メンバーシップの決まり</a>
+      <a href="/contact.html">お問い合わせ</a>
+      <a href="/credits.html">使用素材</a>
+    </nav>
+    <p class="gfoot-copy">© 2026 ぐんはなゲームズ</p>
+  </footer>
+<script>
+// イベントの数字は、ここだけ直す
+const EVENT = {
+  goal: 166000,
+  days: 62,               // 期間（日）
+  dateText: '2026年12月28日〜2027年2月28日',
+  // ↓ 本番で使う所。始まる時に入れて、週に1回くらい now・clear・asOf を直す
+  api: 'https://rank.gunhana.workers.dev',                // 順位のサーバーの場所
+  rank: true,             // 順位の記録が始まったら true（サーバーと、ゲームの部品が動いてから）
+  open: '2026-12-28T20:00:00+09:00', close: '2027-02-28T23:59:59+09:00',   // 例 '2027-01-10T00:00:00+09:00'。早く届いたら close を直す
+  now: 0, asOf: '12月28日',       // 応援の合計と、数えた日（例 '1月12日'）
+  clear: {},              // クリアした人の数。例 { '掘りダイス': 310, 'ホリダイブ': 120 }
+  people: [],             // いっしょに祝う人たち（レターで「名前を載せたい」と書いてくれた人。届いた順）。例 ['ねこまる', 'たこやき']
+  winners: null,          // 発表の時に入れる。例 { 'ホリダッシュ': ['ゆき★', '1,284,300点'], … }
+  news: [['12月28日', 'イベントを始めました。まずはホリダッシュから。掘りダイスとホリダイブの順位は、ゲームの公開に合わせて始めて、ここでお知らせします。']],               // お知らせ。例 [['1月12日', '順位のサーバーを直しました。']]
+  page: 'https://gunhana.com/event/',
+  mode: 'エンドレスモード',
+  gifts: [                // この順に開く（ユーザー決定）。people＝クリアした人数も条件。soon＝ホームページにまだ載せていないゲーム（載せたら消す）
+    { at: 0.25, name: 'ホリダッシュ', img: 'img/gift_dash.jpg', url: 'https://gunhana.com/hori-dash/' },
+    { at: 0.50, name: '掘りダイス', img: 'img/gift_dice.jpg', url: 'https://gunhana.com/hori-dice/', people: 1000, soon: true },
+    { at: 0.75, name: 'ホリダイブ', img: 'img/gift_dive.jpg', url: 'https://gunhana.com/hori-dive/', people: 1000, soon: true },
+  ],
+  // 今の順位（見本用に作った名前と数字。本番では、順位のサーバーから読む）
+  ranks: [
+    { name: 'ホリダッシュ', id: 'hori-dash', img: 'img/rank_dash.jpg', url: 'https://gunhana.com/hori-dash/', top: [] },
+    { name: '掘りダイス', id: 'hori-dice', img: 'img/rank_dice.jpg', url: 'https://gunhana.com/hori-dice/', top: [] },
+    { name: 'ホリダイブ', id: 'hori-dive', img: 'img/rank_dive.jpg', url: 'https://gunhana.com/hori-dive/', top: [] },
+  ],
+};
+const SCENES = {};
+
+const $ = id => document.getElementById(id), yen = n => n.toLocaleString('ja-JP');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LIVE = document.documentElement.dataset.live === '1', esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+// 本番の今の場面。見本では、下のボタンで選んだ場面
+function scene() {
+  if (!LIVE) return SCENES[cur];
+  const t = Date.now(), a = Date.parse(EVENT.open), z = Date.parse(EVENT.close), hit = EVENT.now >= EVENT.goal;
+  const st = !(t >= a) ? 'before' : t >= z ? (EVENT.winners ? (hit ? 'end' : 'miss') : 'check') : hit ? 'done' : 'open';
+  return { now: EVENT.now, clear: EVENT.clear, left: Math.max(0, Math.min(EVENT.days + 2, Math.ceil((z - t) / 864e5)) || 0), st };
+}
+async function load() {   // 今の順位と、しめきりを読む
+  await Promise.all(EVENT.ranks.map(async g => {
+    try { const x = await (await fetch(EVENT.api + '/top?game=' + g.id)).json(); g.top = x.list.slice(0, 3).map(r => [r.name, r.score.toLocaleString('ja-JP') + x.unit]); g.bad = false; }
+    catch (e) { g.bad = true; }
+    if (EVENT.winners && EVENT.winners[g.name]) { g.top = [EVENT.winners[g.name]]; g.bad = false; }
+  })); draw();
+}
+let cur = '途中', shown = 0, raf = 0;
+
+function count(to) {
+  cancelAnimationFrame(raf);
+  if (still || document.hidden) { shown = to; $('now').textContent = yen(to); return; }
+  const from = shown, t0 = performance.now();
+  (function f(t) {
+    const k = Math.min(1, Math.max(0, (t - t0) / 1000)), e = 1 - Math.pow(1 - k, 3);
+    shown = Math.round(from + (to - from) * e); $('now').textContent = yen(shown);
+    if (k < 1) raf = requestAnimationFrame(f);
+  })(t0);
+}
+
+function draw() {
+  const s = scene(), p = Math.min(1, s.now / EVENT.goal), W = $('road').clientWidth, wide = W > 760, startX = W * (wide ? 0.18 : 0.25), goalX = W * (wide ? 0.93 : 0.9);
+  const at = q => startX + (goalX - startX) * q, time = Math.min(1, Math.max(0, 1 - s.left / EVENT.days));   // 道の上の場所（0＝スタート、1＝ゴール）と、過ぎた時間（0〜1）
+  const next = EVENT.gifts.find(g => p < g.at);
+  const over = s.st === 'end' || s.st === 'miss' || s.st === 'check', cl = g => (s.clear && typeof s.clear === 'object' ? s.clear[g.name] : s.clear) || 0;
+  const lit = g => p >= g.at && (!g.people || cl(g) >= g.people);   // 金額と、クリアした人数の両方がそろった時に開く
+  count(s.now);
+  $('heroDate').textContent = { before: '開催予定', open: '開催中', done: '目標に届きました', check: '記録を確かめています', end: '1位が決まりました', miss: '終了しました' }[s.st];
+  $('leftK').textContent = s.st === 'before' ? '期間は' : over ? 'しめきり' : s.st === 'done' ? '順位のしめきりまで' : 'しめきりまで';
+  $('left').textContent = s.st === 'before' ? '2' : over ? '終了' : s.left;
+  $('leftU').textContent = s.st === 'before' ? 'か月' : over ? '' : '日';
+  $('msg').textContent = s.st === 'before' ? '目標は16万6000円。開始日が決まったら、お知らせします。'
+    : s.st === 'done' ? '届きました。1位の争いは、しめきりの日まで続きます。'
+    : s.st === 'check' ? 'しめきりました。1位の記録を確かめています。'
+    : s.st === 'end' ? '1位の3人が決まりました。動画を申し込みます。'
+    : s.st === 'miss' ? '朝になりました。布団に、つかまりました。'
+    : next ? `次の特典まで、あと${yen(Math.ceil(EVENT.goal * next.at) - s.now)}円` : `目標まで、あと${yen(EVENT.goal - s.now)}円`;
+  document.querySelector('.board-note').hidden = s.st === 'done' || over;
+  $('lamps').innerHTML = EVENT.gifts.map(g => `<div class="lamp${p >= g.at ? ' on' : ''}" style="left:${at(g.at)}px"><span>${g.at * 100}%</span></div>`).join('')
+    + `<div class="lamp${p >= 1 ? ' on' : ''}" style="left:${goalX}px"><span>目標</span></div>`;
+  // 空＝残り日数（夜から朝へ）。金額とは関係なく進む
+  $('dawn').style.opacity = Math.pow(time, 1.6);
+  $('sun').style.left = goalX + 'px'; $('sun').style.transform = `translate(-50%, ${100 - 55 * Math.max(0, (time - 0.85) / 0.15)}%)`;
+  // 走る人＝集まった金額だけで決まる。布団＝スタートの後ろから顔を出すだけで、期間中は人を追い越さない
+  const run = $('runner'), rw = run.clientHeight * RATIO, x = Math.min(W - rw - 4, at(p) - rw / 2);
+  run.style.setProperty('--rw', rw + 'px'); const far = Math.abs(x - (parseFloat(run.style.left) || 0)) / W, sec = 1 + 1.8 * far;
+  run.style.transitionDuration = sec + 's'; run.style.animationIterationCount = Math.ceil(sec / 0.6);
+  if (run.style.left !== x + 'px') { run.style.animation = 'none'; run.offsetWidth; run.style.animation = ''; } run.style.left = x + 'px';   // 位置が動く時だけ走る
+  const fu = $('futon'), fw = fu.clientHeight * (fu.naturalWidth / fu.naturalHeight || 3);
+  const nose = s.st === 'miss' ? x + rw * 0.8 : (startX - rw / 2 - 6) * time;   // 布団の先っぽ。いちばん出ても、スタートに立つ人の手前まで
+  fu.style.left = (nose - fw) + 'px';
+  $('gifts').innerHTML = EVENT.gifts.map(g => { const on = lit(g);
+    return `<li class="${on ? 'on' : ''}"><strong>${g.name}</strong><small>${EVENT.mode}<br>${yen(Math.ceil(EVENT.goal * g.at))}円${g.people ? `と、<br>クリアした人${yen(g.people)}人で${on ? '開きました' : `開きます<br>いま${yen(cl(g))}人`}` : on ? 'で開きました' : 'で開きます'}</small>${g.soon ? '<em class="soon">近日公開</em>' : g.url ? `<a href="${g.url}" target="_blank" rel="noopener">ゲームを遊ぶ →</a>` : ''}</li>`; }).join('');
+  // 上の場面から垂れるちょうちん。届くと明かりが入り、中にそのゲームの絵が出る
+  $('hang').innerHTML = EVENT.gifts.map(g => `<div class="chochin${lit(g) ? ' on' : ''}"><div class="pic">${lit(g) && g.img ? `<img class="full" src="${g.img}" alt="">` : `<b>${g.at * 100}%</b>`}</div></div>`).join('');
+  const wait = LIVE && !EVENT.rank && !over;   // 順位の記録がまだ
+  $('askH').innerHTML = (s.st === 'check' ? ['記録を', '確かめています'] : over ? ['1位の3人が', '決まりました'] : s.st === 'before' || wait ? ['1位になって', '祝ってもらおう'] : ['今の1位は', 'この人']).map(t => `<span>${t}</span>`).join('');
+  $('askLead').textContent = s.st === 'check' ? '下は、しめきりの時の順位です。確かめてから発表するので、変わることがあります。' : s.st === 'miss' ? '目標には届きませんでした。3人は、ぐんはなの竜が動画で祝います。' : s.st === 'end' ? '堀大輔さんのメッセージ動画で、祝ってもらいます。'
+    : wait && s.st !== 'before' ? '3つのゲームの1位を、1人ずつ祝ってもらいます。順位の記録は、準備ができしだい始めます。それまでに遊んだ分は数えません。'
+    : s.st === 'before' ? '3つのゲームの1位を、1人ずつ祝ってもらいます。順位の記録は、開始日から始まります。それまでに遊んだ分は数えません。' : 'しめきりの日に1位だった人を、祝ってもらいます。';
+  $('kan').innerHTML = EVENT.ranks.map(g => { const soon = EVENT.gifts.find(q => q.name === g.name).soon, none = s.st === 'before' || wait || s.none || !g.top.length, [one, ...rest] = g.top.map(([n, p]) => [n && esc(n), esc(p)]);
+    if (g.bad && !(LIVE && soon)) return `<li class="yet"><img src="${g.img}" alt=""><h3>${g.name}</h3><p class="who">読みこめません</p><p class="pt">少し待って、開き直してください</p></li>`;
+    return `<li class="${none ? 'yet' : ''}">${g.img ? `<img src="${g.img}" alt="">` : ''}<h3>${g.name}</h3>`
+      + (none ? s.st === 'before' || wait || (LIVE && soon) ? `<p class="who">${soon ? '近日公開' : '公開中'}</p><p class="pt">${s.st === 'before' ? '順位は、開始日から' : soon ? '順位も、その時から' : '順位は、準備中'}</p>` : '<p class="who">まだいません</p><p class="pt">最初の1位になれます</p>'
+        : `<small>${s.st === 'check' ? 'しめきりの時の1位' : over ? '1位' : '今の1位'}</small><p class="who">${one[0] || '名前なし'}</p><p class="pt">${one[1]}</p>${over ? '' : `<ol start="2">${rest.map(([n, p], i) => `<li><i>${i + 2}位</i><span>${n || '名前なし'}</span><b>${p}</b></li>`).join('')}</ol>`}`)
+      + (over || s.st === 'before' || (LIVE && soon) ? '' : `<a class="gbtn" href="${g.url}" target="_blank" rel="noopener">${wait ? '▶ 遊ぶ' : '▶ 1位をねらう'}</a>`) + '</li>'; }).join('');
+  $('people').innerHTML = EVENT.people.length ? EVENT.people.map(n => `<li>${esc(n)}</li>`).join('') : '<li class="none">最初の1人を、待っています</li>';
+  $('join').hidden = over;
+  document.querySelector('.ev-cta').hidden = over; stick();
+  $('toRank').textContent = s.st === 'before' || wait ? '参加方法を見る' : '▶ 1位をねらう'; $('toRank').href = s.st === 'before' || wait ? '#join' : '#rank';
+  $('cheer').hidden = s.st !== 'open';
+  $('supNote').textContent = s.st === 'before' ? 'イベントの合計に入るのは、始まってからの支援です。' : s.st !== 'open' ? 'イベントの合計の受付は終わりました。ゲームづくりの応援は、いつでも受け付けています。' : 'メンバーシップと1回だけの支援が、イベントの合計に入ります。';
+  $('ruleDate').innerHTML = `開始から2か月です。<br>${EVENT.dateText}です。`;
+  $('asOf').textContent = LIVE ? (EVENT.asOf && s.st !== 'before' ? EVENT.asOf + 'に数えた金額です。' : '') : s.st === 'before' ? '' : '1月12日に数えた金額です。';
+  if ($('bandNow')) $('bandNow').textContent = `いま ${yen(s.now)}円`;
+  document.querySelectorAll('.mock button').forEach(b => b.setAttribute('aria-pressed', b.textContent === cur));
+}
+
+// 「応援する」：スマホで、最初の画面のボタンが見えなくなったら下に出す
+function stick() { const c = document.querySelector('.ev-cta'); $('stick').hidden = scene().st !== 'open' || (q => q.top < innerHeight && q.bottom > 0)($('support').getBoundingClientRect()) || c.getBoundingClientRect().bottom > 60; }
+addEventListener('scroll', stick, { passive: true });
+// ちょうちんは、見えた時に一度だけゆれる。プレイ画面は、見えている間だけ動く
+const see = (el, f, t) => new IntersectionObserver(es => f(es[es.length - 1].isIntersecting), { threshold: t }).observe(el);
+let swung = false;
+see($('hang'), v => { if (v && !swung) { swung = true; $('hang').classList.add('sway'); setTimeout(() => $('hang').classList.remove('sway'), 4600); } }, 0.5);
+if (still) $('play').controls = true; else see($('play'), v => { if (v) $('play').play().catch(() => {}); else $('play').pause(); }, 0.3);
+
+let RATIO = 1;
+const im = new Image(); im.onload = () => { RATIO = im.width / 4 / im.height; draw(); }; im.src = 'img/run.png';
+$('futon').addEventListener('load', draw); addEventListener('resize', draw);
+if (!LIVE) for (const k in SCENES) { const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.onclick = () => { cur = k; draw(); }; $('mock').append(b); }
+let tt; document.addEventListener('click', e => { const a = e.target.closest('[data-mock]'); if (!a) return; e.preventDefault();
+  document.querySelector('.toast')?.remove(); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = `見本なので動きません。本番では、${a.dataset.mock}が開きます。`; document.body.append(d); clearTimeout(tt); tt = setTimeout(() => d.remove(), 2600); });
+// お知らせと、広める
+if (EVENT.news.length) { $('news').hidden = false; $('newsList').innerHTML = EVENT.news.map(([d, t]) => `<li><b>${esc(d)}</b>${esc(t)}</li>`).join(''); }
+$('shareX').href = 'https://x.com/intent/post?text=' + encodeURIComponent('堀大輔さんに、祝ってもらおう。\n3つのゲームの1位を、メッセージ動画で祝ってもらうイベント。\n\n' + EVENT.page);
+$('copyUrl').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(EVENT.page); } catch (e) { ok = false; } $('copyUrl').textContent = ok ? 'コピーしました' : EVENT.page; };
+if (LIVE) { EVENT.ranks.forEach(g => g.top = []); draw(); if (EVENT.api) { load(); setInterval(() => { if (!document.hidden) load(); }, 120000); } } else draw();
+</script>
+<!-- アクセス解析ここから -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-50PH44ZQKQ"></script>
+<script>
+// アクセス解析（Google アナリティクス）。数えるもの：
+//   select_game … ゲームへのリンクを押した（game: どのゲーム、place: どのボタン）
+//   author_x … 作者のX   support … OFUSEで応援する
+(function () {
+  if (location.protocol === 'file:') return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-50PH44ZQKQ');
+  addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var m = a.href.match(/^https:\/\/gunhana\.com\/([a-z0-9-]+)\/?$/);
+    var place = a.id || (a.className || '').split(' ').pop() || 'link';
+    if (m) gtag('event', 'select_game', { game: m[1], place: place });
+    else if (/x\.com\/gunhana_games/.test(a.href)) gtag('event', 'author_x', { place: place });
+    else if (/ofuse\.me/.test(a.href)) gtag('event', 'support', { place: place });
+  }, true);
+})();
+</script>
+<!-- アクセス解析ここまで -->
+</body>
+</html>

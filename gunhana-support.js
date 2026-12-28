@@ -16,12 +16,16 @@
        （結果画面まで遊ばなくても、合言葉を入れられるように）
        となりに「月額メンバーになる」（OFUSEのプランのページ）も出る。合言葉を入れた人には出さない
        おまけ（GH_PERKS）がないゲームでは、「月額メンバーになる」だけが出る
+     - イベントに出ているゲームは <div data-gh-member data-gh-event></div> と書く。期間中（EVENT の open〜close）だけ、イベントの案内と、大きな「支援する」「メンバーになる」に変わる
    ============================================================ */
 (function () {
   var SUPPORTERS = [];   // 例：["ねこまる", "たこやき"]
   var LETTER = "https://ofuse.me/gunhana_games/letter";
   var MEMBERSHIP = "https://ofuse.me/gunhana_games?tab=memberships";
   var MEMBER_CODES = {"2026-12": ["28fd34fdb441627367ef5cebf59eb62142c05e686d5455e923e9cd568c0e3489", "ce094cea1c83b69cea940ffcd5ea7e0c4563afcf50f3df5b16d1459c4671183c", "7af495a8ae593fa3b536be8f7d8a5d7def855e3b72d16fd0843d0bce3dcaa323"], "2027-01": ["223549e1efbb8eb6ff7edf79919c273424819b80132224718903eb57fc447e6f", "478f24a10336c4171fea80d6d415457d12fd6d67be619816151ce29d3486d6c9", "f6726e5c3dfad0370597a7388205ec683c04da7cb11179aa48e7fca66a3bc4db"]};   // 例：{"2026-12": ["（月550円のハッシュ）", "（月1,100円のハッシュ）", "（月3,300円のハッシュ）"]}
+  var GIFT_CODES = ["8c646f3ea0b6c9d95b76671108b0ad98c130d8969573ab03c412308addfd09cd"], GKEY = "gunhana-gift";   // イベントで応援してくれた人のお礼（2026-12-28〜2027-02-28）。一度入れたら、ずっと使える。ゲーム側は window.ghMember.gift() で見る。GH_GIFT（文）を置いたゲームだけ、入口の名前が「合言葉を入れる」になる
+  var EVENT = { open: "2026-12-28T20:00:00+09:00", close: "2027-02-28T23:59:59+09:00", page: "https://gunhana.com/event/" };   // 早くしめきる時は close を直す
+  function eventOn() { var n = Date.now(); return n >= Date.parse(EVENT.open) && n <= Date.parse(EVENT.close); }
   var KEY = "gunhana-member", GRACE = 7, PRICE = ["", "おやつプラン", "ごはんプラン", "ごちそうプラン"];
   var RULES = "https://gunhana.com/membership.html";
   // ゲーム側の GH_PERKS は金額で書いてある（"月550円" など）。見せる時に、OFUSE でのプランの名前に直す
@@ -35,6 +39,7 @@
   function saved() { try { var j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j && j.lv >= 1 && j.lv <= 3 && /^\d{4}-\d{2}$/.test(j.m) && alive(j.m)) return j; } catch (e) {} return null; }
   function old() { try { var j = JSON.parse(localStorage.getItem(KEY) || "null"); return !!(j && j.lv >= 1 && !saved()); } catch (e) { return false; } }   // 前に入れた合言葉の期限が切れた
   function level() { var j = saved(); return j ? j.lv : 0; }
+  function gift() { try { return GIFT_CODES.indexOf(localStorage.getItem(GKEY)) >= 0; } catch (e) { return false; } }
   function tell() { try { window.dispatchEvent(new Event("gh-member")); } catch (e) {} }
   function sha(s) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)).then(function (b) { return [].map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }); }
   function norm(s) { s = String(s).trim().toLowerCase(); return s.normalize ? s.normalize("NFKC") : s; }
@@ -46,10 +51,11 @@
       var best = null;
       months.forEach(function (m, i) { if (!alive(m)) return; var lv = MEMBER_CODES[m].indexOf(H[i]) + 1; if (lv && (!best || lv > best.lv)) best = { lv: lv, m: m }; });
       if (best) { try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) {} tell(); }
-      return best;
+      if (best) return best;
+      return sha("gift:" + c).then(function (x) { if (GIFT_CODES.indexOf(x) < 0) return null; try { localStorage.setItem(GKEY, x); } catch (e) {} tell(); return { gift: 1 }; });
     });
   }
-  window.ghMember = { level: level, enter: enter };
+  window.ghMember = { level: level, enter: enter, gift: gift };
 
   var css = ""
     + ".gh-support{box-sizing:border-box;width:100%;max-width:340px;margin:10px auto 0;padding:8px 10px;border:2px dashed rgba(255,138,61,.55);border-radius:14px;background:rgba(255,255,255,.85);color:#5c5248;text-align:center;font-size:12px;line-height:1.55;font-weight:400;letter-spacing:0;text-shadow:none;}"
@@ -87,6 +93,20 @@
     + ".gh-member .gh-mem-join[hidden]{display:none;}"
     + ".gh-member .gh-mem-open{display:inline-block;width:auto;min-width:0;height:auto;margin:0;padding:6px 10px;border:0;border-radius:999px;background:none;box-shadow:none;color:#d4691f;font-size:12px;font-weight:800;font-family:inherit;text-decoration:underline;cursor:pointer;}"
     + "@media (max-width:359px){.gh-member .gh-mem-join,.gh-member .gh-mem-row .gh-mem-open{font-size:10.5px!important;}.gh-member .gh-mem-join{padding:4px 7px;}.gh-member .gh-mem-row .gh-mem-open{padding-left:5px!important;padding-right:5px!important;}}"   // 小さいスマホでも、2つを1段に収める
+    // イベント中の、最初の画面
+    + ".gh-member.gh-ev{max-width:360px;}"
+    + ".gh-ev .gh-ev-card{display:block;padding:8px 12px 7px;border-radius:14px 14px 0 0;background:#23243a;color:#f4eee3;text-decoration:none;text-align:center;}"
+    + ".gh-ev .gh-ev-card b{display:block;font-size:16px;line-height:1.4;font-weight:800;color:#ffe2a0;}"
+    + ".gh-ev .gh-ev-card span{display:block;font-size:12px;line-height:1.5;font-weight:700;color:#f4eee3;}"
+    + ".gh-ev .gh-ev-card i{font-style:normal;text-decoration:underline;white-space:nowrap;}"
+    + ".gh-ev .gh-mem-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 4px;border-radius:0 0 14px 14px;background:#23243a;}"
+    + ".gh-ev .gh-mem-row>a.gh-ev-btn{display:flex;align-items:center;justify-content:center;order:0;min-height:44px;margin:0;padding:4px 6px;border:0;border-radius:12px;background:#ff8a3d;color:#2b1405;font-size:16px;line-height:1.25;font-weight:800;text-decoration:none;text-shadow:none;white-space:nowrap;}"
+    + ".gh-ev .gh-mem-row>a.gh-mem-join{background:#fff;color:#a8440a;}"
+    + ".gh-ev .gh-mem-row>a.gh-mem-join[hidden]{display:none;} .gh-ev .gh-mem-row.one{grid-template-columns:1fr;}"
+    + ".gh-ev .gh-mem-row>.gh-mem-open{grid-column:1/-1;justify-self:center;min-height:30px;padding:4px 12px;color:#ffe2a0;font-size:13px;}"
+    + "@media (max-width:359px){.gh-member.gh-ev .gh-mem-row>a.gh-ev-btn{padding:4px 5px;font-size:14px!important;}.gh-member.gh-ev .gh-mem-row>.gh-mem-open{font-size:13px!important;}}"
+    + ".gh-ev a:focus-visible,.gh-ev button:focus-visible{outline:3px solid #ffe2a0;outline-offset:2px;}"
+    + "@media (max-height:620px){.gh-ev .gh-ev-card{padding:5px 10px 5px;}.gh-ev .gh-ev-card b{font-size:15px;}.gh-ev .gh-ev-card span{font-size:11.5px;}.gh-ev .gh-mem-row>a.gh-ev-btn{min-height:38px;font-size:15px;}.gh-ev .gh-mem-row>.gh-mem-open{min-height:26px;padding:2px 12px;}}"
     + ".gh-member .gh-mem-box{margin-top:2px;padding:8px 10px;border:2px dashed rgba(255,138,61,.55);border-radius:14px;background:rgba(255,255,255,.85);}"
     + ".gh-member .gh-mem-box[hidden]{display:none;}"
     + ".gh-member .gh-sup-code{display:flex;gap:6px;margin-top:6px;}"
@@ -153,17 +173,20 @@
       if (el.getAttribute("data-gh-done")) return;
       el.setAttribute("data-gh-done", "1");
       el.classList.add("gh-member");
-      var perks = Array.isArray(window.GH_PERKS) && window.GH_PERKS.length;
+      var perks = Array.isArray(window.GH_PERKS) && window.GH_PERKS.length, ev = el.hasAttribute("data-gh-event") && eventOn();
+      if (ev) el.classList.add("gh-ev");
       el.innerHTML = '<div class="gh-mem-now">' + nowLine() + "</div>"
-        + '<div class="gh-mem-row">' + (perks ? '<button type="button" class="gh-mem-open" aria-expanded="false">' + openLabel() + "</button>" : "")
-        + '<a class="gh-mem-join" href="' + MEMBERSHIP + '" target="_blank" rel="noopener"' + (saved() ? " hidden" : "") + ">月額メンバーになる</a></div>"
+        + (ev ? '<a class="gh-ev-card" href="' + EVENT.page + '" target="_blank" rel="noopener"><b>堀大輔さんに、祝ってもらおう</b><span>1位を動画で祝ってもらうイベント開催中　<i>くわしく</i></span></a>' : "")
+        + '<div class="gh-mem-row' + (ev && saved() ? " one" : "") + '">' + (ev ? '<a class="gh-ev-btn gh-ev-pay" href="' + LETTER + '" target="_blank" rel="noopener">♥ 支援する</a>' + joinLink(1) : "") + (perks ? '<button type="button" class="gh-mem-open" aria-expanded="false">' + openLabel() + "</button>" : "")
+        + (ev ? "" : joinLink(0)) + "</div>"
         + (!perks ? "" : '<div class="gh-mem-box" hidden>'
-        + "<p>合言葉は、OFUSEの限定投稿にあります。</p>"
-        + '<form class="gh-sup-code"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="メンバーの合言葉" aria-label="メンバーの合言葉"><button type="submit">入れる</button></form>'
+        + (window.GH_GIFT ? "<p>合言葉は、OFUSEの限定投稿か、支援した直後の画面にあります。</p>" : "<p>合言葉は、OFUSEの限定投稿にあります。</p>")
+        + '<form class="gh-sup-code"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="合言葉" aria-label="合言葉"><button type="submit">入れる</button></form>'
         + '<div class="gh-sup-msg" aria-live="polite"></div>'
         + '<div class="gh-sup-note"><p>その月は、全部のゲームで使えます。</p><p><a href="' + RULES + '" target="_blank" rel="noopener">月額メンバーシップの決まり</a></p></div>'
         + "</div>");
       el.querySelector(".gh-mem-join").addEventListener("click", function () { if (window.ghTrack) window.ghTrack("support", { type: "month_title" }); });
+      [[".gh-ev-card", "event_title"], [".gh-ev-pay", "once_title"]].forEach(function (k) { var a = el.querySelector(k[0]); if (a) a.addEventListener("click", function () { if (window.ghTrack) window.ghTrack("support", { type: k[1] }); }); });
       quiet(el);
       if (!perks) return;
       var btn = el.querySelector(".gh-mem-open"), box = el.querySelector(".gh-mem-box");
@@ -175,7 +198,8 @@
       bindCode(el);
     });
   }
-  function openLabel() { return saved() ? "合言葉を入れ直す" : "★ 月額メンバーの方はこちら"; }
+  function joinLink(ev) { return '<a class="gh-mem-join' + (ev ? " gh-ev-btn" : "") + '" href="' + MEMBERSHIP + '" target="_blank" rel="noopener"' + (saved() ? " hidden" : "") + ">" + (ev ? "★ メンバーになる" : "月額メンバーになる") + "</a>"; }
+  function openLabel() { return saved() ? "合言葉を入れ直す" : window.GH_GIFT || document.querySelector(".gh-ev") ? "★ 合言葉を入れる" : "★ 月額メンバーの方はこちら"; }
   // 合言葉の欄：入れたら確かめて、結果を1行で出す
   function bindCode(el) {
     var form = el.querySelector(".gh-sup-code");
@@ -184,7 +208,7 @@
       var inp = form.querySelector("input"), msg = el.querySelector(".gh-sup-msg");
       if (!norm(inp.value)) return;
       enter(inp.value).then(function (r) {
-        msg.innerHTML = r ? "<p>合言葉を確かめました。</p><p>" + PRICE[r.lv] + "のおまけが使えます。</p>" : "<p>合言葉がちがうようです。</p><p>今月の合言葉を確かめてください。</p>";
+        msg.innerHTML = r && r.gift ? "<p>応援ありがとうございます！</p><p>" + (window.GH_GIFT || "お礼は、イベントの3つのゲームで使えます。") + "</p>" : r ? "<p>合言葉を確かめました。</p><p>" + PRICE[r.lv] + "のおまけが使えます。</p>" : "<p>合言葉がちがうようです。</p><p>今月の合言葉を確かめてください。</p>";
         if (r) inp.value = "";
       });
     });
@@ -199,7 +223,7 @@
   window.addEventListener("gh-member", function () {
     [].forEach.call(document.querySelectorAll(".gh-sup-now, .gh-mem-now"), function (n) { n.innerHTML = nowLine(); });
     [].forEach.call(document.querySelectorAll(".gh-mem-open"), function (b) { b.textContent = openLabel(); });
-    [].forEach.call(document.querySelectorAll(".gh-mem-join"), function (a) { a.hidden = !!saved(); });
+    [].forEach.call(document.querySelectorAll(".gh-mem-join"), function (a) { a.hidden = !!saved(); if (a.parentNode.parentNode.classList.contains("gh-ev")) a.parentNode.classList.toggle("one", !!saved()); });
   });
 
   // 入口サイトの「遊んだ」の印のために、開いたゲームを覚えておく（gunhana.com/<ゲーム名>/ のときだけ。中身はゲーム名と日時だけ）
