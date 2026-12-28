@@ -18,9 +18,9 @@
 <link rel="icon" href="img/kidoku.png">
 <style>
   /* 丸い書体（M PLUS Rounded 1c / ライセンスは fonts/OFL.txt）。このページで使う文字だけを入れてある */
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=ac6de094) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=ac6de094) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=ac6de094) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=23b92a5e) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=23b92a5e) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=23b92a5e) format("woff2"); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root { --u: 1; --n: clamp(0.5px, min(0.06944vw, 0.11111vh), 1.3px); }
   #hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; color: #fff; line-height: normal; font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -50,6 +50,7 @@
   .slide.s-kessho-no-yoru::before { background: conic-gradient(from 160deg at 50% -8%, rgba(255,215,107,.22) 0 40deg, transparent 40deg), radial-gradient(circle, rgba(255,215,107,.5) 0 4px, transparent 5px) 0 100% / 60px 60px repeat-x; }
   .slide.s-rakugaki-nui::before { background: repeating-linear-gradient(90deg, rgba(255,255,255,.2) 0 70px, transparent 70px 140px), repeating-linear-gradient(0deg, rgba(255,255,255,.5) 0 14px, transparent 14px 26px) 14px 0 / 4px 100% no-repeat, repeating-linear-gradient(0deg, rgba(255,255,255,.5) 0 14px, transparent 14px 26px) calc(100% - 14px) 0 / 4px 100% no-repeat; }
   .slide.s-santa-tsuhou::before { background: radial-gradient(circle, rgba(255,255,255,.34) 0 7px, transparent 8px) 0 0 / 150px 150px, radial-gradient(circle, rgba(255,255,255,.2) 0 4px, transparent 5px) 75px 75px / 150px 150px, conic-gradient(from 158deg at 50% -8%, rgba(255,224,130,.2) 0 44deg, transparent 44deg); }
+  .slide.s-kirinuki-kisha::before { background: linear-gradient(104deg, transparent 0 16%, rgba(255,255,255,.1) 16% 30%, transparent 30% 44%, rgba(255,255,255,.07) 44% 50%, transparent 50% 68%, rgba(255,255,255,.12) 68% 86%, transparent 86%); }
   .frame { position: absolute; width: 1440px; height: 900px; transform-origin: 0 0; }
   .layer { position: absolute; inset: 0; will-change: transform; }
   .word { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 900; line-height: 1; white-space: nowrap; }
@@ -220,6 +221,7 @@
   .pat-rakugaki-nui { background: #EC6F8E; }
   .pat-rakugaki-nui::before { background: repeating-linear-gradient(90deg, rgba(255,255,255,.2) 0 36px, transparent 36px 72px), repeating-linear-gradient(0deg, rgba(255,255,255,.55) 0 9px, transparent 9px 17px) 5px 0 / 3px 100% no-repeat, repeating-linear-gradient(0deg, rgba(255,255,255,.55) 0 9px, transparent 9px 17px) calc(100% - 5px) 0 / 3px 100% no-repeat; }
   .pat-santa-tsuhou::before { background: radial-gradient(circle, rgba(255,255,255,.34) 0 4px, transparent 5px) 0 0 / 90px 90px, radial-gradient(circle, rgba(255,255,255,.2) 0 2.5px, transparent 3.5px) 45px 45px / 90px 90px, conic-gradient(from 158deg at 50% -8%, rgba(255,224,130,.2) 0 44deg, transparent 44deg); }
+  .pat-kirinuki-kisha::before { background: linear-gradient(104deg, transparent 0 16%, rgba(255,255,255,.1) 16% 30%, transparent 30% 44%, rgba(255,255,255,.07) 44% 50%, transparent 50% 68%, rgba(255,255,255,.12) 68% 86%, transparent 86%); }
   /* 動画の枠の色（ゲームごと） */
   .pat { --frame: #23242b; }
   .pat-inemuri, .pat-yukidama { --frame: #fff; }
@@ -236,6 +238,7 @@
   .pat-kessho-no-yoru { --frame: #4a0a12; }
   .pat-rakugaki-nui { --frame: #7a2f45; }
   .pat-santa-tsuhou { --frame: #4d1212; }
+  .pat-kirinuki-kisha { --frame: #451310; }
 
   /* 2. 新作：大きな札 */
   .fresh { padding: 8px 20px 84px; }
@@ -1009,8 +1012,21 @@ const GAMES = [
       ["icon", "img/santa-tsuhou.png", -20, 620, 220, -12, true],
       ["glyph", "夜", 1250, 80, 130, 12, true],
     ] },
+  { name: "切り抜き記者", tab: "切り抜き", word: "速報", color: "#8E2A22", url: "https://gunhana.com/kirinuki-kisha/",
+    id: "kirinuki-kisha", added: "2026-12-28", tags: ["自由に作る", "笑える"], play: "2分くらい", mins: 2,
+    desc: "自分の写真のどこを見せるかと、見出しだけで、大事件をでっち上げるゲーム。猫の牙に寄れば「凶暴な動物、村に出現」。でも最後にカメラが引いて、全部バレる。できた番組は動画で保存できます。写真の変な所に寄ってツッコむ、ツッコミ大喜利も入っています。",
+    screen: "img/kirinuki-kisha-screen.jpg", tagline: "どんな写真も、寄れば大事件。",
+    pieces: [
+      ["bubble", "凶暴な動物、村に出現", 290, 190, 34, -8],
+      ["glyph", "速報", 950, 190, 110, 12],
+      ["bubble mine", "うちの猫です", 230, 480, 38, 6],
+      ["glyph", "独自", 1150, 430, 96, -10],
+      ["bubble", "現地から届いた映像です", 930, 600, 32, 8],
+      ["icon", "img/kirinuki-kisha.png", -20, 620, 220, -12, true],
+      ["glyph", "寄", 1250, 80, 130, 12, true],
+    ] },
 ];
-const PERKS = {"make-free": ["限定のコスメの色（52色）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "kessho-no-yoru": ["衣装の着せかえ7種類（2人で別々の服。チェック、ストライプなど）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "rakugaki-nui": ["限定の部品（ほし・おはな・キラ目・つぎあて・ぽんぽん）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "kasa-kaite": ["限定の災害が3つ入った版（ふんの雨・洗濯物・バケツ）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "magirero": ["限定の物音「いびき」「ドリル」「マイク」", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "santa-tsuhou": ["サンタの服が4着増える（どろぼう・忍者・トナカイ・全身タイツ）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "make-tpo": ["わざとやらかすモード（いちばん場ちがいなメイクをねらう）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "shacho": ["限定の出来事（10件）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "noujiru": ["玉の着せかえ（ビー玉・真珠・宝石・溶岩）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "zettai-watashi": ["限定のペンライトの形（ほし・ハート・まる）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "mayoi": ["結果の画像に「★サポーター」の印", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "ji-isha": ["限定の患者10人（紹介状の患者）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "kidoku": ["限定の場面（6つ）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "inemuri": ["限定の学校行事3つ（犬・避難訓練・写真）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "shower": ["限定のかくし結果（3つ・絵つき）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "daruma": ["限定のかけ声（8つ）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "yukidama": ["雪玉の着せかえ（みかん・毛糸玉・氷の玉・ミラーボール）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"]};
+const PERKS = {"make-free": ["限定のコスメの色（52色）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "kessho-no-yoru": ["衣装の着せかえ7種類（2人で別々の服。チェック、ストライプなど）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "rakugaki-nui": ["限定の部品（ほし・おはな・キラ目・つぎあて・ぽんぽん）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "kasa-kaite": ["限定の災害が3つ入った版（ふんの雨・洗濯物・バケツ）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "magirero": ["限定の物音「いびき」「ドリル」「マイク」", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "santa-tsuhou": ["サンタの服が4着増える（どろぼう・忍者・トナカイ・全身タイツ）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "kirinuki-kisha": ["番組 2つ（昭和のニュース・怪奇特番）", "月550円のおまけを全部"], "make-tpo": ["わざとやらかすモード（いちばん場ちがいなメイクをねらう）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "shacho": ["限定の出来事（10件）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "noujiru": ["玉の着せかえ（ビー玉・真珠・宝石・溶岩）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "zettai-watashi": ["限定のペンライトの形（ほし・ハート・まる）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "mayoi": ["結果の画像に「★サポーター」の印", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "ji-isha": ["限定の患者10人（紹介状の患者）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "kidoku": ["限定の場面（6つ）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "inemuri": ["限定の学校行事3つ（犬・避難訓練・写真）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "shower": ["限定のかくし結果（3つ・絵つき）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "daruma": ["限定のかけ声（8つ）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "yukidama": ["雪玉の着せかえ（みかん・毛糸玉・氷の玉・ミラーボール）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"]};
 const STATS = {"from": "2026-12-21", "to": "2026-12-27", "g": {"kasa-kaite": [91554, 281], "rakugaki-nui": [59270, 269], "make-free": [23947, 299], "make-tpo": [4669, 307], "mayoi": [4289, 57], "santa-tsuhou": [1937, 192], "magirero": [1737, 81], "kessho-no-yoru": [827, 219], "zettai-watashi": [732, 224], "shacho": [647, 334], "ji-isha": [602, 251], "noujiru": [554, 112], "kidoku": [319, 322], "yukidama": [295, 311], "inemuri": [267, 314], "shower": [267, 79], "daruma": [235, 97]}};
 const SOON = [];
 // 上の切り替え画面は、新しい順に最大7本
