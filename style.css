@@ -1,8 +1,8 @@
 * { box-sizing: border-box; }
 /* トップページ（index.html）と同じ、丸い書体・クリーム・茶・オレンジ */
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=d15af39e) format("woff2"); }
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=d15af39e) format("woff2"); }
-@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=d15af39e) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=9da7bf23) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=9da7bf23) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=9da7bf23) format("woff2"); }
 html { scroll-padding-top: 84px; }
 body {
   margin: 0; background: #FFF3E6; color: #4a2410;
@@ -328,3 +328,63 @@ h1.page, h2, h3, .gh-head h1, .hw b { word-break: auto-phrase; }
 .wrap > .gh-play { margin-bottom: 22px; }
 .deep th, .deep td { word-break: auto-phrase; }
 @media (max-width: 560px) { .deep table { font-size: 14px; } }
+/* 漢字の図かん */
+.kj, .kj-set { list-style: none; margin: 14px 0 0; padding: 0; }
+.kj svg, .kj-set svg, .qz-p svg { display: block; width: 100%; fill: none; stroke: #3a2418; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.kj .k, .kj-set .k { stroke: #e0301e; }
+.kj .x { stroke: #8f8078; stroke-width: 5; stroke-dasharray: 1 8; }
+.kj { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.kj li { margin: 0; padding: 8px; border-radius: 14px; background: #fff8f0; scroll-margin-top: 100px; }
+.kj li b, .kj-set b { display: none; }
+.kj li span, .kj-set span { display: block; font-size: 12px; line-height: 1.45; color: #6b4a36; text-align: center; word-break: auto-phrase; }
+.kj.big { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.kj.big li { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; padding: 10px 14px; }
+.kj.big span { text-align: left; }
+.kj.big p { margin: 4px 0 0; font-size: 15px; line-height: 1.6; }
+.kj-set { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 14px; }
+.kj-set .set { display: flex; gap: 8px; margin: 0; padding: 12px; border-radius: 16px; background: #fff8f0; }
+.kj-set .set div { flex: 1 1 0; min-width: 0; max-width: 150px; margin: 0 auto; border-radius: 12px; }
+.kj-set p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; text-align: center; font-weight: 700; word-break: auto-phrase; }
+.hit { outline: 4px solid #ff8a34; }
+.kj-key { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; font-weight: 700; }
+.kj-key i { display: inline-block; width: 30px; margin-right: 8px; vertical-align: 4px; border-top: 6px solid #e0301e; border-radius: 3px; }
+.kj-key .g { border-top: 5px dotted #8f8078; border-radius: 0; }
+.kj-find { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0; font-weight: 800; }
+.kj-find input { width: 8em; min-height: 48px; padding: 0 14px; border: 2px solid #d9a880; border-radius: 12px; font: inherit; font-size: 18px; background: #fff; color: inherit; }
+.kj-find button, .chips button { min-height: 48px; padding: 0 20px; border: 2px solid #c2570c; border-radius: 24px; background: #fff; color: #c2570c; font: inherit; font-weight: 800; cursor: pointer; }
+.kj-find p { flex-basis: 100%; margin: 0; font-size: 14px; }
+.kj-quiz { margin: 22px 0; padding: 4px 20px 22px; border-radius: 20px; background: #fff3e6; text-align: center; }
+.kj-quiz h2 { margin-top: 18px; }
+.kj-quiz .gh-btn { border: 0; font: inherit; font-weight: 900; font-size: 18px; cursor: pointer; }
+.qz-n { margin: 0; font-size: 14px; font-weight: 800; }
+.qz-y { margin: 4px 0 12px; font-size: 19px; font-weight: 900; }
+.qz-p { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 420px; margin: 0 auto; }
+.qz-p button { padding: 14px; border: 4px solid #fff; border-radius: 18px; background: #fff; cursor: pointer; color: inherit; }
+.qz-p .yes { border-color: #1f9d55; } .qz-p .no { border-color: #e6b3ab; opacity: .6; }
+.qz-a b { display: block; font-size: 20px; }
+.wrap button:focus-visible, .wrap input:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
+/* メイクの早見表 */
+.mk4 { list-style: none; margin: 14px 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.mk4 li { margin: 0; text-align: center; }
+.mk4 img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.mk4 span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.5; font-weight: 700; word-break: auto-phrase; }
+.mk4 b { display: block; margin-top: 6px; }
+.mk-s span { margin-top: 0; font-weight: 500; }
+.mk-t i { display: inline-block; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; border: 1px solid rgba(74,36,16,.3); background: var(--c); vertical-align: -5px; }
+@media (max-width: 620px) { .mk4 { grid-template-columns: 1fr 1fr; } }
+.mk-k td:first-child, .mk-k th { white-space: nowrap; }
+/* 条件でさがす・困った時 */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.chips button[aria-pressed="true"] { background: #c2570c; color: #fff; }
+.chips button[aria-pressed="true"]::before { content: "✓ "; }
+.chips-n { font-weight: 800; }
+.card[hidden] { display: none; }
+.card .fx { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 8px; }
+.card .fx i { padding: 1px 8px; border-radius: 8px; background: #fff0df; color: #4a2410; font-style: normal; font-size: 12px; font-weight: 700; line-height: 1.7; }
+.qa { scroll-margin-top: 84px; }
+.qa details { border-bottom: 1px solid #f0d5bb; }
+.qa summary { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0; font-weight: 800; cursor: pointer; word-break: auto-phrase; }
+.qa summary::after { content: "＋"; margin-left: auto; color: #c2570c; }
+.qa details[open] summary::after { content: "−"; }
+.qa details p { margin: 0 0 14px; }
+.wrap h2[id], .wrap h3[id], .qa, .hw section { scroll-margin-top: 104px; }
