@@ -17,6 +17,7 @@
        となりに「月額メンバーになる」（OFUSEのプランのページ）も出る。合言葉を入れた人には出さない
        おまけ（GH_PERKS）がないゲームでは、「月額メンバーになる」だけが出る
      - イベントに出ているゲームは <div data-gh-member data-gh-event></div> と書く。期間中（EVENT の open〜close）だけ、イベントの案内と、大きな「支援する」「メンバーになる」に変わる
+     - イベントに出ていないゲームにも、期間中は、最初の画面の <div data-gh-member></div>（ページで1つ目だけ）に、イベントの小さな案内が自動で出る。ゲーム側は何もしなくてよい。場所を決めたい時は、出したい所に <div data-gh-notice></div> を置く
    ============================================================ */
 (function () {
   var SUPPORTERS = [];   // 例：["ねこまる", "たこやき"]
@@ -105,6 +106,14 @@
     + ".gh-ev .gh-mem-row>a.gh-mem-join[hidden]{display:none;} .gh-ev .gh-mem-row.one{grid-template-columns:1fr;}"
     + ".gh-ev .gh-mem-row>.gh-mem-open{grid-column:1/-1;justify-self:center;min-height:30px;padding:4px 12px;color:#ffe2a0;font-size:13px;}"
     + "@media (max-width:359px){.gh-member.gh-ev .gh-mem-row>a.gh-ev-btn{padding:4px 5px;font-size:14px!important;}.gh-member.gh-ev .gh-mem-row>.gh-mem-open{font-size:13px!important;}}"
+    // イベントに出ていないゲームの、小さな案内
+    + "a.gh-ev-mini{box-sizing:border-box;display:block!important;width:100%;max-width:340px;height:auto;min-height:0;margin:0 auto 7px!important;padding:6px 5px!important;border:1px solid rgba(255,226,160,.5)!important;border-radius:12px!important;background:#23243a!important;box-shadow:none;color:#f4eee3!important;font-size:11.5px!important;line-height:1.5;font-weight:700;letter-spacing:0;text-align:center;text-decoration:none;text-shadow:none;white-space:normal;word-break:auto-phrase;}"
+    + "a.gh-ev-mini b{display:block;margin:0;font-size:14px;line-height:1.4;font-weight:800;color:#ffe2a0;}"
+    + "a.gh-ev-mini i{margin-left:7px;font-style:normal;text-decoration:underline;white-space:nowrap;}"
+    + "a.gh-ev-mini:focus-visible{outline:3px solid #ffe2a0;outline-offset:2px;}"
+    + ":has(>[data-gh-member]>.gh-ev-mini){align-items:center;}"   // となりのボタンが、たてにのびないように
+    + "[data-gh-notice]{width:100%;}"
+    + "@media (max-height:620px){a.gh-ev-mini{width:fit-content;padding:4px 12px!important;}a.gh-ev-mini b{display:inline;font-size:12px;}a.gh-ev-mini span{display:none;}a.gh-ev-mini b::after{content:'　イベント中';color:#f4eee3;font-size:11px;}}"   // 背の低い画面では、1行だけ
     + ".gh-ev a:focus-visible,.gh-ev button:focus-visible{outline:3px solid #ffe2a0;outline-offset:2px;}"
     + "@media (max-height:620px){.gh-ev .gh-ev-card{padding:5px 10px 5px;}.gh-ev .gh-ev-card b{font-size:15px;}.gh-ev .gh-ev-card span{font-size:11.5px;}.gh-ev .gh-mem-row>a.gh-ev-btn{min-height:38px;font-size:15px;}.gh-ev .gh-mem-row>.gh-mem-open{min-height:26px;padding:2px 12px;}}"
     + ".gh-member .gh-mem-box{margin-top:2px;padding:8px 10px;border:2px dashed rgba(255,138,61,.55);border-radius:14px;background:rgba(255,255,255,.85);}"
@@ -116,6 +125,7 @@
     + ".gh-member .gh-sup-note p{margin-top:4px!important;font-size:10.5px!important;color:#8a8076;}"
     + ".gh-member .gh-sup-note a{color:#d4691f;font-weight:800;}";
 
+  var MINI = '<a class="gh-ev-mini" href="' + EVENT.page + '" target="_blank" rel="noopener"><b>堀大輔さんに、祝ってもらおう</b><span>支援16万6000円で、お祝い動画を依頼するイベント<i>詳しく</i></span></a>';   // イベントに出ていないゲームの案内
   function esc(s) { return String(s).replace(/[<>&"]/g, ""); }
   // ふだんは日付を出さない。新しい月の合言葉が出ているのに、まだ前の月のまま（＝7日までの間）の時だけ、入れ直しを案内する
   function nowLine() {
@@ -147,7 +157,7 @@
 
   function render() {
     var spots = document.querySelectorAll("[data-gh-support]");
-    if (!spots.length && !document.querySelector("[data-gh-member]")) return;
+    if (!spots.length && !document.querySelector("[data-gh-member], [data-gh-notice]")) return;
     if (!document.getElementById("gh-support-css")) {
       var st = document.createElement("style");
       st.id = "gh-support-css"; st.textContent = css;
@@ -168,15 +178,21 @@
       bindCode(el);
       quiet(el);
     });
+    // イベントの小さな案内を、ゲームが決めた場所に出す
+    var note = document.querySelector("[data-gh-notice]:not([data-gh-done])");
+    if (note) {
+      note.setAttribute("data-gh-done", "1");
+      if (eventOn()) { note.innerHTML = MINI; note.firstChild.addEventListener("click", function () { if (window.ghTrack) window.ghTrack("support", { type: "event_title" }); }); quiet(note); }
+    }
     // 最初の画面の、合言葉の小さな入口
     [].forEach.call(document.querySelectorAll("[data-gh-member]"), function (el) {
       if (el.getAttribute("data-gh-done")) return;
       el.setAttribute("data-gh-done", "1");
       el.classList.add("gh-member");
-      var perks = Array.isArray(window.GH_PERKS) && window.GH_PERKS.length, ev = el.hasAttribute("data-gh-event") && eventOn();
+      var perks = Array.isArray(window.GH_PERKS) && window.GH_PERKS.length, on = eventOn(), ev = el.hasAttribute("data-gh-event") && on, mini = on && !document.querySelector("[data-gh-event], [data-gh-notice], .gh-ev-mini");
       if (ev) el.classList.add("gh-ev");
       el.innerHTML = '<div class="gh-mem-now">' + nowLine() + "</div>"
-        + (ev ? '<a class="gh-ev-card" href="' + EVENT.page + '" target="_blank" rel="noopener"><b>堀大輔さんに、祝ってもらおう</b><span>1位を動画で祝ってもらうイベント開催中　<i>くわしく</i></span></a>' : "")
+        + (ev ? '<a class="gh-ev-card" href="' + EVENT.page + '" target="_blank" rel="noopener"><b>堀大輔さんに、祝ってもらおう</b><span>1位を動画で祝ってもらうイベント開催中　<i>くわしく</i></span></a>' : mini ? MINI : "")
         + '<div class="gh-mem-row' + (ev && saved() ? " one" : "") + '">' + (ev ? '<a class="gh-ev-btn gh-ev-pay" href="' + LETTER + '" target="_blank" rel="noopener">♥ 支援する</a>' + joinLink(1) : "") + (perks ? '<button type="button" class="gh-mem-open" aria-expanded="false">' + openLabel() + "</button>" : "")
         + (ev ? "" : joinLink(0)) + "</div>"
         + (!perks ? "" : '<div class="gh-mem-box" hidden>'
@@ -186,7 +202,7 @@
         + '<div class="gh-sup-note"><p>その月は、全部のゲームで使えます。</p><p><a href="' + RULES + '" target="_blank" rel="noopener">月額メンバーシップの決まり</a></p></div>'
         + "</div>");
       el.querySelector(".gh-mem-join").addEventListener("click", function () { if (window.ghTrack) window.ghTrack("support", { type: "month_title" }); });
-      [[".gh-ev-card", "event_title"], [".gh-ev-pay", "once_title"]].forEach(function (k) { var a = el.querySelector(k[0]); if (a) a.addEventListener("click", function () { if (window.ghTrack) window.ghTrack("support", { type: k[1] }); }); });
+      [[".gh-ev-card", "event_title"], [".gh-ev-mini", "event_title"], [".gh-ev-pay", "once_title"]].forEach(function (k) { var a = el.querySelector(k[0]); if (a) a.addEventListener("click", function () { if (window.ghTrack) window.ghTrack("support", { type: k[1] }); }); });
       quiet(el);
       if (!perks) return;
       var btn = el.querySelector(".gh-mem-open"), box = el.querySelector(".gh-mem-box");
@@ -241,7 +257,7 @@
     render();
     // 結果画面をあとから作るゲームのために、目印が増えたらそのつど描く
     new MutationObserver(function () {
-      if (document.querySelector("[data-gh-support]:not([data-gh-done]), [data-gh-member]:not([data-gh-done])")) render();
+      if (document.querySelector("[data-gh-support]:not([data-gh-done]), [data-gh-member]:not([data-gh-done]), [data-gh-notice]:not([data-gh-done])")) render();
     }).observe(document.body, { childList: true, subtree: true });
     tell();   // ゲーム側に「段が読めるようになった」と知らせる
   }
