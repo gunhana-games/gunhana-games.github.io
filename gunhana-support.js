@@ -18,6 +18,7 @@
        おまけ（GH_PERKS）がないゲームでは、「月額メンバーになる」だけが出る
      - イベントに出ているゲームは <div data-gh-member data-gh-event></div> と書く。期間中（EVENT の open〜close）だけ、イベントの案内と、大きな「支援する」「メンバーになる」に変わる
      - イベントに出ていないゲームにも、期間中は、最初の画面の <div data-gh-member></div>（ページで1つ目だけ）に、イベントの小さな案内が自動で出る。ゲーム側は何もしなくてよい。場所を決めたい時は、出したい所に <div data-gh-notice></div> を置く
+     - 結果画面の応援欄のいちばん上にも、期間中は、イベントの広告の画像（img/event_ad.jpg）が自動で出る。自分で広告を置いているゲーム（id="evAd"。らくがきぬい）には出さない
    ============================================================ */
 (function () {
   var SUPPORTERS = [];   // 例：["ねこまる", "たこやき"]
@@ -106,6 +107,12 @@
     + ".gh-ev .gh-mem-row>a.gh-mem-join[hidden]{display:none;} .gh-ev .gh-mem-row.one{grid-template-columns:1fr;}"
     + ".gh-ev .gh-mem-row>.gh-mem-open{grid-column:1/-1;justify-self:center;min-height:30px;padding:4px 12px;color:#ffe2a0;font-size:13px;}"
     + "@media (max-width:359px){.gh-member.gh-ev .gh-mem-row>a.gh-ev-btn{padding:4px 5px;font-size:14px!important;}.gh-member.gh-ev .gh-mem-row>.gh-mem-open{font-size:13px!important;}}"
+    // 結果画面の、イベントの広告（画像）
+    + ".gh-support a.gh-ev-ad{display:block!important;width:auto;height:auto;margin:-8px -10px 8px!important;padding:0!important;border:0!important;border-radius:12px 12px 0 0!important;overflow:hidden;background:#23243a!important;box-shadow:none;color:#f4eee3!important;text-decoration:none;text-shadow:none;}"
+    + ".gh-support a.gh-ev-ad img{display:block!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:1080/371;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;}"
+    + ".gh-support a.gh-ev-ad span{display:block;padding:4px 4px 5px;font-size:11px;line-height:1.35;font-weight:700;color:#f4eee3;text-align:center;}"
+    + ".gh-support a.gh-ev-ad:focus-visible{outline:3px solid #ff8a3d;outline-offset:2px;}"
+    + "body.done a.gh-ev-mini,#stage.done~* a.gh-ev-mini{display:none!important;}"   // 最初の画面と結果画面が同じページのゲームで、案内が2つ並ばないように
     // イベントに出ていないゲームの、小さな案内
     + "a.gh-ev-mini{box-sizing:border-box;display:block!important;width:100%;max-width:340px;height:auto;min-height:0;margin:0 auto 7px!important;padding:6px 5px!important;border:1px solid rgba(255,226,160,.5)!important;border-radius:12px!important;background:#23243a!important;box-shadow:none;color:#f4eee3!important;font-size:11.5px!important;line-height:1.5;font-weight:700;letter-spacing:0;text-align:center;text-decoration:none;text-shadow:none;white-space:normal;word-break:auto-phrase;}"
     + "a.gh-ev-mini b{display:block;margin:0;font-size:14px;line-height:1.4;font-weight:800;color:#ffe2a0;}"
@@ -126,6 +133,7 @@
     + ".gh-member .gh-sup-note a{color:#d4691f;font-weight:800;}";
 
   var MINI = '<a class="gh-ev-mini" href="' + EVENT.page + '" target="_blank" rel="noopener"><b>堀大輔さんに、祝ってもらおう</b><span>支援16万6000円で、お祝い動画を依頼するイベント<i>詳しく</i></span></a>';   // イベントに出ていないゲームの案内
+  var AD = '<a class="gh-ev-ad" href="' + EVENT.page + '" target="_blank" rel="noopener"><img src="https://gunhana.com/img/event_ad.jpg?v=1" width="1080" height="371" alt="支援16万6000円突破で、堀大輔が祝う！ イベントを見る"><span>突破したら、本人にお祝い動画を依頼します</span></a>';   // 結果画面の広告
   function esc(s) { return String(s).replace(/[<>&"]/g, ""); }
   // ふだんは日付を出さない。新しい月の合言葉が出ているのに、まだ前の月のまま（＝7日までの間）の時だけ、入れ直しを案内する
   function nowLine() {
@@ -167,7 +175,8 @@
       if (el.getAttribute("data-gh-done")) return;
       el.setAttribute("data-gh-done", "1");
       el.classList.add("gh-support");
-      el.innerHTML = html();
+      el.innerHTML = (eventOn() && !document.getElementById("evAd") ? AD : "") + html();
+      var ad = el.querySelector(".gh-ev-ad"); if (ad) ad.addEventListener("click", function (e) { e.stopPropagation(); if (window.ghTrack) window.ghTrack("support", { type: "event_ad" }); });
       // アクセス解析（各ゲームの ghTrack）があれば「応援ボタンが押された」を数える
       [].forEach.call(el.querySelectorAll(".gh-sup-btn"), function (a) {
         a.addEventListener("click", function (e) {
