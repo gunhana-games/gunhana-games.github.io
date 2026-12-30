@@ -18,9 +18,9 @@
 <link rel="icon" href="img/kidoku.png">
 <style>
   /* 丸い書体（M PLUS Rounded 1c / ライセンスは fonts/OFL.txt）。このページで使う文字だけを入れてある */
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=9da7bf23) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=9da7bf23) format("woff2"); }
-  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=9da7bf23) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(fonts/mplus-rounded-500.woff2?v=4cdbcb98) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(fonts/mplus-rounded-800.woff2?v=4cdbcb98) format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-display: swap; src: url(fonts/mplus-rounded-900.woff2?v=4cdbcb98) format("woff2"); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root { --u: 1; --n: clamp(0.5px, min(0.06944vw, 0.11111vh), 1.3px); }
   #hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; color: #fff; line-height: normal; font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -52,6 +52,7 @@
   .slide.s-santa-tsuhou::before { background: radial-gradient(circle, rgba(255,255,255,.34) 0 7px, transparent 8px) 0 0 / 150px 150px, radial-gradient(circle, rgba(255,255,255,.2) 0 4px, transparent 5px) 75px 75px / 150px 150px, conic-gradient(from 158deg at 50% -8%, rgba(255,224,130,.2) 0 44deg, transparent 44deg); }
   .slide.s-hori-dash::before { background: repeating-radial-gradient(circle at 50% 108%, rgba(255,255,255,.13) 0 26px, transparent 27px 78px); }
   .slide.s-kirinuki-kisha::before { background: linear-gradient(104deg, transparent 0 16%, rgba(255,255,255,.1) 16% 30%, transparent 30% 44%, rgba(255,255,255,.07) 44% 50%, transparent 50% 68%, rgba(255,255,255,.12) 68% 86%, transparent 86%); }
+  .slide.s-toshikoshi-sabi::before { background: radial-gradient(circle, rgba(255,255,255,.5) 0 2px, transparent 3px) 30px 40px / 210px 190px, radial-gradient(circle, rgba(255,255,255,.3) 0 3px, transparent 4px) 120px 130px / 290px 250px, radial-gradient(circle at 50% 112%, rgba(240,195,90,.24) 0 30vmin, rgba(240,195,90,.1) calc(30vmin + 1px) 46vmin, transparent calc(46vmin + 1px)); }
   .frame { position: absolute; width: 1440px; height: 900px; transform-origin: 0 0; }
   .layer { position: absolute; inset: 0; will-change: transform; }
   .word { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 900; line-height: 1; white-space: nowrap; }
@@ -224,6 +225,7 @@
   .pat-santa-tsuhou::before { background: radial-gradient(circle, rgba(255,255,255,.34) 0 4px, transparent 5px) 0 0 / 90px 90px, radial-gradient(circle, rgba(255,255,255,.2) 0 2.5px, transparent 3.5px) 45px 45px / 90px 90px, conic-gradient(from 158deg at 50% -8%, rgba(255,224,130,.2) 0 44deg, transparent 44deg); }
   .pat-hori-dash::before { background: repeating-radial-gradient(circle at 50% 108%, rgba(255,255,255,.13) 0 15px, transparent 16px 46px); }
   .pat-kirinuki-kisha::before { background: linear-gradient(104deg, transparent 0 16%, rgba(255,255,255,.1) 16% 30%, transparent 30% 44%, rgba(255,255,255,.07) 44% 50%, transparent 50% 68%, rgba(255,255,255,.12) 68% 86%, transparent 86%); }
+  .pat-toshikoshi-sabi::before { background: radial-gradient(circle, rgba(255,255,255,.5) 0 1.5px, transparent 2.5px) 20px 26px / 120px 110px, radial-gradient(circle, rgba(255,255,255,.3) 0 2px, transparent 3px) 70px 80px / 170px 150px, radial-gradient(circle at 50% 118%, rgba(240,195,90,.24) 0 90px, rgba(240,195,90,.1) 91px 140px, transparent 141px); }
   /* 動画の枠の色（ゲームごと） */
   .pat { --frame: #23242b; }
   .pat-inemuri, .pat-yukidama { --frame: #fff; }
@@ -242,6 +244,7 @@
   .pat-santa-tsuhou { --frame: #4d1212; }
   .pat-hori-dash { --frame: #141b47; }
   .pat-kirinuki-kisha { --frame: #451310; }
+  .pat-toshikoshi-sabi { --frame: #0c1030; }
 
   /* 2. 新作：大きな札 */
   .fresh { padding: 8px 20px 84px; }
@@ -626,6 +629,7 @@
       <p class="stamps" id="stamps" hidden></p>
     </div>
     <div class="grid" id="grid">
+      <article class="card pat pat-toshikoshi-sabi" style="--c:#1B2357"><a class="thumb" href="games/toshikoshi-sabi.html" aria-label="サビで年越しの遊び方と攻略"><img src="video/toshikoshi-sabi-pv.jpg" alt="" loading="lazy" width="960" height="540"></a><h3 class="name"><img src="img/toshikoshi-sabi.png" alt="" width="40" height="40" loading="lazy">サビで年越し</h3><p class="tl">0時ちょうどに、サビが来る。</p><p class="tl">好きな曲のサビが、年越しの0時ちょうどに来るように、曲を自動でスタートするタイマー。自分の曲か動画をえらんで、サビの場所を合わせたら、あとは待つだけ。「10秒後でためす」で何回でも練習できる。0時になると、サビと同時に花火が上がります。ファイルはどこにも送りません。</p><div class="row"><a href="games/toshikoshi-sabi.html" style="color:inherit">遊び方と攻略</a><a class="go" href="https://gunhana.com/toshikoshi-sabi/">▶ 遊ぶ</a></div></article>
       <article class="card pat pat-hori-dash" style="--c:#2C3A8F"><a class="thumb" href="games/hori-dash.html" aria-label="ホリダッシュの遊び方と攻略"><img src="video/hori-dash-pv.jpg" alt="" loading="lazy" width="960" height="540"></a><h3 class="name"><img src="img/hori-dash.png" alt="" width="40" height="40" loading="lazy">ホリダッシュ</h3><p class="tl">追ってくるのは、布団。</p><p class="tl">巨大な布団に追いかけられながら、夜の道を奥へ奥へと走るゲーム。布団が近いほど、点は何倍にもなる。でも、追いつかれたら吸いこまれる。水のすべり台、かべ走り、ボス戦もあります。今夜、何時まで起きていられる？</p><div class="row"><a href="games/hori-dash.html" style="color:inherit">遊び方と攻略</a><a class="go" href="https://gunhana.com/hori-dash/">▶ 遊ぶ</a></div></article>
       <article class="card pat pat-kirinuki-kisha" style="--c:#8E2A22"><a class="thumb" href="games/kirinuki-kisha.html" aria-label="切り抜き記者の遊び方と攻略"><img src="video/kirinuki-kisha-pv.jpg" alt="" loading="lazy" width="960" height="540"></a><h3 class="name"><img src="img/kirinuki-kisha.png" alt="" width="40" height="40" loading="lazy">切り抜き記者</h3><p class="tl">どんな写真も、寄れば大事件。</p><p class="tl">自分の写真のどこを見せるかと、見出しだけで、大事件をでっち上げるゲーム。猫の牙に寄れば「凶暴な動物、村に出現」。でも最後にカメラが引いて、全部バレる。できた番組は動画で保存できます。写真の変な所に寄ってツッコむ、ツッコミ大喜利も入っています。</p><div class="row"><a href="games/kirinuki-kisha.html" style="color:inherit">遊び方と攻略</a><a class="go" href="https://gunhana.com/kirinuki-kisha/">▶ 遊ぶ</a></div></article>
       <article class="card pat pat-santa-tsuhou" style="--c:#A62B2B"><a class="thumb" href="games/santa-tsuhou.html" aria-label="サンタ、通報されるの遊び方と攻略"><img src="video/santa-tsuhou-pv.jpg" alt="" loading="lazy" width="960" height="540"></a><h3 class="name"><img src="img/santa-tsuhou.png" alt="" width="40" height="40" loading="lazy">サンタ、通報される</h3><p class="tl">化けろ。だれか来る。</p><p class="tl">夜中の家にしのびこんで、くつ下にプレゼントを入れるゲーム。だれか来たら、ツリーや冷蔵庫に化けてごまかす。でも、トイレにツリーがあったら通報される。3回で逮捕。見つかった場面は、朝のニュースになります。</p><div class="row"><a href="games/santa-tsuhou.html" style="color:inherit">遊び方と攻略</a><a class="go" href="https://gunhana.com/santa-tsuhou/">▶ 遊ぶ</a></div></article>
@@ -742,7 +746,7 @@
     <ul class="facts">
       <li><b>無料</b>お金はかかりません</li>
       <li><b>登録なし</b>開いたらすぐ遊べる</li>
-      <li><b id="count">19本</b>新作、どんどん増えてます</li>
+      <li><b id="count">20本</b>新作、どんどん増えてます</li>
     </ul>
     <p class="sns-k">新作のお知らせと動画は、SNS で</p>
     <ul class="sns" aria-label="SNS"><li><a href="https://x.com/gunhana_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>X</a></li><li><a href="https://www.youtube.com/@gunhana_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm5 3.8v6.4l5.6-3.2z"/></svg>YouTube</a></li><li><a href="https://www.tiktok.com/@gunhana_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3h3c.3 2.300 1.700 3.700 4 4v3c-1.500 0-2.800-.4-4-1.200V15a6 6 0 1 1-6-6h1v3.100h-1A2.900 2.900 0 1 0 13 15z"/></svg>TikTok</a></li><li><a href="https://www.instagram.com/gunhana_games/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.200A2.800 2.800 0 0 0 4.200 7v10A2.800 2.800 0 0 0 7 19.800h10a2.800 2.800 0 0 0 2.800-2.800V7A2.800 2.800 0 0 0 17 4.200zm5 2.900a4.900 4.900 0 1 1 0 9.800 4.900 4.900 0 0 1 0-9.800zm0 2.200a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400zm5.200-3.700a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg>Instagram</a></li></ul>
@@ -1078,6 +1082,19 @@ const GAMES = [
       ["bubble", "現地から届いた映像です", 930, 600, 32, 8],
       ["icon", "img/kirinuki-kisha.png", -20, 620, 220, -12, true],
       ["glyph", "寄", 1250, 80, 130, 12, true],
+    ] },
+  { name: "サビで年越し", tab: "サビ", word: "0時", color: "#1B2357", url: "https://gunhana.com/toshikoshi-sabi/",
+    id: "toshikoshi-sabi", added: "2026-12-31", tags: ["タイミング"], play: "1分くらい", mins: 1, nopv: true,
+    desc: "好きな曲のサビが、年越しの0時ちょうどに来るように、曲を自動でスタートするタイマー。自分の曲か動画をえらんで、サビの場所を合わせたら、あとは待つだけ。「10秒後でためす」で何回でも練習できる。0時になると、サビと同時に花火が上がります。ファイルはどこにも送りません。",
+    screen: "img/toshikoshi-sabi-screen.jpg", tagline: "0時ちょうどに、サビが来る。",
+    pieces: [
+      ["bubble", "サビまで あと10秒", 290, 190, 36, -8],
+      ["glyph", "サビ", 950, 190, 110, 12],
+      ["bubble mine", "ここがサビ！", 230, 480, 38, 6],
+      ["glyph", "花火", 1150, 430, 96, -10],
+      ["bubble", "あけまして おめでとう！", 930, 600, 32, 8],
+      ["icon", "img/toshikoshi-sabi.png", -20, 620, 220, -12, true],
+      ["glyph", "年", 1250, 80, 130, 12, true],
     ] },
 ];
 const PERKS = {"make-free": ["限定のコスメの色（52色）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "kessho-no-yoru": ["衣装の着せかえ7種類（2人で別々の服。チェック、ストライプなど）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "rakugaki-nui": ["限定の部品（ほし・おはな・キラ目・つぎあて・ぽんぽん）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "kasa-kaite": ["限定の災害が3つ入った版（ふんの雨・洗濯物・バケツ）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "magirero": ["限定の物音「いびき」「ドリル」「マイク」", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "santa-tsuhou": ["サンタの服が4着増える（どろぼう・忍者・トナカイ・全身タイツ）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "kirinuki-kisha": ["番組 2つ（昭和のニュース・怪奇特番）", "月550円のおまけを全部"], "hori-dash": ["ボス2体（子守唄オルゴール・夢くいバク）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "make-tpo": ["わざとやらかすモード（いちばん場ちがいなメイクをねらう）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "shacho": ["限定の出来事（10件）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "noujiru": ["玉の着せかえ（ビー玉・真珠・宝石・溶岩）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "zettai-watashi": ["限定のペンライトの形（ほし・ハート・まる）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "mayoi": ["結果の画像に「★サポーター」の印", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "ji-isha": ["限定の患者10人（紹介状の患者）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "kidoku": ["限定の場面（6つ）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "inemuri": ["限定の学校行事3つ（犬・避難訓練・写真）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "shower": ["限定のかくし結果（3つ・絵つき）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "daruma": ["限定のかけ声（8つ）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"], "yukidama": ["雪玉の着せかえ（みかん・毛糸玉・氷の玉・ミラーボール）", "月550円のおまけを全部", "月1,100円と月550円のおまけを全部"]};
