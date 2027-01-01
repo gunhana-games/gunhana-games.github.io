@@ -225,7 +225,7 @@ function scene() {
 }
 async function load() {   // 今の順位と、しめきりを読む
   await Promise.all(EVENT.ranks.map(async g => {
-    try { const x = await (await fetch(EVENT.api + '/top?game=' + g.id)).json(); g.top = x.list.slice(0, 3).map(r => [r.name, r.score.toLocaleString('ja-JP') + x.unit]); g.bad = false; }
+    try { const x = await (await fetch(EVENT.api + '/top?game=' + g.id)).json(); g.top = x.list.slice(0, 3).map(r => [r.name, r.score.toLocaleString('ja-JP') + x.unit]); g.bad = false; g.shut = x.state === 'before'; }
     catch (e) { g.bad = true; }
     if (EVENT.winners && EVENT.winners[g.name]) { g.top = [EVENT.winners[g.name]]; g.bad = false; }
   })); draw();
@@ -286,9 +286,9 @@ function draw() {
   $('kan').innerHTML = EVENT.ranks.map(g => { const soon = EVENT.gifts.find(q => q.name === g.name).soon, none = s.st === 'before' || wait || s.none || !g.top.length, [one, ...rest] = g.top.map(([n, p]) => [n && esc(n), esc(p)]);
     if (g.bad && !(LIVE && soon)) return `<li class="yet"><img src="${g.img}" alt=""><h3>${g.name}</h3><p class="who">読みこめません</p><p class="pt">少し待って、開き直してください</p></li>`;
     return `<li class="${none ? 'yet' : ''}">${g.img ? `<img src="${g.img}" alt="">` : ''}<h3>${g.name}</h3>`
-      + (none ? s.st === 'before' || wait || (LIVE && soon) ? `<p class="who">${soon ? '近日公開' : '公開中'}</p><p class="pt">${s.st === 'before' ? '順位は、開始日から' : soon ? '順位も、その時から' : '順位は、準備中'}</p>` : '<p class="who">まだいません</p><p class="pt">最初の1位になれます</p>'
+      + (none ? s.st === 'before' || wait || g.shut || (LIVE && soon) ? `<p class="who">${soon ? '近日公開' : '公開中'}</p><p class="pt">${s.st === 'before' ? '順位は、開始日から' : soon ? '順位も、その時から' : '順位は、準備中'}</p>` : '<p class="who">まだいません</p><p class="pt">最初の1位になれます</p>'
         : `<small>${s.st === 'check' ? 'しめきりの時の1位' : over ? '1位' : '今の1位'}</small><p class="who">${one[0] || '名前なし'}</p><p class="pt">${one[1]}</p>${over ? '' : `<ol start="2">${rest.map(([n, p], i) => `<li><i>${i + 2}位</i><span>${n || '名前なし'}</span><b>${p}</b></li>`).join('')}</ol>`}`)
-      + (over || s.st === 'before' || (LIVE && soon) ? '' : `<a class="gbtn" href="${g.url}" target="_blank" rel="noopener">${wait ? '▶ 遊ぶ' : '▶ 1位をねらう'}</a>`) + '</li>'; }).join('');
+      + (over || s.st === 'before' || (LIVE && soon) ? '' : `<a class="gbtn" href="${g.url}" target="_blank" rel="noopener">${wait || g.shut ? '▶ 遊ぶ' : '▶ 1位をねらう'}</a>`) + '</li>'; }).join('');
   $('people').innerHTML = EVENT.people.length ? EVENT.people.map(n => `<li>${esc(n)}</li>`).join('') : '<li class="none">最初の1人を、待っています</li>';
   $('join').hidden = over;
   document.querySelector('.ev-cta').hidden = over; stick();
