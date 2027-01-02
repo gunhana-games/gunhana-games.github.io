@@ -42,7 +42,7 @@
     <div class="ground"></div>
   </div>
   <div class="in"><p class="board-msg" id="msg"></p><p class="board-note">夜が明けるまでに、ゴールへ。</p><p class="as-of" id="asOf"></p>
-    <p class="board-about"><span>応援の合計が16万6000円に届いたら、堀大輔さんのメッセージ動画を申し込みます。</span><span>祝ってもらうのは、しめきりの日に1位だった3人です。</span></p></div>
+    <p class="board-about"><span id="aboutGoal">応援の合計が16万6000円に届いたら、堀大輔さんのメッセージ動画を申し込みます。</span><span id="aboutSale" hidden></span><span>祝ってもらうのは、しめきりの日に1位だった3人です。</span></p></div>
 </section>
 <svg class="hem" viewBox="0 0 1200 92" preserveAspectRatio="none" aria-hidden="true"><path class="h0" d="M0 66C82 92 248 86 330 60C388 86 502 96 560 70C646 96 819 89 905 63C979 89 1126 94 1200 68V0H0Z"/><path class="h1" d="M0 52C82 78 248 72 330 46C388 72 502 82 560 56C646 82 819 75 905 49C979 75 1126 80 1200 54V0H0Z"/><path class="h2" d="M0 40C82 66 248 60 330 34C388 60 502 70 560 44C646 70 819 63 905 37C979 63 1126 68 1200 42"/></svg>
 
@@ -146,6 +146,7 @@
   <h2 class="mt">イベントの決まり</h2>
   <dl class="rules">
     <dt>期間</dt><dd id="ruleDate"></dd>
+    <dt>目標の金額</dt><dd>16万6000円です。<br>2027年1月31日までは、8万2500円です。堀大輔さんの新春セールで、1月31日までの申し込みが半額になったためです。<br>1月31日までに届かなかった時は、2月1日から16万6000円に戻ります。<br>エンドレスモードが開く金額も、目標に合わせて変わります。一度開いたモードは、閉じません。</dd>
     <dt>数える金額</dt><dd>期間中にOFUSEで届いた応援の合計です。<br>1回の応援と、月額の応援の両方を数えます。</dd>
     <dt>手数料</dt><dd>OFUSEの手数料で足りなくなる分は、ぐんはなが出します。</dd>
     <dt>祝ってもらう人</dt><dd>3つのゲームの、しめきりの日の1位です。1人ずつ、3人になります。<br>順位と名前の決まりは、<a href="kiyaku.html">参加規約</a>にあります。</dd>
@@ -186,6 +187,9 @@
 // イベントの数字は、ここだけ直す
 const EVENT = {
   goal: 166000,
+  sale: { goal: 82500, until: '2027-01-31T23:59:59+09:00', day: '1月31日' },   // 堀大輔さんの新春セール（1月31日までの申し込みは半額。2027-01-02 ユーザー決定）。この日時までは、目標がこの金額になる。過ぎたら goal に戻る
+  reached: false,         // セールの間に sale.goal に届いたら true にする（2月になっても「届いた」のままにする）
+  opened: [],             // もう開いたエンドレスモードの名前。目標の金額が戻っても、閉じないようにする。例 ['ホリダッシュ']
   days: 62,               // 期間（日）
   dateText: '2026年12月28日〜2027年2月28日',
   // ↓ 本番で使う所。始まる時に入れて、週に1回くらい now・clear・asOf を直す
@@ -196,7 +200,7 @@ const EVENT = {
   clear: {},              // クリアした人の数。例 { '掘りダイス': 310, 'ホリダイブ': 120 }
   people: [],             // いっしょに祝う人たち（レターで「名前を載せたい」と書いてくれた人。届いた順）。例 ['ねこまる', 'たこやき']
   winners: null,          // 発表の時に入れる。例 { 'ホリダッシュ': ['ゆき★', '1,284,300点'], … }
-  news: [['1月1日', '掘りダイスの順位を始めました。'], ['1月1日', '掘りダイスを公開しました。順位は、準備ができしだい始めて、ここでお知らせします。'], ['12月28日', 'イベントを始めました。まずはホリダッシュから。掘りダイスとホリダイブの順位は、ゲームの公開に合わせて始めて、ここでお知らせします。']],               // お知らせ。例 [['1月12日', '順位のサーバーを直しました。']]
+  news: [['1月2日', '堀大輔さんの新春セールに合わせて、1月31日までの目標を8万2500円にしました。エンドレスモードが開く金額も、半分になります。1月31日までに届かなかった時は、2月1日から16万6000円に戻ります。'], ['1月1日', '掘りダイスの順位を始めました。'], ['1月1日', '掘りダイスを公開しました。順位は、準備ができしだい始めて、ここでお知らせします。'], ['12月28日', 'イベントを始めました。まずはホリダッシュから。掘りダイスとホリダイブの順位は、ゲームの公開に合わせて始めて、ここでお知らせします。']],               // お知らせ。例 [['1月12日', '順位のサーバーを直しました。']]
   page: 'https://gunhana.com/event/',
   mode: 'エンドレスモード',
   gifts: [                // この順に開く（ユーザー決定）。people＝クリアした人数も条件。soon＝ホームページにまだ載せていないゲーム（載せたら消す）
@@ -216,10 +220,13 @@ const SCENES = {};
 const $ = id => document.getElementById(id), yen = n => n.toLocaleString('ja-JP');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LIVE = document.documentElement.dataset.live === '1', esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+// 今の目標。セールの間（と、セールの間に届いた後）は sale.goal。見本では、いつも goal
+const SALE = () => !!EVENT.sale && LIVE && Date.now() <= Date.parse(EVENT.sale.until), GOAL = () => EVENT.sale && (EVENT.reached || SALE()) ? EVENT.sale.goal : EVENT.goal;
+const man = n => `${Math.floor(n / 10000)}万${n % 10000 || ''}円`;   // 82500 → 8万2500円
 // 本番の今の場面。見本では、下のボタンで選んだ場面
 function scene() {
   if (!LIVE) return SCENES[cur];
-  const t = Date.now(), a = Date.parse(EVENT.open), z = Date.parse(EVENT.close), hit = EVENT.now >= EVENT.goal;
+  const t = Date.now(), a = Date.parse(EVENT.open), z = Date.parse(EVENT.close), hit = EVENT.now >= GOAL();
   const st = !(t >= a) ? 'before' : t >= z ? (EVENT.winners ? (hit ? 'end' : 'miss') : 'check') : hit ? 'done' : 'open';
   return { now: EVENT.now, clear: EVENT.clear, left: Math.max(0, Math.min(EVENT.days + 2, Math.ceil((z - t) / 864e5)) || 0), st };
 }
@@ -244,11 +251,11 @@ function count(to) {
 }
 
 function draw() {
-  const s = scene(), p = Math.min(1, s.now / EVENT.goal), W = $('road').clientWidth, wide = W > 760, startX = W * (wide ? 0.18 : 0.25), goalX = W * (wide ? 0.93 : 0.9);
+  const s = scene(), G = GOAL(), p = Math.min(1, s.now / G), W = $('road').clientWidth, wide = W > 760, startX = W * (wide ? 0.18 : 0.25), goalX = W * (wide ? 0.93 : 0.9);
   const at = q => startX + (goalX - startX) * q, time = Math.min(1, Math.max(0, 1 - s.left / EVENT.days));   // 道の上の場所（0＝スタート、1＝ゴール）と、過ぎた時間（0〜1）
   const next = EVENT.gifts.find(g => p < g.at);
   const over = s.st === 'end' || s.st === 'miss' || s.st === 'check', cl = g => (s.clear && typeof s.clear === 'object' ? s.clear[g.name] : s.clear) || 0;
-  const lit = g => p >= g.at && (!g.people || cl(g) >= g.people);   // 金額と、クリアした人数の両方がそろった時に開く
+  const lit = g => EVENT.opened.includes(g.name) || (p >= g.at && (!g.people || cl(g) >= g.people));   // 金額と、クリアした人数の両方がそろった時に開く
   count(s.now);
   $('heroDate').textContent = { before: '開催予定', open: '開催中', done: '目標に届きました', check: '記録を確かめています', end: '1位が決まりました', miss: '終了しました' }[s.st];
   $('leftK').textContent = s.st === 'before' ? '期間は' : over ? 'しめきり' : s.st === 'done' ? '順位のしめきりまで' : 'しめきりまで';
@@ -259,8 +266,10 @@ function draw() {
     : s.st === 'check' ? 'しめきりました。1位の記録を確かめています。'
     : s.st === 'end' ? '1位の3人が決まりました。動画を申し込みます。'
     : s.st === 'miss' ? '朝になりました。布団に、つかまりました。'
-    : next ? `次の特典まで、あと${yen(Math.ceil(EVENT.goal * next.at) - s.now)}円` : `目標まで、あと${yen(EVENT.goal - s.now)}円`;
+    : next ? `次の特典まで、あと${yen(Math.ceil(G * next.at) - s.now)}円` : `目標まで、あと${yen(G - s.now)}円`;
   document.querySelector('.board-note').hidden = s.st === 'done' || over;
+  $('aboutGoal').textContent = SALE() && !EVENT.reached ? `${EVENT.sale.day}までに、応援の合計が${man(G)}に届いたら、堀大輔さんのメッセージ動画を申し込みます。` : `応援の合計が${man(G)}に届いたら、堀大輔さんのメッセージ動画を申し込みます。`;
+  $('aboutSale').hidden = !SALE() || EVENT.reached || over; $('aboutSale').textContent = SALE() ? `堀大輔さんの新春セールで、${EVENT.sale.day}までの申し込みは半額です。届かなかった時は、2月1日から目標が${man(EVENT.goal)}に戻ります。` : '';
   $('lamps').innerHTML = EVENT.gifts.map(g => `<div class="lamp${p >= g.at ? ' on' : ''}" style="left:${at(g.at)}px"><span>${g.at * 100}%</span></div>`).join('')
     + `<div class="lamp${p >= 1 ? ' on' : ''}" style="left:${goalX}px"><span>目標</span></div>`;
   // 空＝残り日数（夜から朝へ）。金額とは関係なく進む
@@ -275,7 +284,7 @@ function draw() {
   const nose = s.st === 'miss' ? x + rw * 0.8 : (startX - rw / 2 - 6) * time;   // 布団の先っぽ。いちばん出ても、スタートに立つ人の手前まで
   fu.style.left = (nose - fw) + 'px';
   $('gifts').innerHTML = EVENT.gifts.map(g => { const on = lit(g);
-    return `<li class="${on ? 'on' : ''}"><strong>${g.name}</strong><small>${EVENT.mode}<br>${yen(Math.ceil(EVENT.goal * g.at))}円${g.people ? `と、<br>クリアした人${yen(g.people)}人で${on ? '開きました' : `開きます<br>いま${yen(cl(g))}人`}` : on ? 'で開きました' : 'で開きます'}</small>${g.soon ? '<em class="soon">近日公開</em>' : g.url ? `<a href="${g.url}" target="_blank" rel="noopener">ゲームを遊ぶ →</a>` : ''}</li>`; }).join('');
+    return `<li class="${on ? 'on' : ''}"><strong>${g.name}</strong><small>${EVENT.mode}<br>${yen(Math.ceil(G * g.at))}円${g.people ? `と、<br>クリアした人${yen(g.people)}人で${on ? '開きました' : `開きます<br>いま${yen(cl(g))}人`}` : on ? 'で開きました' : 'で開きます'}</small>${g.soon ? '<em class="soon">近日公開</em>' : g.url ? `<a href="${g.url}" target="_blank" rel="noopener">ゲームを遊ぶ →</a>` : ''}</li>`; }).join('');
   // 上の場面から垂れるちょうちん。届くと明かりが入り、中にそのゲームの絵が出る
   $('hang').innerHTML = EVENT.gifts.map(g => `<div class="chochin${lit(g) ? ' on' : ''}"><div class="pic">${lit(g) && g.img ? `<img class="full" src="${g.img}" alt="">` : `<b>${g.at * 100}%</b>`}</div></div>`).join('');
   const wait = LIVE && !EVENT.rank && !over;   // 順位の記録がまだ

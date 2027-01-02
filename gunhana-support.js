@@ -160,8 +160,10 @@
     + "[data-gh-top].gh-member .gh-mem-box{position:absolute!important;top:100%!important;pointer-events:auto;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;z-index:31;width:min(340px,calc(100% - 16px))!important;margin:4px 0 0!important;background:#fffaf4!important;color:#5c5248!important;box-shadow:0 6px 20px rgba(0,0,0,.35);}"
     + "html:has([data-gh-top] .gh-mem-box:not([hidden])) :is(#mute,#muteBtn,#bSound){visibility:hidden;}";   // 合言葉の箱を開いている間、音のボタンが箱に重ならないように
 
-  var MINI = '<a class="gh-ev-mini" href="' + EVENT.page + '" target="_blank" rel="noopener"><b>堀大輔さんに、祝ってもらおう</b><span>支援16万6000円で、お祝い動画を依頼するイベント<i>詳しく</i></span></a>';   // イベントに出ていないゲームの案内
-  var AD = '<a class="gh-ev-ad" href="' + EVENT.page + '" target="_blank" rel="noopener"><img src="https://gunhana.com/img/event_ad.jpg?v=1" width="1080" height="371" alt="支援16万6000円突破で、堀大輔が祝う！ イベントを見る"><span>突破したら、本人にお祝い動画を依頼します</span></a>';   // 結果画面の広告
+  // 堀大輔さんの新春セール（2027年1月31日までの申し込みは半額）の間は、目標が8万2500円。過ぎたら16万6000円に戻る（2027-01-02 ユーザー決定。イベントのページの event.js の sale と同じ日時）
+  var EV_SALE = Date.now() <= Date.parse("2027-01-31T23:59:59+09:00"), EV_GOAL = EV_SALE ? "8万2500円" : "16万6000円";
+  var MINI = '<a class="gh-ev-mini" href="' + EVENT.page + '" target="_blank" rel="noopener"><b>堀大輔さんに、祝ってもらおう</b><span>支援' + EV_GOAL + 'で、お祝い動画を依頼するイベント<i>詳しく</i></span></a>';   // イベントに出ていないゲームの案内
+  var AD = '<a class="gh-ev-ad" href="' + EVENT.page + '" target="_blank" rel="noopener"><img src="https://gunhana.com/img/' + (EV_SALE ? 'event_ad_sale.jpg?v=1' : 'event_ad.jpg?v=1') + '" width="1080" height="371" alt="支援' + EV_GOAL + '突破で、堀大輔が祝う！ イベントを見る"><span>突破したら、本人にお祝い動画を依頼します</span></a>';   // 結果画面の広告
   function esc(s) { return String(s).replace(/[<>&"]/g, ""); }
   // ふだんは日付を出さない。新しい月の合言葉が出ているのに、まだ前の月のまま（＝7日までの間）の時だけ、入れ直しを案内する
   function nowLine() {
