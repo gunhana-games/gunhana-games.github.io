@@ -16,7 +16,7 @@
        （結果画面まで遊ばなくても、合言葉を入れられるように）
        となりに「月額メンバーになる」（OFUSEのプランのページ）も出る。合言葉を入れた人には出さない
        おまけ（GH_PERKS）がないゲームでは、「月額メンバーになる」だけが出る
-     - イベントに出ているゲームは <div data-gh-member data-gh-event></div> と書く。期間中（EVENT の open〜close）だけ、イベントの案内と、大きな「支援する」「メンバーになる」に変わる
+     - イベントに出ているゲームは <div data-gh-member data-gh-event></div> と書く。期間中（EVENT の open〜close）だけ、イベントの案内と、大きな「応援する」「メンバーになる」に変わる
      - イベントに出ていないゲームにも、期間中は、最初の画面の <div data-gh-member></div>（ページで1つ目だけ）に、イベントの小さな案内が自動で出る。ゲーム側は何もしなくてよい。場所を決めたい時は、出したい所に <div data-gh-notice></div> を置く
      - 【置き場所】2027-01-02 から、題名より上に置く（Xのブラウザだと、下のほうは見えにくいため）。最初の画面の入れ物の1つ目に <div data-gh-member data-gh-top></div> と書くと、画面のいちばん上に白い札が出る（期間中は案内＋ボタンの2段、終わったらボタンの1段）
        帯の高さは CSS の var(--gh-top, 0px) に入る（帯が見えていない時は 0px）。題名と、上の角のボタン（音・言語など）は、その分だけ下げる。帯は position:absolute なので、画面といっしょに送られる
@@ -187,7 +187,7 @@
       : "";
     // 文章は1文ずつ <p> に分けて、1行ずつ読めるようにする
     return '<p class="gh-sup-ask">おもしろかったら、応援してもらえるとうれしいです</p>'
-      + '<div class="gh-sup-btns"><a class="gh-sup-btn" data-t="once" href="' + LETTER + '" target="_blank" rel="noopener">♥ 支援する</a>'
+      + '<div class="gh-sup-btns"><a class="gh-sup-btn" data-t="once" href="' + LETTER + '" target="_blank" rel="noopener">♥ 応援する</a>'
       + '<a class="gh-sup-btn gh-sup-month" data-t="month" href="' + MEMBERSHIP + '" target="_blank" rel="noopener">メンバーになる</a></div>'
       + member + names;
   }
@@ -233,7 +233,7 @@
       var TOP = '<a class="gh-top-ev" href="' + EVENT.page + '" target="_blank" rel="noopener"><b>堀大輔が祝う！</b><i>イベントを見る</i></a>';
       el.innerHTML = (top ? '<div class="gh-top-in">' + (on ? TOP : "") : "") + '<div class="gh-mem-now">' + (top ? topNow() : nowLine()) + "</div>"
         + (top ? "" : ev ? '<a class="gh-ev-card" href="' + EVENT.page + '" target="_blank" rel="noopener"><b>堀大輔さんに、祝ってもらおう</b><span>1位を動画で祝ってもらうイベント開催中　<i>くわしく</i></span></a>' : mini ? MINI : "")
-        + '<div class="gh-mem-row' + (ev && saved() ? " one" : "") + '">' + (ev || top ? '<a class="gh-ev-btn gh-ev-pay" href="' + LETTER + '" target="_blank" rel="noopener">♥ 支援する</a>' : "") + (ev ? joinLink(1) : "") + (perks ? '<button type="button" class="gh-mem-open" aria-expanded="false">' + openLabel() + "</button>" : "")
+        + '<div class="gh-mem-row' + (ev && saved() ? " one" : "") + '">' + (ev || top ? '<a class="gh-ev-btn gh-ev-pay" href="' + LETTER + '" target="_blank" rel="noopener">♥ 応援する</a>' : "") + (ev ? joinLink(1) : "") + (perks ? '<button type="button" class="gh-mem-open" aria-expanded="false">' + openLabel() + "</button>" : "")
         + (ev ? "" : joinLink(0)) + "</div>" + (top ? "</div>" : "")
         + (!perks ? "" : '<div class="gh-mem-box" hidden>'
         + (window.GH_GIFT ? "<p>合言葉は、OFUSEの限定投稿か、支援した直後の画面にあります。</p>" : "<p>合言葉は、OFUSEの限定投稿にあります。</p>")
