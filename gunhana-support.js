@@ -18,6 +18,8 @@
        おまけ（GH_PERKS）がないゲームでは、「月額メンバーになる」だけが出る
      - イベントに出ているゲームは <div data-gh-member data-gh-event></div> と書く。期間中（EVENT の open〜close）だけ、イベントの案内と、大きな「支援する」「メンバーになる」に変わる
      - イベントに出ていないゲームにも、期間中は、最初の画面の <div data-gh-member></div>（ページで1つ目だけ）に、イベントの小さな案内が自動で出る。ゲーム側は何もしなくてよい。場所を決めたい時は、出したい所に <div data-gh-notice></div> を置く
+     - 【置き場所】2027-01-02 から、題名より上に置く（Xのブラウザだと、下のほうは見えにくいため）。最初の画面の入れ物の1つ目に <div data-gh-member data-gh-top></div> と書くと、画面のいちばん上に細い帯が出る（期間中は案内＋ボタンの2段、終わったらボタンの1段）
+       帯の高さは CSS の var(--gh-top, 0px) に入る（帯が見えていない時は 0px）。題名と、上の角のボタン（音・言語など）は、その分だけ下げる。帯は position:absolute なので、画面といっしょに送られる
      - 結果画面の応援欄のいちばん上にも、期間中は、イベントの広告の画像（img/event_ad.jpg）が自動で出る。自分で広告を置いているゲーム（id="evAd"。らくがきぬい）には出さない
    ============================================================ */
 (function () {
@@ -130,7 +132,30 @@
     + ".gh-member .gh-sup-code button{flex:none;height:34px;padding:0 14px;border:0;border-radius:999px;background:#ff8a3d;color:#fff;font-weight:800;font-size:13px;font-family:inherit;width:auto;min-width:0;margin:0;box-shadow:none;}"
     + ".gh-member .gh-sup-msg p{margin-top:5px!important;font-weight:700;color:#d4691f;}"
     + ".gh-member .gh-sup-note p{margin-top:4px!important;font-size:10.5px!important;color:#8a8076;}"
-    + ".gh-member .gh-sup-note a{color:#d4691f;font-weight:800;}";
+    + ".gh-member .gh-sup-note a{color:#d4691f;font-weight:800;}"
+    // 題名より上に置く、細い帯（data-gh-top）。ゲームごとの見た目に引っぱられないように !important で決める
+    + "[data-gh-member][data-gh-top].gh-member{container-type:inline-size;position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;z-index:30;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;padding:5px 6px 6px!important;border:0!important;border-radius:0!important;background:#23243a!important;color:#f4eee3!important;box-shadow:0 1px 4px rgba(0,0,0,.25);transform:none!important;animation:none;font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','BIZ UDPGothic','Yu Gothic UI',Meiryo,sans-serif!important;pointer-events:auto;text-align:center!important;}"
+    + "[data-gh-top].gh-member *{font-family:inherit!important;letter-spacing:0!important;text-shadow:none!important;}"
+    + "[data-gh-top].gh-member .gh-top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 12px;}"
+    + ".gh-top-sp{flex:none;grid-column:1/-1;width:1px;height:var(--gh-top,0px);margin:0!important;padding:0!important;border:0!important;background:none!important;visibility:hidden;pointer-events:none;}"   // 帯の下に、同じ高さのすき間を作る
+    + "[data-gh-top] a.gh-top-ev{display:block;flex:0 1 auto;min-width:0;padding:1px 8px 2px!important;border:0!important;background:none!important;color:#f4eee3!important;font-size:12px!important;line-height:1.5!important;font-weight:700!important;text-decoration:none!important;word-break:auto-phrase;}"
+    + "[data-gh-top] a.gh-top-ev b{display:inline!important;margin:0!important;font-size:14px!important;line-height:1.5!important;font-weight:800!important;color:#ffe2a0!important;}"
+    + "[data-gh-top] a.gh-top-ev span{display:none;margin-left:8px;color:#f4eee3!important;}"
+    + "[data-gh-top] a.gh-top-ev i{margin-left:8px;font-style:normal;text-decoration:underline;white-space:nowrap;color:#f4eee3!important;}"
+    + "[data-gh-top].gh-member .gh-mem-row{display:flex!important;flex-wrap:nowrap;align-items:center;justify-content:center;gap:6px!important;margin:0!important;padding:0!important;background:none!important;}"
+    + "[data-gh-top].gh-member .gh-mem-row>a,[data-gh-top].gh-member .gh-mem-row>button{order:0;display:flex!important;align-items:center;justify-content:center;width:auto!important;min-width:0!important;height:30px!important;min-height:0!important;margin:0!important;padding:0 11px!important;border:1.5px solid #ff8a3d!important;border-radius:999px!important;background:#fff!important;color:#a8440a!important;box-shadow:none!important;font-size:12px!important;line-height:1.2!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap;cursor:pointer;animation-name:none;}"
+    + "[data-gh-top].gh-member .gh-mem-row>a.gh-ev-pay{background:#ff8a3d!important;color:#2b1405!important;}"
+    + "[data-gh-top].gh-member .gh-mem-row>button.gh-mem-open{order:1;border-color:rgba(255,226,160,.55)!important;background:none!important;color:#ffe2a0!important;}"
+    + "[data-gh-top].gh-member .gh-mem-row>[hidden]{display:none!important;}"
+    + "[data-gh-top].gh-member .gh-mem-now{display:contents;}"
+    + "[data-gh-top].gh-member .gh-mem-now p{flex:0 1 auto;width:auto!important;margin:0!important;padding:0!important;background:none!important;color:#ffe2a0!important;font-size:11.5px!important;}"
+    + "[data-gh-top].gh-member .gh-mem-box{position:absolute!important;top:100%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;z-index:31;width:min(340px,calc(100% - 16px))!important;margin:4px 0 0!important;background:#fffaf4!important;color:#5c5248!important;box-shadow:0 6px 20px rgba(0,0,0,.35);}"
+    + "html:has([data-gh-top] .gh-mem-box:not([hidden])) :is(#mute,#muteBtn,#bSound){visibility:hidden;}"   // 合言葉の箱を開いている間、音のボタンが箱に重ならないように
+    + "[data-gh-top] a:focus-visible,[data-gh-top] button:focus-visible{outline:3px solid #ffe2a0;outline-offset:2px;}"
+    + "@container (min-width:600px){[data-gh-top] a.gh-top-ev span{display:inline;}}"
+    + "@container (max-width:379px){[data-gh-top].gh-member .gh-mem-row{gap:4px!important;}[data-gh-top].gh-member .gh-mem-row>a,[data-gh-top].gh-member .gh-mem-row>button{padding:0 7px!important;font-size:11px!important;}}"
+    + "@container (max-width:259px){[data-gh-top].gh-member .gh-mem-row{flex-wrap:wrap!important;}} @media (max-height:480px){[data-gh-top] a.gh-top-ev span{display:none!important;}}"   // 横向きのスマホ
+    + "@container (max-width:299px){[data-gh-top] a.gh-top-ev b{font-size:12px!important;}[data-gh-top].gh-member .gh-mem-row{gap:3px!important;}[data-gh-top].gh-member .gh-mem-row>a,[data-gh-top].gh-member .gh-mem-row>button{padding:0 5px!important;font-size:10px!important;}}";
 
   var MINI = '<a class="gh-ev-mini" href="' + EVENT.page + '" target="_blank" rel="noopener"><b>堀大輔さんに、祝ってもらおう</b><span>支援16万6000円で、お祝い動画を依頼するイベント<i>詳しく</i></span></a>';   // イベントに出ていないゲームの案内
   var AD = '<a class="gh-ev-ad" href="' + EVENT.page + '" target="_blank" rel="noopener"><img src="https://gunhana.com/img/event_ad.jpg?v=1" width="1080" height="371" alt="支援16万6000円突破で、堀大輔が祝う！ イベントを見る"><span>突破したら、本人にお祝い動画を依頼します</span></a>';   // 結果画面の広告
@@ -198,12 +223,14 @@
       if (el.getAttribute("data-gh-done")) return;
       el.setAttribute("data-gh-done", "1");
       el.classList.add("gh-member");
-      var perks = Array.isArray(window.GH_PERKS) && window.GH_PERKS.length, on = eventOn(), ev = el.hasAttribute("data-gh-event") && on, mini = on && !document.querySelector("[data-gh-event], [data-gh-notice], .gh-ev-mini");
+      var top = el.hasAttribute("data-gh-top"), perks = Array.isArray(window.GH_PERKS) && window.GH_PERKS.length, on = eventOn(), ev = el.hasAttribute("data-gh-event") && on, mini = on && !document.querySelector("[data-gh-event], [data-gh-notice], [data-gh-top], .gh-ev-mini");
       if (ev) el.classList.add("gh-ev");
-      el.innerHTML = '<div class="gh-mem-now">' + nowLine() + "</div>"
-        + (ev ? '<a class="gh-ev-card" href="' + EVENT.page + '" target="_blank" rel="noopener"><b>堀大輔さんに、祝ってもらおう</b><span>1位を動画で祝ってもらうイベント開催中　<i>くわしく</i></span></a>' : mini ? MINI : "")
+      if (top) mini = false;
+      var TOP = '<a class="gh-top-ev" href="' + EVENT.page + '" target="_blank" rel="noopener"><b>堀大輔さんに、祝ってもらおう</b><span>支援16万6000円で、お祝い動画を依頼するイベント</span><i>詳しく</i></a>';
+      el.innerHTML = (top ? '<div class="gh-top-in">' + (on ? TOP : "") : "") + '<div class="gh-mem-now">' + nowLine() + "</div>"
+        + (top ? "" : ev ? '<a class="gh-ev-card" href="' + EVENT.page + '" target="_blank" rel="noopener"><b>堀大輔さんに、祝ってもらおう</b><span>1位を動画で祝ってもらうイベント開催中　<i>くわしく</i></span></a>' : mini ? MINI : "")
         + '<div class="gh-mem-row' + (ev && saved() ? " one" : "") + '">' + (ev ? '<a class="gh-ev-btn gh-ev-pay" href="' + LETTER + '" target="_blank" rel="noopener">♥ 支援する</a>' + joinLink(1) : "") + (perks ? '<button type="button" class="gh-mem-open" aria-expanded="false">' + openLabel() + "</button>" : "")
-        + (ev ? "" : joinLink(0)) + "</div>"
+        + (ev ? "" : joinLink(0)) + "</div>" + (top ? "</div>" : "")
         + (!perks ? "" : '<div class="gh-mem-box" hidden>'
         + (window.GH_GIFT ? "<p>合言葉は、OFUSEの限定投稿か、支援した直後の画面にあります。</p>" : "<p>合言葉は、OFUSEの限定投稿にあります。</p>")
         + '<form class="gh-sup-code"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="合言葉" aria-label="合言葉"><button type="submit">入れる</button></form>'
@@ -211,8 +238,9 @@
         + '<div class="gh-sup-note"><p>その月は、全部のゲームで使えます。</p><p><a href="' + RULES + '" target="_blank" rel="noopener">月額メンバーシップの決まり</a></p></div>'
         + "</div>");
       el.querySelector(".gh-mem-join").addEventListener("click", function () { if (window.ghTrack) window.ghTrack("support", { type: "month_title" }); });
-      [[".gh-ev-card", "event_title"], [".gh-ev-mini", "event_title"], [".gh-ev-pay", "once_title"]].forEach(function (k) { var a = el.querySelector(k[0]); if (a) a.addEventListener("click", function () { if (window.ghTrack) window.ghTrack("support", { type: k[1] }); }); });
+      [[".gh-ev-card", "event_title"], [".gh-top-ev", "event_title"], [".gh-ev-mini", "event_title"], [".gh-ev-pay", "once_title"]].forEach(function (k) { var a = el.querySelector(k[0]); if (a) a.addEventListener("click", function () { if (window.ghTrack) window.ghTrack("support", { type: k[1] }); }); });
       quiet(el);
+      if (top) { if (!/(^| )gh-top-sp( |$)/.test((el.nextElementSibling || {}).className || "")) { var sp = document.createElement("div"); sp.className = "gh-top-sp"; sp.setAttribute("aria-hidden", "true"); el.parentNode.insertBefore(sp, el.nextSibling); } measure(el); }
       if (!perks) return;
       var btn = el.querySelector(".gh-mem-open"), box = el.querySelector(".gh-mem-box");
       btn.addEventListener("click", function () {
@@ -222,6 +250,12 @@
       });
       bindCode(el);
     });
+  }
+  // 上の帯の高さを、ゲームの CSS から var(--gh-top) で使えるようにする。帯がかくれたら 0
+  function measure(el) {
+    var last = -1;
+    function set() { var h = el.isConnected ? Math.ceil(el.getBoundingClientRect().height) : 0; if (h === last) return; last = h; document.documentElement.style.setProperty("--gh-top", h + "px"); try { window.dispatchEvent(new Event("gh-top")); } catch (e) {} }
+    set(); if (window.ResizeObserver) new ResizeObserver(set).observe(el);
   }
   function joinLink(ev) { return '<a class="gh-mem-join' + (ev ? " gh-ev-btn" : "") + '" href="' + MEMBERSHIP + '" target="_blank" rel="noopener"' + (saved() ? " hidden" : "") + ">" + (ev ? "★ メンバーになる" : "月額メンバーになる") + "</a>"; }
   function openLabel() { return saved() ? "合言葉を入れ直す" : window.GH_GIFT || document.querySelector(".gh-ev") ? "★ 合言葉を入れる" : "★ 月額メンバーの方はこちら"; }
