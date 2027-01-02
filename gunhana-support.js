@@ -139,7 +139,7 @@
     + "[data-gh-top].gh-member *{font-family:inherit!important;letter-spacing:0!important;text-shadow:none!important;}"
     + "[data-gh-top].gh-member .gh-top-in{display:flex;flex-wrap:wrap;align-items:center;width:100%;max-width:440px;margin:0 auto;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(20,20,40,.18);pointer-events:auto;}"
     + ".gh-top-sp{flex:none;grid-column:1/-1;width:1px;height:var(--gh-top,0px);margin:0!important;padding:0!important;border:0!important;background:none!important;visibility:hidden;pointer-events:none;}"
-    + "[data-gh-top] a.gh-top-ev{display:flex!important;flex:1 1 0;min-width:0;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px 5px!important;border:0!important;background:none!important;text-decoration:none!important;line-height:1.4!important;white-space:nowrap;}"
+    + "[data-gh-top] a.gh-top-ev{display:flex!important;flex:1 0 auto;max-width:100%;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px 5px!important;border:0!important;background:none!important;text-decoration:none!important;line-height:1.4!important;white-space:nowrap;}"
     + "[data-gh-top] a.gh-top-ev b{display:block!important;margin:0!important;font-size:15px!important;line-height:1.4!important;font-weight:800!important;color:#1f2030!important;}"
     + "[data-gh-top] a.gh-top-ev i{font-style:normal;font-size:12px;font-weight:600;color:#5d5e70!important;} [data-gh-top] a.gh-top-ev i::after{content:' ›';}"
     + "[data-gh-top].gh-member .gh-mem-row{display:flex!important;flex:0 0 100%;flex-wrap:nowrap;gap:0!important;margin:0!important;padding:0!important;background:none!important;}"
@@ -151,6 +151,7 @@
     + "[data-gh-top].gh-member .gh-mem-row>[hidden]{display:none!important;}"
     + "[data-gh-top].gh-member .gh-mem-now{display:contents;}"
     + "[data-gh-top].gh-member .gh-mem-now p{flex:0 1 auto;width:auto!important;margin:0 auto!important;padding:4px 14px 4px 2px!important;background:none!important;color:#a8560a!important;font-size:12px!important;font-weight:700!important;}"
+    + "[data-gh-top].gh-member .gh-mem-now p.gh-new{flex:0 0 100%;padding:0 12px 6px!important;}[data-gh-top].gh-member .gh-mem-now:first-child p.gh-new{padding-top:6px!important;}"
     + "@media (hover:hover){[data-gh-top].gh-member .gh-mem-row>a:hover,[data-gh-top].gh-member .gh-mem-row>button:hover,[data-gh-top] a.gh-top-ev:hover i{text-decoration:underline!important;}}"
     + "[data-gh-top] a:focus-visible,[data-gh-top] button:focus-visible{outline:3px solid #1b4fd1!important;outline-offset:-3px;border-radius:10px!important;}"
     + "@container (max-width:299px){[data-gh-top] a.gh-top-ev{padding:5px 10px 4px!important;gap:4px;}[data-gh-top] a.gh-top-ev b{font-size:13px!important;}[data-gh-top] a.gh-top-ev i{font-size:11px;}[data-gh-top].gh-member .gh-mem-row>a,[data-gh-top].gh-member .gh-mem-row>button{padding:0 2px!important;font-size:10.5px!important;}}"
@@ -169,7 +170,7 @@
     return "<p>★ " + PRICE[j.lv] + "のおまけが使えます</p>" + (j.m < latest() && j.m < ym() ? NEW : "");
   }
 
-  function topNow() { return nowLine().replace(/<p>★ [^<]*おまけが使えます<\/p>/, "<p>★ メンバー</p>"); }   // 上の帯では短く出す
+  function topNow() { var h = nowLine(); if (!(Array.isArray(window.GH_PERKS) && window.GH_PERKS.length)) return saved() ? "<p>★ メンバー</p>" : ""; return !h ? "" : h.indexOf("新しい月の") >= 0 ? '<p class="gh-new">新しい月の合言葉を入れてね。</p>' : "<p>★ メンバー</p>"; }   // 上の札では短く。新しい月は、お知らせの1行だけ（くわしい場所は、押すと開く箱に出る）
 
   function html() {
     var perks = window.GH_PERKS, names = SUPPORTERS.length
